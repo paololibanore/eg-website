@@ -1,0 +1,37 @@
+pubblicato: true
+ordine: 11
+nome:
+  it: Mole 33
+  en: Mole 33
+sottotitolo:
+  it: Loft in cortile su via pedonale
+  en: Courtyard loft on a pedestrian street
+zona: mole-via-po
+indirizzo: Via Verdi 33
+ospiti: 4
+camere: 1
+bagni: 1
+servizi:
+  - aria-condizionata
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2POGO7IKG
+  cir: "00127204556"
+descrizione:
+  it: Loft nel cortile interno di una via pedonale, con vista sulla Mole dal
+    cortile. Ingresso con divano letto alla francese, cucina attrezzata, cabina
+    armadio, bagno con doccia e soppalco con letto matrimoniale. Fresco grazie
+    all’aria condizionata.
+  en: A loft in the inner courtyard of a pedestrian street, with the Mole visible
+    from the courtyard. Entrance with small sofa bed, equipped kitchen, walk‑in
+    wardrobe, shower room and a mezzanine with double bed. Air‑conditioned.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg

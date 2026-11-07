@@ -1,0 +1,52 @@
+---
+import '../styles/base.css';
+import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  /** percorso della stessa pagina nell'altra lingua */
+  alt: string;
+  jsonld?: object;
+}
+const { lang, title, description = '', alt, jsonld } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'it' ? 'en' : 'it';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={new URL(alt, Astro.site)} />
+    <link rel="icon" href="/logo.svg" />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap">
+        <a href={routes.home[lang]} class="logo"><img src="/logo.svg" alt="EasyGuest" width="120" height="30" /></a>
+        <nav>
+          <a href={routes.list[lang]}>{t.nav_apts}</a>
+          <a href={`${routes.home[lang]}#proprietari`}>{t.nav_owners}</a>
+          <a href="#contatti">{t.nav_contact}</a>
+          <a href={alt} hreflang={other} lang={other} class="lang">{t.switch}</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-foot" id="contatti">
+      <div class="wrap">
+        <p><strong>EasyGuest</strong> · {t.rights}</p>
+        <p>{CONTACT.email} · {CONTACT.phone}</p>
+        <p class="muted">{t.piemonte}</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+pubblicato: true
+ordine: 12
+nome:
+  it: Rifugio di Charme
+  en: Charming Refuge
+sottotitolo:
+  it: Storico, con posto auto
+  en: Historic, with parking
+zona: quadrilatero
+indirizzo: Piazza Emanuele Filiberto
+ospiti: 6
+camere: 2
+bagni: 2
+servizi:
+  - posto-auto
+  - ascensore
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C256TB3XD3
+  cir: "00127201832"
+descrizione:
+  it: Grande ed elegante appartamento storico in Piazza Emanuele Filiberto, con
+    posto auto gratuito sotto casa (non per auto a GPL). Due camere da letto,
+    due bagni, cucina attrezzata, sala da pranzo e ampio salone con divano
+    letto.
+  en: A large, elegant historic apartment on Piazza Emanuele Filiberto, with a
+    free parking space downstairs (not for LPG cars). Two bedrooms, two
+    bathrooms, an equipped kitchen, dining room and a large living room with
+    sofa bed.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg

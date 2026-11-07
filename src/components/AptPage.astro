@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import AptCard from './AptCard.astro';
+import { appartamenti, zone } from '../lib/content';
+import { ui, routes, SERVIZI_LABEL, CONTACT, type Lang } from '../lib/i18n';
+
+interface Props { apt: CollectionEntry<'apartments'>; lang: Lang }
+const { apt, lang } = Astro.props;
+const d = apt.data;
+const t = ui[lang];
+const zones = await zone();
+const z = zones[d.zona];
+const altLang: Lang = lang === 'it' ? 'en' : 'it';
+const others = (await appartamenti()).filter((a) => a.id !== apt.id);
+const related = [...others.filter((a) => a.data.zona === d.zona), ...others.filter((a) => a.data.zona !== d.zona)].slice(0, 3);
+
+// Dati strutturati per Google e per i motori di risposta AI
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Apartment',
+  name: d.nome[lang],
+  description: d.descrizione[lang],
+  url: new URL(routes.apt[lang](apt.id), Astro.site).href,
+  numberOfRooms: d.camere,
+  numberOfBathroomsTotal: d.bagni,
+  occupancy: { '@type': 'QuantitativeValue', maxValue: d.ospiti },
+  ...(d.metri_quadri ? { floorSize: { '@type': 'QuantitativeValue', value: d.metri_quadri, unitCode: 'MTK' } } : {}),
+  amenityFeature: d.servizi.map((s) => ({ '@type': 'LocationFeatureSpecification', name: SERVIZI_LABEL[s][lang], value: true })),
+  address: { '@type': 'PostalAddress', streetAddress: d.indirizzo || undefined, addressLocality: 'Torino', addressRegion: 'TO', addressCountry: 'IT' },
+  containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', email: CONTACT.email, telephone: CONTACT.phone },
+};
+---
+<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={d.descrizione[lang].slice(0, 155)} alt={routes.apt[altLang](apt.id)} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="apt-head">
+      <a href={routes.list[lang]}>← {t.back}</a>
+      <h1>{d.nome[lang]}</h1>
+      <p class="sub">{z.nome[lang]}{d.indirizzo && ` · ${d.indirizzo}`} · {d.sottotitolo[lang]}</p>
+    </div>
+    <div class="gallery">
+      {d.foto.map((f, i) => (
+        <Image src={f} alt={`${d.nome[lang]} · ${i + 1}/${d.foto.length}`} class={i === 0 ? 'first' : ''}
+          widths={i === 0 ? [600, 1200] : [300, 600]} sizes={i === 0 ? '(max-width: 800px) 100vw, 580px' : '(max-width: 800px) 50vw, 290px'}
+          loading={i < 3 ? 'eager' : 'lazy'} />
+      ))}
+    </div>
+    <div class="apt-body">
+      <div>
+        <div class="facts">
+          <span>{t.guests(d.ospiti)}</span><span>{t.bedrooms(d.camere)}</span><span>{t.baths(d.bagni)}</span>
+          {d.metri_quadri && <span>{d.metri_quadri} m²</span>}
+        </div>
+        <p style="margin-top:24px;font-size:17px">{d.descrizione[lang]}</p>
+        <h2>{t.services}</h2>
+        <ul class="services">{d.servizi.map((s) => <li>{SERVIZI_LABEL[s][lang]}</li>)}</ul>
+        <h2>{t.area}</h2>
+        <p><strong>{z.nome[lang]}</strong>. {z.descrizione[lang]}</p>
+        <h2>{t.codes}</h2>
+        <p class="codes">CIN <code>{d.codici.cin}</code> · CIR <code>{d.codici.cir}</code></p>
+        <p class="muted" style="font-size:14px;margin-top:4px">{t.codes_note}</p>
+      </div>
+      <aside class="book">
+        <strong>{t.guests(d.ospiti)} max</strong>
+        <a class="btn" href={d.link_prenotazione ?? `mailto:${CONTACT.email}?subject=${encodeURIComponent(d.nome.it)}`}>{t.book}</a>
+        <a class="btn ghost" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(d.nome.it)}`}>{t.write}</a>
+        <p class="muted" style="font-size:14px">{CONTACT.phone}</p>
+      </aside>
+    </div>
+    <h2 style="font-size:22px">{t.more}</h2>
+    <div class="grid">{related.map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} />)}</div>
+  </div>
+</Layout>

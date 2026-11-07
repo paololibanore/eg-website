@@ -1,0 +1,39 @@
+pubblicato: true
+ordine: 15
+nome:
+  it: La tua casa nel Quadrilatero
+  en: Your Home in the Quadrilatero
+sottotitolo:
+  it: Fino a 9 ospiti
+  en: Sleeps up to 9
+zona: quadrilatero
+indirizzo: Via Santa Chiara 8
+ospiti: 9
+camere: 3
+bagni: 1
+servizi:
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2Y72PK4EM
+  cir: "00127200408"
+descrizione:
+  it: Appartamento storico a due passi dal mercato di Porta Palazzo, al terzo
+    piano senza ascensore. Camera matrimoniale, stanzino con letto alla
+    francese, camera con due letti singoli e lettino per neonati, divano letto
+    in salotto. Le camere sono separate da tende. Ampia cucina e bagno con
+    doccia.
+  en: A historic apartment near the Porta Palazzo market, on the third floor
+    without lift. Double bedroom, small room with a compact double bed, a twin
+    room with cot, and a sofa bed in the living room. The rooms are divided by
+    curtains. Large kitchen and shower room.
+copertina: 03.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg

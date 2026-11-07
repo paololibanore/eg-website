@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AptCard from './AptCard.astro';
+import { appartamenti, zone } from '../lib/content';
+import { ui, routes, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const apts = await appartamenti();
+const zones = await zone();
+---
+<Layout lang={lang} title={`EasyGuest · ${t.hero_title}`} description={t.hero_lead} alt={routes.home[lang === 'it' ? 'en' : 'it']}>
+  <section class="section hero wrap">
+    <p class="kicker">{t.hero_kicker}</p>
+    <h1>{t.hero_title}</h1>
+    <p class="lead">{t.hero_lead}</p>
+    <p style="margin-top:24px"><a class="btn" href={routes.list[lang]}>{t.all} ({apts.length})</a></p>
+  </section>
+  <section class="section wrap">
+    <p class="kicker">{t.featured}</p>
+    <div class="grid">
+      {apts.slice(0, 3).map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} />)}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,41 @@
+# Quartieri: la chiave (es. porta-nuova) è il valore da usare nel campo "zona" delle schede
+
+quadrilatero:
+  nome:
+    it: Quadrilatero Romano
+    en: Quadrilatero Romano
+  descrizione:
+    it: "Il nucleo più antico di Torino: vicoli, piole e il mercato di Porta Palazzo a due passi."
+    en: Turin’s oldest quarter, with narrow lanes, traditional piole and the Porta Palazzo market close
+      by.
+centro:
+  nome:
+    it: Centro storico
+    en: Historic centre
+  descrizione:
+    it: Tra Piazza Castello, i portici di Via Roma e i caffè storici. Tutto si raggiunge a piedi.
+    en: Between Piazza Castello, the Via Roma arcades and the historic cafés. Everything is within
+      walking distance.
+porta-nuova:
+  nome:
+    it: Porta Nuova
+    en: Porta Nuova
+  descrizione:
+    it: A pochi minuti dalla stazione e dalla metro. Comodo per chi arriva in treno e per chi si ferma
+      per lavoro.
+    en: Minutes from the main station and the metro. Handy if you arrive by train or are in town for
+      work.
+mole-via-po:
+  nome:
+    it: Mole e Via Po
+    en: Mole & Via Po
+  descrizione:
+    it: Sotto la Mole Antonelliana, lungo i portici di Via Po fino a Piazza Vittorio e al fiume.
+    en: Beneath the Mole Antonelliana, along the Via Po arcades down to Piazza Vittorio and the river.
+vanchiglia:
+  nome:
+    it: Vanchiglia
+    en: Vanchiglia
+  descrizione:
+    it: Quartiere vivace e universitario, tra locali, gallerie e passeggiate lungo il Po.
+    en: A lively university district of bars, galleries and riverside walks.

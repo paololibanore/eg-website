@@ -1,0 +1,35 @@
+pubblicato: true
+ordine: 9
+nome:
+  it: Sentirsi a casa in Centro
+  en: Feel at Home in the Centre
+sottotitolo:
+  it: Fino a 8 ospiti
+  en: Sleeps up to 8
+zona: centro
+indirizzo: Via Pietro Micca
+ospiti: 8
+camere: 2
+bagni: 2
+servizi:
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2IQSOV6GP
+  cir: "00127201260"
+descrizione:
+  it: Ampio appartamento in pieno centro, in Via Pietro Micca. Due camere da
+    letto, due bagni, cucina e un grande salotto con libreria e divano letto,
+    per un totale di otto posti letto.
+  en: A large apartment right in the centre, on Via Pietro Micca. Two bedrooms,
+    two bathrooms, a kitchen and a big living room with bookshelves and sofa
+    bed, sleeping eight in total.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg

@@ -1,0 +1,48 @@
+pubblicato: true
+ordine: 7
+nome:
+  it: La Terrazza sui Tetti
+  en: The Roof Terrace
+sottotitolo:
+  it: Grande terrazzo con vista sulla Mole
+  en: Large terrace facing the Mole
+zona: mole-via-po
+indirizzo: Via Po 38
+ospiti: 6
+camere: 2
+bagni: 1
+servizi:
+  - vista-mole
+  - terrazza
+  - ascensore
+  - scrivania
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2XXEHBDA6
+  cir: "00127202002"
+descrizione:
+  it: Appartamento spazioso e luminosissimo in Via Po. Due camere matrimoniali,
+    una con vasca da bagno in camera, un bagno con doccia, cucina attrezzata e
+    un ampio salone con area smart working e divano letto. Dal grande terrazzo
+    si vede la Mole Antonelliana.
+  en: A spacious, very bright apartment on Via Po. Two double bedrooms, one with a
+    bathtub in the room, a shower room, an equipped kitchen and a large living
+    room with workspace and sofa bed. The big terrace looks straight onto the
+    Mole Antonelliana.
+copertina: 03.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg
+  - 06.jpg
+  - 07.jpg
+  - 08.jpg
+  - 09.jpg
+  - 10.jpg
+  - 11.jpg

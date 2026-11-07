@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { ui, routes, type Lang } from '../lib/i18n';
+
+interface Props { apt: CollectionEntry<'apartments'>; lang: Lang; zoneName: string }
+const { apt, lang, zoneName } = Astro.props;
+const d = apt.data;
+const t = ui[lang];
+---
+<a class="card" href={routes.apt[lang](apt.id)}>
+  <Image src={d.copertina} alt={d.nome[lang]} widths={[400, 800]} sizes="(max-width: 600px) 100vw, 380px" />
+  <h3>{d.nome[lang]}</h3>
+  <p class="meta">{zoneName}{d.indirizzo && ` · ${d.indirizzo}`}</p>
+  <p class="meta">{t.guests(d.ospiti)} · {t.bedrooms(d.camere)} · {t.baths(d.bagni)}</p>
+</a>

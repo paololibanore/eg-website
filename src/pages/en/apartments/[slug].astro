@@ -1,0 +1,10 @@
+---
+import AptPage from '../../../components/AptPage.astro';
+import { appartamenti } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await appartamenti()).map((apt) => ({ params: { slug: apt.id }, props: { apt } }));
+}
+const { apt } = Astro.props;
+---
+<AptPage apt={apt} lang="en" />

@@ -1,0 +1,46 @@
+pubblicato: true
+ordine: 1
+nome:
+  it: The Heritage
+  en: The Heritage
+sottotitolo:
+  it: Grand apartment su due livelli
+  en: Grand apartment on two levels
+zona: centro
+indirizzo: ""
+ospiti: 9
+camere: 4
+bagni: 4
+metri_quadri: 200
+servizi:
+  - aria-condizionata
+  - lavastoviglie
+  - lavatrice
+  - asciugatrice
+  - wifi
+  - smart-tv
+  - cucina
+codici:
+  cin: IT001272C286P7XS7O
+  cir: "00127211026"
+descrizione:
+  it: 200 mq su due livelli, con parquet storico a spina di pesce e cementine
+    originali. Tre camere matrimoniali con bagno ensuite, una suite padronale
+    indipendente con vasca e due docce, cucina di design separata. Stazione,
+    metro e ristoranti si raggiungono a piedi.
+  en: 200 m² over two levels, with original herringbone parquet and cement tiles.
+    Three double bedrooms with en‑suite bathrooms, a separate master suite with
+    bathtub and two showers, and a designer kitchen. The station, metro and
+    restaurants are all within walking distance.
+copertina: 03.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg
+  - 06.jpg
+  - 07.jpg
+  - 08.jpg
+  - 09.jpg
+  - 10.jpg

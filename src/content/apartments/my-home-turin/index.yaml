@@ -1,0 +1,40 @@
+pubblicato: true
+ordine: 16
+nome:
+  it: My Home Turin
+  en: My Home Turin
+sottotitolo:
+  it: Palazzo Liberty, 4 camere con bagno
+  en: Art Nouveau building, 4 en‑suite rooms
+zona: centro
+indirizzo: Via Maria Vittoria 35
+ospiti: 10
+camere: 4
+bagni: 4
+servizi:
+  - giardino
+  - ascensore
+  - aria-condizionata
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2YYIKQRYM
+  cir: "00127200421"
+descrizione:
+  it: In uno dei più bei palazzi Liberty del centro, ristrutturato con cura.
+    Quattro camere con bagno indipendente, salotto, cucina e lavanderia in
+    comune. Ascensore, ampio giardino con spazio per le biciclette e affaccio su
+    un cortile silenzioso.
+  en: In one of the finest Art Nouveau buildings in the centre, carefully
+    renovated. Four rooms with private bathrooms and a shared living room,
+    kitchen and laundry. Lift, a large garden with bike storage and a quiet
+    courtyard view.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg

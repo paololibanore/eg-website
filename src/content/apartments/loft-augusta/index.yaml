@@ -1,0 +1,39 @@
+pubblicato: true
+ordine: 3
+nome:
+  it: Loft Augusta
+  en: Loft Augusta
+sottotitolo:
+  it: A due passi da Piazza Castello
+  en: Steps from Piazza Castello
+zona: centro
+indirizzo: ""
+ospiti: 4
+camere: 1
+bagni: 1
+servizi:
+  - ascensore
+  - aria-condizionata
+  - scrivania
+  - lavatrice
+  - wifi
+  - smart-tv
+  - cucina
+codici:
+  cin: IT001272C2U2T4HD3R
+  cir: "00127211256"
+descrizione:
+  it: Loft al primo piano di un edificio storico con ascensore, tra Piazza
+    Castello e il Quadrilatero Romano. Zona giorno con divano letto, smart TV e
+    una scrivania ampia per lavorare da remoto. Cucina indipendente con
+    penisola. Una scala porta al soppalco con il letto matrimoniale.
+  en: A loft on the first floor of a historic building with lift, between Piazza
+    Castello and the Quadrilatero Romano. Living area with sofa bed, smart TV
+    and a large desk for remote work. Separate kitchen with breakfast bar. A
+    staircase leads up to the mezzanine with the double bed.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg

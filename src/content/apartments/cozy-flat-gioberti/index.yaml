@@ -1,0 +1,41 @@
+pubblicato: true
+ordine: 5
+nome:
+  it: Cozy Flat Gioberti
+  en: Cozy Flat Gioberti
+sottotitolo:
+  it: Con balconcino
+  en: With a small balcony
+zona: porta-nuova
+indirizzo: Via Gioberti 68
+ospiti: 4
+camere: 1
+bagni: 2
+servizi:
+  - ascensore
+  - aria-condizionata
+  - balcone
+  - lavastoviglie
+  - lavatrice
+  - asciugatrice
+  - wifi
+  - smart-tv
+  - cucina
+codici:
+  cin: IT001272C2WVAXEF9T
+  cir: "00127208859"
+descrizione:
+  it: Al primo piano con ascensore, a pochi passi da Porta Nuova. Ampio ingresso
+    con salotto e divano letto, camera matrimoniale, bagno con doccia, lavatrice
+    e asciugatrice, secondo bagno di servizio. Cucina con induzione, forno e
+    lavastoviglie, e un balconcino.
+  en: First floor with lift, a short walk from Porta Nuova. A wide entrance and
+    living room with sofa bed, a double bedroom, a shower room with washer and
+    dryer, and a second WC. Kitchen with induction hob, oven and dishwasher,
+    plus a small balcony.
+copertina: 03.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg

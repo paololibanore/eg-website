@@ -1,0 +1,44 @@
+pubblicato: true
+ordine: 2
+nome:
+  it: Maison Chic
+  en: Maison Chic
+sottotitolo:
+  it: Ristrutturato nel 2025
+  en: Renovated in 2025
+zona: porta-nuova
+indirizzo: Corso Re Umberto 36
+ospiti: 6
+camere: 2
+bagni: 2
+servizi:
+  - ascensore
+  - aria-condizionata
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - smart-tv
+  - cucina
+codici:
+  cin: IT001272C2R39WMTD5
+  cir: "00127208104"
+descrizione:
+  it: Appartamento ristrutturato nel 2025 al primo piano con ascensore. Due camere
+    matrimoniali, due bagni con doccia, salotto con divano letto e cucina con
+    forno, lavastoviglie e piano a induzione. Riscaldamento a pavimento e aria
+    condizionata. A pochi minuti da Porta Nuova e dalla metro.
+  en: Renovated in 2025, on the first floor with lift. Two double bedrooms, two
+    shower rooms, a living room with sofa bed and a kitchen with oven,
+    dishwasher and induction hob. Underfloor heating and air conditioning. A few
+    minutes from Porta Nuova station and the metro.
+copertina: 09.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg
+  - 06.jpg
+  - 07.jpg
+  - 08.jpg
+  - 09.jpg

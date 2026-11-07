@@ -1,0 +1,35 @@
+pubblicato: true
+ordine: 10
+nome:
+  it: La tua Casetta in Centro
+  en: Your Cozy Home in Turin
+sottotitolo:
+  it: Luminosa, con balconcino
+  en: Bright, with a small balcony
+zona: porta-nuova
+indirizzo: Via Arsenale 41
+ospiti: 4
+camere: 1
+bagni: 1
+servizi:
+  - aria-condizionata
+  - balcone
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2E7QOYJMZ
+  cir: "00127201827"
+descrizione:
+  it: Casetta luminosa a pochi passi da Porta Nuova. Camera matrimoniale, salotto
+    con divano letto, bagno con doccia, cucina attrezzata, balconcino e aria
+    condizionata.
+  en: A bright little flat a short walk from Porta Nuova. Double bedroom, living
+    room with sofa bed, shower room, equipped kitchen, small balcony and air
+    conditioning.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg

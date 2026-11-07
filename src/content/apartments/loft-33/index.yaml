@@ -1,0 +1,36 @@
+pubblicato: true
+ordine: 14
+nome:
+  it: Loft 33
+  en: Loft 33
+sottotitolo:
+  it: Luminoso, in via pedonale
+  en: Bright, on a pedestrian street
+zona: mole-via-po
+indirizzo: Via Verdi 33
+ospiti: 4
+camere: 1
+bagni: 1
+servizi:
+  - aria-condizionata
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2KBUPUF7E
+  cir: "00127200377"
+descrizione:
+  it: Loft luminoso nel cortile interno di una via pedonale, con la Mole sullo
+    sfondo. Ingresso con divano letto matrimoniale, cucina attrezzata, cabina
+    armadio, bagno con doccia e soppalco con letto matrimoniale.
+  en: A bright loft in the inner courtyard of a pedestrian street, with the Mole
+    in the background. Entrance with double sofa bed, equipped kitchen, walk‑in
+    wardrobe, shower room and a mezzanine with double bed.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg

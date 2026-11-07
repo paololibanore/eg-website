@@ -1,0 +1,56 @@
+/* Grafica neutra di lavoro: verrà sostituita dalla direzione scelta (Portici o Cortile).
+   Tutto il resto del progetto (contenuti, pagine, schema) non cambia. */
+:root {
+  --teal: #007a8c; --ink: #15191a; --mute: #5d6668; --line: #e3e6e6; --bg: #fff; --soft: #f4f6f6;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 var(--font); color: var(--ink); background: var(--bg); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--teal); }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.muted { color: var(--mute); }
+
+.site-head { border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; gap: 24px; padding-block: 14px; flex-wrap: wrap; }
+.site-head nav { margin-left: auto; display: flex; gap: 20px; flex-wrap: wrap; }
+.site-head nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.site-head nav a:hover { color: var(--teal); }
+.site-head .lang { border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; }
+
+.site-foot { border-top: 1px solid var(--line); margin-top: 80px; padding-block: 32px; font-size: 14px; }
+.site-foot .wrap { display: grid; gap: 6px; }
+
+.section { padding-block: 48px; }
+.kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.hero h1 { font-size: clamp(32px, 5vw, 52px); margin-top: 10px; max-width: 18em; }
+.hero p.lead { font-size: 18px; color: var(--mute); margin-top: 16px; max-width: 40em; }
+.btn { display: inline-block; background: var(--teal); color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 20px; margin-top: 24px; }
+.card { text-decoration: none; color: inherit; display: grid; gap: 8px; }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; width: 100%; }
+.card h3 { font-size: 18px; }
+.card .meta { font-size: 14px; color: var(--mute); }
+
+.apt-head { padding-block: 32px 20px; }
+.apt-head h1 { font-size: clamp(30px, 4vw, 44px); margin-top: 6px; }
+.apt-head .sub { color: var(--mute); margin-top: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.gallery .first { grid-column: span 2; grid-row: span 2; }
+.apt-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding-block: 36px; }
+.facts { display: flex; gap: 10px; flex-wrap: wrap; }
+.facts span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-weight: 600; }
+.apt-body h2 { font-size: 20px; margin: 32px 0 12px; }
+.services { columns: 2; padding-left: 18px; margin: 0; }
+.codes code { font-weight: 600; }
+.book { border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 12px; align-self: start; position: sticky; top: 20px; }
+@media (max-width: 800px) {
+  .apt-body { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .services { columns: 1; }
+}

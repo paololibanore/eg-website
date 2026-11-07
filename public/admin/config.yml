@@ -1,0 +1,110 @@
+# Pannello di gestione per Cristina.
+# Ogni salvataggio diventa un commit sul repository: il sito si ricostruisce da solo.
+backend:
+  name: github
+  repo: sixeleven/easyguest-site   # da sostituire con il repository reale
+  branch: main
+  commit_messages:
+    update: 'Scheda {{slug}}: aggiornamento dal pannello'
+    create: 'Scheda {{slug}}: nuovo appartamento dal pannello'
+    uploadMedia: 'Foto {{path}}'
+
+# In locale (npm run cms + npm run dev) il pannello lavora sui file del computer, senza login
+local_backend: true
+
+locale: it
+site_url: https://www.easyguest.it
+logo_url: /logo.svg
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: apartments
+    label: Appartamenti
+    label_singular: Appartamento
+    folder: src/content/apartments
+    path: '{{slug}}/index'       # ogni appartamento è una cartella con index.yaml e le sue foto
+    media_folder: ''             # le foto caricate finiscono nella stessa cartella della scheda
+    public_folder: ''
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: nome.it
+    slug: '{{slug}}'
+    editor: { preview: false }
+    summary: '{{nome.it}} · {{ospiti}} ospiti · {{zona}}'
+    sortable_fields: ['ordine', 'ospiti']
+    view_filters:
+      - { label: Nascosti, field: pubblicato, pattern: false }
+    fields:
+      - { name: pubblicato, label: Pubblicato sul sito, widget: boolean, default: true }
+      - { name: ordine, label: Ordine nell'elenco, widget: number, value_type: int, default: 99, hint: '1 = primo' }
+      - name: nome
+        label: Nome
+        widget: object
+        collapsed: false
+        fields:
+          - { name: it, label: Italiano, widget: string }
+          - { name: en, label: Inglese, widget: string }
+      - name: sottotitolo
+        label: Sottotitolo
+        widget: object
+        fields:
+          - { name: it, label: Italiano, widget: string }
+          - { name: en, label: Inglese, widget: string }
+      - name: zona
+        label: Zona
+        widget: select
+        options:
+          - { label: Quadrilatero Romano, value: quadrilatero }
+          - { label: Centro storico, value: centro }
+          - { label: Porta Nuova, value: porta-nuova }
+          - { label: Mole e Via Po, value: mole-via-po }
+          - { label: Vanchiglia, value: vanchiglia }
+      - { name: indirizzo, label: Indirizzo, widget: string, required: false }
+      - { name: ospiti, label: Posti letto, widget: number, value_type: int, min: 1, max: 16 }
+      - { name: camere, label: Camere, widget: number, value_type: int, min: 0, max: 10 }
+      - { name: bagni, label: Bagni, widget: number, value_type: int, min: 1, max: 10 }
+      - { name: metri_quadri, label: Metri quadri, widget: number, value_type: int, required: false }
+      - name: servizi
+        label: Servizi
+        widget: select
+        multiple: true
+        options:
+          - { label: Vista sulla Mole, value: vista-mole }
+          - { label: Terrazza, value: terrazza }
+          - { label: Balcone, value: balcone }
+          - { label: Giardino, value: giardino }
+          - { label: Posto auto gratuito, value: posto-auto }
+          - { label: Ascensore, value: ascensore }
+          - { label: Aria condizionata, value: aria-condizionata }
+          - { label: Area smart working, value: scrivania }
+          - { label: Lavastoviglie, value: lavastoviglie }
+          - { label: Lavatrice, value: lavatrice }
+          - { label: Asciugatrice, value: asciugatrice }
+          - { label: Wi‑Fi, value: wifi }
+          - { label: TV, value: tv }
+          - { label: Smart TV, value: smart-tv }
+          - { label: Cucina attrezzata, value: cucina }
+          - { label: Culla per neonati, value: culla }
+      - name: codici
+        label: Codici CIN e CIR
+        widget: object
+        fields:
+          - { name: cin, label: CIN, widget: string, pattern: ['^IT\d{6}[A-Z]\d[A-Z0-9]{8}$', 'Formato: IT001272C2 + 8 caratteri'] }
+          - { name: cir, label: CIR, widget: string, pattern: ['^\d{11}$', 'Servono 11 cifre'] }
+      - name: descrizione
+        label: Descrizione
+        widget: object
+        fields:
+          - { name: it, label: Italiano, widget: text }
+          - { name: en, label: Inglese, widget: text }
+      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false }
+      - name: foto
+        label: Galleria
+        label_singular: foto
+        widget: list
+        collapsed: false
+        summary: '{{fields.file}}'
+        field: { name: file, label: Foto, widget: image, choose_url: false }
+      - { name: link_prenotazione, label: Link prenotazione, widget: string, required: false }

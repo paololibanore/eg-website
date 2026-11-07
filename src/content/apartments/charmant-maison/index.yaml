@@ -1,0 +1,41 @@
+pubblicato: true
+ordine: 8
+nome:
+  it: Charmant Maison
+  en: Charming Maison
+sottotitolo:
+  it: Quarto piano sulla piazza del Comune
+  en: Fourth floor on the City Hall square
+zona: quadrilatero
+indirizzo: Piazza Palazzo di Città
+ospiti: 6
+camere: 2
+bagni: 2
+servizi:
+  - ascensore
+  - aria-condizionata
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2N4JSMK9F
+  cir: "00127200994"
+descrizione:
+  it: Appena ristrutturato, al quarto piano con ascensore in Piazza Palazzo di
+    Città. Due camere matrimoniali, due bagni con doccia, cucina attrezzata e
+    salotto con divano letto. Riscaldamento autonomo, aria condizionata,
+    lavasciuga e lavastoviglie. Parcheggio sotterraneo a pagamento vicino a
+    casa.
+  en: Newly renovated, on the fourth floor with lift in Piazza Palazzo di Città.
+    Two double bedrooms, two shower rooms, an equipped kitchen and a living room
+    with sofa bed. Independent heating, air conditioning, washer‑dryer and
+    dishwasher. Paid underground parking nearby.
+copertina: 01.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg

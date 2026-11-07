@@ -1,0 +1,38 @@
+pubblicato: true
+ordine: 4
+nome:
+  it: Obelisque 1850
+  en: Obelisque 1850
+sottotitolo:
+  it: Con posto auto in cortile
+  en: With courtyard parking
+zona: quadrilatero
+indirizzo: Piazza Savoia
+ospiti: 6
+camere: 2
+bagni: 1
+servizi:
+  - posto-auto
+  - lavastoviglie
+  - lavatrice
+  - wifi
+  - tv
+  - cucina
+codici:
+  cin: IT001272C2OF3O5KY5
+  cir: "00127204753"
+descrizione:
+  it: Appena ristrutturato, al piano ammezzato di un palazzo storico affacciato su
+    Piazza Savoia. Due camere matrimoniali, ampia cabina armadio, cucina living
+    con divano letto e bagno con doccia. Posto auto privato e gratuito nel
+    cortile, per auto di medie dimensioni.
+  en: Newly renovated, on the mezzanine floor of a historic building overlooking
+    Piazza Savoia. Two double bedrooms, a large walk‑in wardrobe, open
+    kitchen‑living room with sofa bed and a shower room. Free private parking in
+    the courtyard for a mid‑size car.
+copertina: 04.jpg
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
