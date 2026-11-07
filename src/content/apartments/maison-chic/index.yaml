@@ -8,7 +8,7 @@ sottotitolo:
   en: Renovated in 2025
 zona: porta-nuova
 indirizzo: Corso Re Umberto 36
-ospiti: 6
+ospiti: 7
 camere: 2
 bagni: 2
 servizi:
@@ -16,6 +16,7 @@ servizi:
   - aria-condizionata
   - lavastoviglie
   - lavatrice
+  - asciugatrice
   - wifi
   - smart-tv
   - cucina
@@ -24,13 +25,15 @@ codici:
   cir: "00127208104"
 descrizione:
   it: Appartamento ristrutturato nel 2025 al primo piano con ascensore. Due camere
-    matrimoniali, due bagni con doccia, salotto con divano letto e cucina con
-    forno, lavastoviglie e piano a induzione. Riscaldamento a pavimento e aria
-    condizionata. A pochi minuti da Porta Nuova e dalla metro.
+    matrimoniali, due bagni con doccia, salotto con divano letto matrimoniale e
+    divano letto singolo, cucina con forno, lavastoviglie e piano a induzione.
+    Lavatrice e asciugatrice. Riscaldamento a pavimento e aria condizionata. A
+    pochi minuti da Porta Nuova e dalla metro.
   en: Renovated in 2025, on the first floor with lift. Two double bedrooms, two
-    shower rooms, a living room with sofa bed and a kitchen with oven,
-    dishwasher and induction hob. Underfloor heating and air conditioning. A few
-    minutes from Porta Nuova station and the metro.
+    shower rooms, a living room with a double sofa bed and a single sofa bed,
+    and a kitchen with oven, dishwasher and induction hob. Washing machine and
+    dryer. Underfloor heating and air conditioning. A few minutes from Porta
+    Nuova station and the metro.
 copertina: 09.jpg
 foto:
   - 01.jpg
@@ -42,3 +45,5 @@ foto:
   - 07.jpg
   - 08.jpg
   - 09.jpg
+  - 10.jpg
+  - 11.jpg
