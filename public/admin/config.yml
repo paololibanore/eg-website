@@ -1,16 +1,22 @@
 # Pannello di gestione per Cristina.
 # Ogni salvataggio diventa un commit sul repository: il sito si ricostruisce da solo.
+# PROTOTIPO: il pannello lavora solo in locale, sui file del computer (serve "npm run cms").
+# Nessun login e nessuna connessione a GitHub.
 backend:
-  name: github
-  repo: sixeleven/easyguest-site   # da sostituire con il repository reale
+  name: proxy
+  proxy_url: http://localhost:8081/api/v1
   branch: main
-  commit_messages:
-    update: 'Scheda {{slug}}: aggiornamento dal pannello'
-    create: 'Scheda {{slug}}: nuovo appartamento dal pannello'
-    uploadMedia: 'Foto {{path}}'
 
-# In locale (npm run cms + npm run dev) il pannello lavora sui file del computer, senza login
-local_backend: true
+# PRODUZIONE (da attivare al go-live): login con GitHub tramite il nostro servizio di autenticazione
+# backend:
+#   name: github
+#   repo: sixeleven/easyguest-site
+#   branch: main
+#   base_url: https://easyguest-cms-auth.<account>.workers.dev
+#   commit_messages:
+#     update: 'Scheda {{slug}}: aggiornamento dal pannello'
+#     create: 'Scheda {{slug}}: nuovo appartamento dal pannello'
+#     uploadMedia: 'Foto {{path}}'
 
 locale: it
 site_url: https://www.easyguest.it
