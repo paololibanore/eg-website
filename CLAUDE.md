@@ -26,3 +26,16 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - Testi sempre in italiano e inglese.
 - Non modificare lo schema per far passare un dato sbagliato: correggi il dato.
 - Commit piccoli e descrittivi (`Scheda maison-chic: 7 posti letto, asciugatrice, 2 foto`). Push solo dopo conferma.
+
+## Contesto del progetto (passaggio da Cowork, novembre 2026)
+
+- Cliente: EasyGuest (easyguest.it), property manager boutique a Torino, fondato nel 2015 da Cristina Rondolino. Oggi il sito è su WordPress; questo progetto lo sostituisce.
+- Posizionamento: boutique, tra i primi a Torino, ogni appartamento seguito di persona. Evitare formule che sminuiscono ("piccolo", "poche case"): usare "case scelte", "un numero limitato di case".
+- Patrizia non fa più parte della società: non citarla. Le vecchie recensioni che la nominano non vanno usate.
+- Anno di fondazione: 2015 (il sito attuale riporta 2010 per errore).
+- Layout: due direzioni in attesa di scelta del cliente, prototipate in `design/prototipo-layout/` (A · Portici: Libre Bodoni, archi, giallo Torino; B · Cortile: Schibsted Grotesk, ricerca in evidenza). Per vederle: `cd design/prototipo-layout && ./build.sh`, poi apri `index.html` con un server statico.
+- La grafica attuale in `src/` è neutra di lavoro: quando il cliente sceglie, si riscrivono componenti e CSS, i contenuti restano.
+- Colori brand: teal del logo #0097B0, teal per testi e pulsanti #007A8C. Logo vettoriale in `design/prototipo-layout/img/logo-*.svg`.
+- Pannello: in prototipo solo locale (backend proxy). In produzione: Sveltia CMS + Worker `sveltia-cms-auth` su Cloudflare, Cristina con account GitHub collaboratore. Hosting previsto Cloudflare Pages o Netlify.
+- Aperti: motore di prenotazione attuale (campo `link_prenotazione`), recensioni recenti da Airbnb/Booking, CIR di Cozy Flat da correggere anche sul sito attuale.
+- Comunicazione con Paolo (Sixeleven): sempre in italiano. Testi per il cliente in italiano naturale, senza antitesi a effetto, em-dash o formule enfatiche.
