@@ -10,7 +10,7 @@ backend:
 # PRODUZIONE (da attivare al go-live): login con GitHub tramite il nostro servizio di autenticazione
 # backend:
 #   name: github
-#   repo: sixeleven/easyguest-site
+#   repo: paololibanore/eg-website
 #   branch: main
 #   base_url: https://easyguest-cms-auth.<account>.workers.dev
 #   commit_messages:
