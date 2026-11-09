@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavole di stile EasyGuest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Mulish:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Base e barra delle tavole =====
+   Layout: barra scura in alto con le schede; sotto, una tavola alla volta su un tavolo grigio caldo.
+   La cornice (tavolo, intestazioni) segue il tema; carte e mockup restano chiari perché mostrano il sito. */
+:root {
+  --dock-bg: #15191A; --dock-fg: #E9EEEE; --dock-mute: #8E9A9B; --dock-chip: #252B2C;
+  --brand: #0097B0; --brand-ui: #007A8C;
+  --table: #E7E5E0; --table-ink: #1A1A1A; --table-mute: #6A675F; --table-text: #3B3A36; --table-rule: #C9C6BF; --table-chip: #B8B4AB;
+  --paper: #FFFFFF; --paper-ink: #1A1A1A; --paper-mute: #6A675F; --paper-text: #3B3A36; --paper-rule: #ECEAE5;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --table: #1E2122; --table-ink: #EDEBE6; --table-mute: #A19E96; --table-text: #CFCCC5; --table-rule: #3A3D3E; --table-chip: #55595A; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --table: #1E2122; --table-ink: #EDEBE6; --table-mute: #A19E96; --table-text: #CFCCC5; --table-rule: #3A3D3E; --table-chip: #55595A; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--table); color: var(--table-ink); font: 16px/1.55 "Inter Tight", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--dock-bg); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.dock { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--dock-bg); color: var(--dock-fg); font: 500 13px/1.2 "Inter Tight", system-ui, sans-serif; }
+.dock-in { max-width: 1320px; margin: 0 auto; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.dock b { font-weight: 600; }
+.dock .mute { color: var(--dock-mute); }
+.tabs { display: flex; gap: 4px; background: var(--dock-chip); padding: 3px; border-radius: 8px; flex-wrap: wrap; }
+.tabs button { border: 0; background: transparent; color: var(--dock-mute); padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.tabs button[aria-selected="true"] { background: var(--dock-fg); color: var(--dock-bg); }
+.dock .spacer { flex: 1; }
+
+.board { display: none; }
+.board.on { display: block; }
+.sheet { max-width: 1320px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* intestazione di ogni tavola */
+.head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: end; padding-bottom: 28px; border-bottom: 1px solid var(--table-rule); margin-bottom: 32px; }
+.head > * { min-width: 0; }
+.head .num { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--table-mute); }
+.head h1 { margin: 10px 0 0; font: 400 56px/1 "Inter Tight", sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.head .kw { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.head .kw span { border: 1px solid var(--table-chip); border-radius: 99px; padding: 4px 11px; font-size: 13px; }
+.head p { margin: 0; font-size: 17px; color: var(--table-text); max-width: 60ch; }
+.label { font: 500 12px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--table-mute); margin: 48px 0 14px; }
+
+/* cornice "browser" per i mockup */
+.frame { background: #fff; border-radius: 10px; overflow: clip; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 40px rgb(0 0 0 / .10); }
+.frame-bar { height: 30px; background: #F1F0ED; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid #E3E1DC; }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #D6D3CC; }
+.frame-bar span { margin-left: 12px; font: 12px/1 "Inter Tight", sans-serif; color: #8A877F; }
+
+/* elementi: palette, caratteri, componenti */
+.kit { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+.card-kit { background: var(--paper); color: var(--paper-ink); border-radius: 10px; padding: 24px; min-width: 0; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.sw { border-radius: 6px; overflow: hidden; border: 1px solid rgb(0 0 0 / .08); }
+.sw div { height: 72px; }
+.sw p { margin: 0; padding: 8px 10px; font: 12px/1.35 "Inter Tight", sans-serif; background: var(--paper); color: var(--paper-ink); }
+.sw p b { display: block; font-weight: 600; }
+.sw p code { font: 11px "IBM Plex Mono", monospace; color: var(--paper-mute); }
+.type-row { display: flex; gap: 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--paper-rule); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .meta { width: 150px; flex: none; font: 12px/1.4 "Inter Tight", sans-serif; color: var(--paper-mute); }
+.type-row .meta b { display: block; color: var(--paper-ink); font-weight: 600; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.notes .card-kit h3 { margin: 0 0 10px; font: 600 15px/1.3 "Inter Tight", sans-serif; }
+.notes ul { margin: 0; padding-left: 18px; color: var(--paper-text); }
+.notes li { margin: 4px 0; }
+
+/* ===== mappa (comune, colori da variabili del tema) ===== */
+.map { position: relative; background: var(--map-bg); overflow: hidden; }
+.map svg { display: block; width: 100%; height: 100%; }
+.map .blk { fill: var(--map-block); }
+.map .st { stroke: var(--map-street); fill: none; stroke-linecap: round; }
+.map .st-main { stroke: var(--map-main); fill: none; stroke-linecap: round; }
+.map .river { stroke: var(--map-river); fill: none; stroke-linecap: round; }
+.map .park { fill: var(--map-park); }
+.map .lm { font: var(--map-lm-font); fill: var(--map-lm); letter-spacing: var(--map-lm-track, 0); }
+.map .pin circle { fill: var(--pin); stroke: var(--pin-ring); stroke-width: 2; transition: r .15s; }
+.map .pin text { font: 600 15px/1 "Inter Tight", sans-serif; fill: var(--pin-ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.map .pin.hot circle { fill: var(--pin-hot); r: 20; }
+.map .pin { cursor: pointer; }
+.listmap .map { align-self: start; position: sticky; top: 56px; aspect-ratio: 800 / 623; min-height: 0 !important; }
+.map-note { position: absolute; left: 12px; bottom: 10px; font: 11px/1.3 "Inter Tight", sans-serif; color: var(--map-lm); opacity: .8; }
+
+/* ===================================================================
+   1 · SALOTTO   classico, simmetrico, Cormorant Garamond + Mulish
+   =================================================================== */
+.t1 { --bg: #F6F2EA; --ink: #1E1C19; --mute: #6B655C; --line: #DCD4C6; --brass: #9C7A4B; --dark: #1B2A2C;
+  --serif: "Cormorant Garamond", Garamond, Georgia, serif; --sans: "Mulish", "Helvetica Neue", Arial, sans-serif;
+  --map-bg: #EFE9DD; --map-block: #E6DECF; --map-street: #F8F4EC; --map-main: #FFFFFF; --map-river: #B9CDCB; --map-park: #DCE0CC;
+  --map-lm: #7C7365; --map-lm-font: italic 400 20px "Cormorant Garamond", serif;
+  --pin: #1E1C19; --pin-ring: #F6F2EA; --pin-ink: #F6F2EA; --pin-hot: #007A8C; }
+.t1 .site { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.t1 .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 48px; border-bottom: 1px solid var(--line); }
+.t1 .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.t1 .nav ul:last-child { justify-content: flex-end; }
+.t1 .nav img { height: 30px; }
+.t1 .hero { position: relative; height: 620px; display: grid; place-items: center; text-align: center; color: #fff; }
+.t1 .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t1 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(20 18 15 / .15), rgb(20 18 15 / .55)); }
+.t1 .hero-in { position: relative; z-index: 1; max-width: 760px; padding: 0 24px; }
+.t1 .eyebrow { font: 600 11px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; }
+.t1 .hero h2 { font: 300 80px/1.02 var(--serif); margin: 22px 0 18px; letter-spacing: -.01em; }
+.t1 .hero h2 em { font-style: italic; }
+.t1 .rule { width: 72px; height: 1px; background: currentColor; margin: 0 auto 22px; opacity: .8; }
+.t1 .hero p { font: 400 17px/1.6 var(--sans); max-width: 520px; margin: 0 auto 30px; }
+.t1 .btn { display: inline-block; padding: 15px 30px; font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border: 1px solid currentColor; }
+.t1 .btn.solid { background: #fff; color: var(--ink); border-color: #fff; }
+.t1 .btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.t1 .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.t1 .intro { text-align: center; padding: 88px 24px 72px; max-width: 760px; margin: 0 auto; }
+.t1 .intro h3 { font: 300 46px/1.1 var(--serif); margin: 18px 0 16px; }
+.t1 .intro p { color: var(--mute); margin: 0; }
+/* elenco + mappa */
+.t1 .listmap { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.t1 .list { padding: 40px 48px; }
+.t1 .list h3 { font: 300 40px/1.1 var(--serif); margin: 0 0 6px; }
+.t1 .list .count { color: var(--mute); font-size: 14px; margin-bottom: 26px; }
+.t1 .item { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 18px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.t1 .item img { width: 150px; height: 112px; object-fit: cover; }
+.t1 .item .n { font: 600 10px/1 var(--sans); letter-spacing: .22em; color: var(--brass); text-transform: uppercase; }
+.t1 .item h4 { font: 400 28px/1.1 var(--serif); margin: 8px 0 6px; }
+.t1 .item p { margin: 0; font-size: 14px; color: var(--mute); }
+.t1 .item.hot h4 { color: #007A8C; }
+.t1 .map { min-height: 640px; border-left: 1px solid var(--line); }
+
+/* ===================================================================
+   2 · GALLERIA   contemporaneo, griglia e monospazio, Instrument Serif
+   =================================================================== */
+.t2 { --bg: #EFEEEA; --paper: #F8F7F4; --ink: #111111; --mute: #5F5F5B; --line: #D4D2CC; --dark: #161616;
+  --serif: "Instrument Serif", "Times New Roman", serif; --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --map-bg: #E4E3DF; --map-block: #D9D8D3; --map-street: #EFEEEA; --map-main: #F8F7F4; --map-river: #BFC4C4; --map-park: #D2D4CC;
+  --map-lm: #5F5F5B; --map-lm-font: 500 13px "IBM Plex Mono", monospace; --map-lm-track: .08em;
+  --pin: #111111; --pin-ring: #EFEEEA; --pin-ink: #FFFFFF; --pin-hot: #007A8C; }
+.t2 .site { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.t2 .mono { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.t2 .nav { display: flex; align-items: center; gap: 16px; padding: 18px 32px; }
+.t2 .nav img { height: 28px; }
+.t2 .nav .sp { flex: 1; }
+.t2 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border-radius: 99px; background: var(--paper); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.t2 .pill i { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 12px; }
+.t2 .pill.dark { background: var(--ink); color: #fff; }
+.t2 .pill.dark i { background: #fff; color: var(--ink); }
+.t2 .pill.plain { padding: 9px 16px; }
+.t2 .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+.t2 .hero .ph { position: relative; }
+.t2 .hero .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t2 .hero .ph .cap { position: absolute; left: 24px; right: 24px; bottom: 20px; display: flex; justify-content: space-between; color: #fff; }
+.t2 .hero .ph .city { font: 400 46px/1 var(--serif); }
+.t2 .hero .tx { padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; position: relative;
+  border-left: 1px solid var(--line); }
+.t2 .hero h2 { font: 400 76px/.98 var(--serif); margin: 18px 0 22px; letter-spacing: -.01em; }
+.t2 .hero h2 em { font-style: italic; }
+.t2 .hero p { max-width: 430px; color: #2F2F2C; margin: 0 0 28px; font-size: 16px; }
+.t2 .hero .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.t2 .vert { position: absolute; right: 16px; top: 50%; transform: rotate(90deg) translateX(50%); transform-origin: right center; color: var(--mute); }
+.t2 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.t2 .stats div { padding: 22px 32px; border-right: 1px solid var(--line); }
+.t2 .stats div:last-child { border-right: 0; }
+.t2 .stats b { display: block; font: 400 44px/1 var(--serif); margin-bottom: 6px; }
+/* elenco + mappa */
+.t2 .listmap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; padding: 48px 32px; }
+.t2 .list h3 { font: 400 50px/1 var(--serif); margin: 10px 0 24px; }
+.t2 .item { display: grid; grid-template-columns: 34px 120px 1fr auto; gap: 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.t2 .item:last-child { border-bottom: 1px solid var(--line); }
+.t2 .item img { width: 120px; height: 84px; object-fit: cover; border-radius: 4px; }
+.t2 .item h4 { font: 400 28px/1.05 var(--serif); margin: 0 0 4px; }
+.t2 .item .arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .15s; }
+.t2 .item.hot .arrow { background: var(--ink); color: #fff; border-color: var(--ink); }
+.t2 .item.hot h4 em { color: #007A8C; }
+.t2 .map { margin-left: 32px; border-radius: 14px; min-height: 560px; }
+
+/* ===================================================================
+   3 · TETTI   luminoso, editoriale da rivista, Newsreader + Figtree
+   Colori presi dalla terrazza: intonaco, cielo, petrolio del logo, giallo delle ceramiche.
+   =================================================================== */
+.t3 { --bg: #F4F6F5; --paper: #FFFFFF; --ink: #102A33; --mute: #566B71; --text: #3C4F55; --line: #D6E0E0; --deep: #0E4651; --sky: #DCEBEE; --sun: #F2C230; --accent: #007A8C;
+  --serif: "Newsreader", Georgia, serif; --sans: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --map-bg: #E9EFEF; --map-block: #DCE5E5; --map-street: #F6F9F9; --map-main: #FFFFFF; --map-river: #A7CDD3; --map-park: #D5E3D3;
+  --map-lm: #4D6369; --map-lm-font: italic 400 19px "Newsreader", serif;
+  --pin: #0E4651; --pin-ring: #FFFFFF; --pin-ink: #FFFFFF; --pin-hot: #F2C230; }
+.t3 .map .pin.hot text { fill: var(--ink); }
+.t3 .site { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+.t3 .nav { display: flex; align-items: center; gap: 30px; padding: 20px 44px; }
+.t3 .nav img { height: 30px; }
+.t3 .nav .sp { flex: 1; }
+.t3 .nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
+.t3 .btn { display: inline-block; padding: 14px 24px; border-radius: 4px; background: var(--deep); color: var(--paper); font: 600 15px/1 var(--sans); text-decoration: none; }
+.t3 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.t3 .btn.sun { background: var(--sun); color: var(--ink); }
+.t3 .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; padding: 28px 44px 64px; align-items: center; }
+.t3 .kicker { font: 600 13px/1 var(--sans); color: var(--accent); letter-spacing: .04em; }
+.t3 .hero h2 { font: 400 86px/.96 var(--serif); font-optical-sizing: auto; margin: 18px 0 22px; letter-spacing: -.025em; }
+.t3 .hero h2 em { font-style: italic; color: var(--accent); }
+.t3 .hero p { font-size: 18px; color: var(--text); margin: 0 0 28px; max-width: 460px; }
+.t3 .hero .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.t3 .hero figure { margin: 0; position: relative; }
+.t3 .hero figure img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; border-radius: 4px; }
+.t3 .hero figure .stamp { position: absolute; left: -26px; bottom: -26px; width: 132px; height: 132px; border-radius: 50%; background: var(--deep); color: var(--paper); display: grid; place-items: center; text-align: center; font: italic 400 18px/1.15 var(--serif); padding: 16px; transform: rotate(-8deg); }
+.t3 .hero figcaption { font: italic 400 15px/1.3 var(--serif); color: var(--mute); margin-top: 10px; text-align: right; }
+.t3 .band { background: var(--sky); color: var(--ink); padding: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.t3 .band h4 { font: 400 26px/1.15 var(--serif); margin: 0 0 8px; }
+.t3 .band p { margin: 0; color: var(--text); font-size: 15px; }
+/* elenco + mappa */
+.t3 .listmap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 64px 44px; }
+.t3 .list h3 { font: 400 54px/1 var(--serif); margin: 12px 0 28px; letter-spacing: -.01em; }
+.t3 .list h3 em { font-style: italic; color: var(--accent); }
+.t3 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; }
+.t3 .item { cursor: pointer; }
+.t3 .item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+.t3 .item .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--deep); color: var(--paper); font: 600 11px/1 var(--sans); margin: 12px 8px 0 0; vertical-align: middle; }
+.t3 .item h4 { display: inline; font: 400 23px/1.15 var(--serif); vertical-align: middle; }
+.t3 .item p { margin: 6px 0 0; font-size: 14px; color: var(--mute); }
+.t3 .item.hot .n { background: var(--sun); color: var(--ink); }
+.t3 .item.hot h4 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.t3 .map { border-radius: 4px; min-height: 620px; position: sticky; top: 60px; }
+
+/* ===== Brief ===== */
+.brief h2 { font: 400 40px/1.1 "Inter Tight", sans-serif; letter-spacing: -.015em; margin: 0 0 12px; }
+.brief .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.brief .card-kit h3 { margin: 0 0 8px; font: 600 16px/1.3 "Inter Tight", sans-serif; }
+.brief .card-kit p, .brief .card-kit li { color: var(--paper-text); }
+.brief .card-kit ul { padding-left: 18px; margin: 8px 0 0; }
+.brief .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.brief .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.brief .dir { background: var(--paper); color: var(--paper-ink); border-radius: 10px; overflow: hidden; cursor: pointer; text-align: left; border: 0; padding: 0; }
+.brief .dir .sample { height: 170px; display: grid; place-items: center; font-size: 46px; }
+.brief .dir div.tx { padding: 18px 20px 22px; }
+.brief .dir h3 { margin: 0 0 6px; font: 600 17px/1.3 "Inter Tight", sans-serif; }
+.brief .dir p { margin: 0; color: var(--paper-text); font-size: 15px; }
+
+/* ===== Schermi stretti ===== */
+@media (max-width: 960px) {
+  .head, .kit, .notes, .brief .cols, .brief .refs, .brief .dirs { grid-template-columns: 1fr; }
+  .head h1 { font-size: 42px; }
+  .t1 .nav { grid-template-columns: 1fr; justify-items: center; gap: 14px; padding: 18px 16px; }
+  .t1 .nav ul { gap: 16px; flex-wrap: wrap; justify-content: center !important; }
+  .t1 .hero { height: 520px; } .t1 .hero h2 { font-size: 50px; }
+  .t1 .listmap, .t2 .listmap, .t3 .listmap, .t2 .hero, .t3 .hero { grid-template-columns: 1fr; }
+  .t1 .list { padding: 32px 16px; }
+  .t1 .item { grid-template-columns: 110px 1fr; } .t1 .item img { width: 110px; height: 84px; }
+  .t1 .map, .t3 .map { border-left: 0; }
+  .listmap .map { position: static; }
+  .t2 .nav { padding: 14px 16px; flex-wrap: wrap; } .t2 .nav .hide-s { display: none; }
+  .t2 .hero .ph { min-height: 340px; } .t2 .hero .tx { padding: 40px 16px; } .t2 .hero h2 { font-size: 50px; }
+  .t2 .vert { display: none; }
+  .t2 .stats { grid-template-columns: 1fr 1fr; } .t2 .stats div:nth-child(2) { border-right: 0; } .t2 .stats div { padding: 18px 16px; border-bottom: 1px solid var(--line); }
+  .t2 .listmap { padding: 32px 16px; } .t2 .map { margin: 24px 0 0; min-height: 420px; }
+  .t2 .item { grid-template-columns: 26px 84px 1fr; } .t2 .item img { width: 84px; height: 64px; } .t2 .item .arrow { display: none; } .t2 .item h4 { font-size: 23px; }
+  .t3 .nav { padding: 16px; gap: 16px; flex-wrap: wrap; } .t3 .nav .hide-s { display: none; }
+  .t3 .hero { padding: 16px 16px 56px; } .t3 .hero h2 { font-size: 54px; } .t3 .hero figure .stamp { left: 10px; width: 108px; height: 108px; font-size: 15px; }
+  .t3 .band { grid-template-columns: 1fr; padding: 32px 16px; }
+  .t3 .listmap { padding: 40px 16px; } .t3 .grid { grid-template-columns: 1fr 1fr; gap: 18px 12px; } .t3 .item h4 { font-size: 19px; }
+  .type-row { flex-direction: column; gap: 6px; } .type-row .meta { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="dock">
+  <div class="dock-in">
+    <b>EasyGuest</b><span class="mute">proposte di stile · novembre 2026</span>
+    <div class="spacer"></div>
+    <div class="tabs" role="tablist" aria-label="Tavole">
+      <button role="tab" data-t="brief" aria-selected="true">Brief</button>
+      <button role="tab" data-t="t1" aria-selected="false">1 · Salotto</button>
+      <button role="tab" data-t="t2" aria-selected="false">2 · Galleria</button>
+      <button role="tab" data-t="t3" aria-selected="false">3 · Tetti</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BRIEF ================= -->
+<section class="board brief on" id="brief">
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <div class="num">Punto di partenza</div>
+        <h1>Tre direzioni di stile</h1>
+      </div>
+      <p>Queste tavole servono a scegliere il tono del sito, prima di disegnare le pagine. Ogni direzione mostra la home, l’elenco degli appartamenti con la mappa, i colori e i caratteri. I contenuti e le foto sono quelli reali.</p>
+    </div>
+
+    <div class="cols">
+      <div class="card-kit"><h3>Cosa è emerso</h3><ul>
+        <li>Cortile era leggibile ma ricordava troppo Airbnb.</li>
+        <li>Portici non rappresentava il mood: niente archi. Interessano invece i caratteri graziati e un tono più elegante.</li>
+      </ul></div>
+      <div class="card-kit"><h3>Cosa cambia nel sito</h3><ul>
+        <li>Niente suddivisione in quartieri.</li>
+        <li>Niente ricerca con date e filtri.</li>
+        <li>Un elenco delle case con una mappa che ne mostra la posizione.</li>
+      </ul></div>
+      <div class="card-kit"><h3>Cosa resta</h3><ul>
+        <li>Il logo e il suo teal.</li>
+        <li>Il posizionamento boutique: case scelte, seguite di persona, dal 2015.</li>
+        <li>Italiano e inglese.</li>
+      </ul></div>
+    </div>
+
+    <div class="label">Le reference del cliente</div>
+    <div class="refs">
+      <div class="card-kit"><h3>Batra Property Management</h3>
+        <p>Foto in bianco e nero, fondo grigio caldo, grandi titoli senza grazie, piccole etichette in carattere monospazio (anche le coordinate della città), bottoni a pillola con freccia, una griglia di linee sottili. Parla soprattutto ai proprietari.</p></div>
+      <div class="card-kit"><h3>Keller Williams NYC</h3>
+        <p>Lusso immobiliare classico: Cormorant Garamond per i titoli, maiuscole spaziate per i menu, composizione centrata, filetti sottili, nero e bianco con foto a tutta pagina.</p></div>
+    </div>
+    <div class="card-kit" style="margin-top:20px">
+      <h3>Cosa hanno in comune</h3>
+      <p style="margin:0">Sono siti di un marchio, non di un portale di prenotazione: poco colore, tanto spazio, tipografia grande, nessuna griglia di schede con filtri. È questo che li allontana da Airbnb, più dei singoli caratteri. Entrambi però contano su foto professionali, quindi la resa finale dipenderà molto dalla qualità delle immagini.</p>
+    </div>
+
+    <div class="label">Le tre direzioni</div>
+    <div class="dirs">
+      <button class="dir" data-go="t1"><div class="sample" style="background:#F6F2EA;font-family:'Cormorant Garamond',serif;font-weight:300;color:#1E1C19">Salotto</div>
+        <div class="tx"><h3>1 · Salotto</h3><p>Classica e simmetrica, vicina a Keller Williams. Il tono di un palazzo torinese con soffitti affrescati.</p></div></button>
+      <button class="dir" data-go="t2"><div class="sample" style="background:#EFEEEA;font-family:'Instrument Serif',serif;color:#111">Galleria</div>
+        <div class="tx"><h3>2 · Galleria</h3><p>Contemporanea ed essenziale, vicina a Batra, ma con un graziato al posto del bastoni.</p></div></button>
+      <button class="dir" data-go="t3"><div class="sample" style="background:#DCEBEE;font-family:'Newsreader',serif;color:#0E4651;font-style:italic">Tetti</div>
+        <div class="tx"><h3>3 · Tetti</h3><p>Luminosa e accogliente, da rivista di viaggio. Il petrolio del logo e il giallo delle terrazze di Torino.</p></div></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 1 · SALOTTO ================= -->
+<section class="board t1" id="t1">
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <div class="num">Direzione 1</div>
+        <h1>Salotto</h1>
+        <div class="kw"><span>classica</span><span>simmetrica</span><span>silenziosa</span></div>
+      </div>
+      <p>Un graziato sottile e luminoso, composizione centrata, maiuscole spaziate per i menu, filetti al posto delle cornici. La foto occupa tutta la larghezza e il testo ci sta sopra. È la più vicina a Keller Williams e al lusso immobiliare classico.</p>
+    </div>
+
+    <div class="label">Home</div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>easyguest.it</span></div>
+      <div class="site">
+        <nav class="nav">
+          <ul><li>Appartamenti</li><li>Proprietari</li></ul>
+          <img src="../prototipo-layout/img/logo-wordmark.svg" alt="EasyGuest">
+          <ul><li>Chi siamo</li><li>Contatti</li><li>EN</li></ul>
+        </nav>
+        <div class="hero">
+          <img src="../prototipo-layout/img/g-the-heritage-03.jpg" alt="">
+          <div class="hero-in">
+            <div class="eyebrow">Torino · dal 2015</div>
+            <h2>Case scelte nel cuore<br><em>di Torino</em></h2>
+            <div class="rule"></div>
+            <p>Seguiamo di persona un numero limitato di appartamenti nel centro di Torino.</p>
+            <div class="btns"><a class="btn solid" href="#t1">Scopri le case</a><a class="btn" href="#t1">Affida la tua casa</a></div>
+          </div>
+        </div>
+        <div class="intro">
+          <div class="eyebrow" style="color:var(--brass)">EasyGuest</div>
+          <h3>Ogni casa ha qualcuno che la conosce</h3>
+          <p>Cristina e il suo gruppo scelgono gli appartamenti uno per uno, li preparano prima di ogni arrivo e rispondono agli ospiti durante tutto il soggiorno.</p>
+        </div>
+        <div class="listmap" data-list>
+          <div class="list">
+            <h3>Gli appartamenti</h3>
+            <div class="count">17 case nel centro di Torino</div>
+            <div class="items"></div>
+          </div>
+          <div class="map"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Colori e caratteri</div>
+    <div class="kit">
+      <div class="card-kit"><div class="swatches">
+        <div class="sw"><div style="background:#F6F2EA"></div><p><b>Avorio</b><code>#F6F2EA</code></p></div>
+        <div class="sw"><div style="background:#1E1C19"></div><p><b>Inchiostro</b><code>#1E1C19</code></p></div>
+        <div class="sw"><div style="background:#9C7A4B"></div><p><b>Ottone</b><code>#9C7A4B</code></p></div>
+        <div class="sw"><div style="background:#DCD4C6"></div><p><b>Filetto</b><code>#DCD4C6</code></p></div>
+        <div class="sw"><div style="background:#007A8C"></div><p><b>Teal EasyGuest</b><code>#007A8C</code></p></div>
+        <div class="sw"><div style="background:#1B2A2C"></div><p><b>Notte</b><code>#1B2A2C</code></p></div>
+      </div></div>
+      <div class="card-kit">
+        <div class="type-row"><div class="meta"><b>Titoli</b>Cormorant Garamond Light</div><div style="font:300 46px/1 'Cormorant Garamond',serif">Case scelte <em>a Torino</em></div></div>
+        <div class="type-row"><div class="meta"><b>Etichette</b>Mulish 600, maiuscolo spaziato</div><div style="font:600 12px/1 Mulish,sans-serif;letter-spacing:.24em">APPARTAMENTI · PROPRIETARI</div></div>
+        <div class="type-row"><div class="meta"><b>Testo</b>Mulish 400</div><div style="font:400 16px/1.55 Mulish,sans-serif;color:#4B463F">Ogni casa è seguita da una persona che la conosce.</div></div>
+        <div class="type-row"><div class="meta"><b>Bottoni</b>Rettangolari, contorno sottile</div><div class="site" style="background:transparent;display:flex;gap:10px;flex-wrap:wrap"><a class="btn dark" href="#t1">Prenota</a><a class="btn" href="#t1" style="color:#1E1C19">Scopri</a></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="card-kit"><h3>Perché funziona</h3><ul><li>Trasmette subito eleganza e affidabilità, anche a chi affida la propria casa.</li><li>Valorizza gli appartamenti d’epoca: soffitti affrescati, volte, parquet.</li><li>Il teal resta, ma solo per i dettagli attivi.</li></ul></div>
+      <div class="card-kit"><h3>A cosa fare attenzione</h3><ul><li>È un linguaggio molto usato dal lusso immobiliare: rischia di somigliare a molti altri siti.</li><li>Il carattere sottile chiede foto luminose e di buona qualità.</li><li>Più formale delle altre due: meno calore verso gli ospiti.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · GALLERIA ================= -->
+<section class="board t2" id="t2">
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <div class="num">Direzione 2</div>
+        <h1>Galleria</h1>
+        <div class="kw"><span>contemporanea</span><span>essenziale</span><span>grafica</span></div>
+      </div>
+      <p>Riprende da Batra la struttura: fondo grigio caldo, foto grandi divise dal testo, etichette in monospazio con le coordinate di Torino, bottoni a pillola, linee sottili che dividono lo spazio. Al posto del bastoni c’è un graziato stretto ed elegante, che la rende meno tecnica e più torinese.</p>
+    </div>
+
+    <div class="label">Home</div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>easyguest.it</span></div>
+      <div class="site">
+        <nav class="nav">
+          <img src="../prototipo-layout/img/logo-wordmark.svg" alt="EasyGuest">
+          <div class="sp"></div>
+          <span class="mono hide-s" style="color:var(--mute)">+39 011 000 0000</span>
+          <a class="pill plain" href="#t2">IT · EN</a>
+          <a class="pill dark" href="#t2"><i>≡</i>Menu</a>
+        </nav>
+        <div class="hero">
+          <div class="ph">
+            <img src="../prototipo-layout/img/g-casa-quadrilatero-00.jpg" alt="">
+            <div class="cap"><span class="city">Torino</span><span class="mono" style="align-self:end">45.0703° N · 7.6869° E</span></div>
+          </div>
+          <div class="tx">
+            <div class="mono">● Property manager boutique · dal 2015</div>
+            <h2>Diciassette case,<br><em>seguite una per una</em></h2>
+            <p>Scegliamo e curiamo di persona un numero limitato di appartamenti nel centro di Torino. Per gli ospiti e per i proprietari.</p>
+            <div class="btns"><a class="pill dark" href="#t2"><i>↗</i>Gli appartamenti</a><a class="pill" href="#t2"><i>↗</i>Per i proprietari</a></div>
+            <span class="vert mono">Torino · Italia</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div><b>2015</b><span class="mono" style="color:var(--mute)">tra i primi a Torino</span></div>
+          <div><b>17</b><span class="mono" style="color:var(--mute)">case in centro</span></div>
+          <div><b>Centro</b><span class="mono" style="color:var(--mute)">tutto a piedi</span></div>
+          <div><b>IT · EN</b><span class="mono" style="color:var(--mute)">sempre una persona</span></div>
+        </div>
+        <div class="listmap" data-list>
+          <div class="list">
+            <div class="mono" style="color:var(--mute)">● Appartamenti</div>
+            <h3>Dove stare a Torino</h3>
+            <div class="items"></div>
+          </div>
+          <div class="map"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Colori e caratteri</div>
+    <div class="kit">
+      <div class="card-kit"><div class="swatches">
+        <div class="sw"><div style="background:#EFEEEA"></div><p><b>Calce</b><code>#EFEEEA</code></p></div>
+        <div class="sw"><div style="background:#F8F7F4"></div><p><b>Carta</b><code>#F8F7F4</code></p></div>
+        <div class="sw"><div style="background:#111111"></div><p><b>Nero</b><code>#111111</code></p></div>
+        <div class="sw"><div style="background:#D4D2CC"></div><p><b>Linea</b><code>#D4D2CC</code></p></div>
+        <div class="sw"><div style="background:#007A8C"></div><p><b>Teal EasyGuest</b><code>#007A8C</code></p></div>
+      </div></div>
+      <div class="card-kit">
+        <div class="type-row"><div class="meta"><b>Titoli</b>Instrument Serif</div><div style="font:400 48px/1 'Instrument Serif',serif">Seguite <em>una per una</em></div></div>
+        <div class="type-row"><div class="meta"><b>Etichette</b>IBM Plex Mono</div><div style="font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em">● 45.0703° N · 7.6869° E</div></div>
+        <div class="type-row"><div class="meta"><b>Testo</b>Inter Tight 400</div><div style="font:400 16px/1.55 'Inter Tight',sans-serif;color:#2F2F2C">Ogni casa è seguita da una persona che la conosce.</div></div>
+        <div class="type-row"><div class="meta"><b>Bottoni</b>Pillola con freccia</div><div class="site" style="background:transparent;display:flex;gap:10px;flex-wrap:wrap"><a class="pill dark" href="#t2"><i>↗</i>Prenota</a><a class="pill" href="#t2" style="background:#EFEEEA"><i>↗</i>Scopri</a></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="card-kit"><h3>Perché funziona</h3><ul><li>È la più lontana da Airbnb: sembra il sito di uno studio, non di un portale.</li><li>Il fondo neutro lascia tutto lo spazio alle foto.</li><li>Parla bene anche ai proprietari, come Batra.</li></ul></div>
+      <div class="card-kit"><h3>A cosa fare attenzione</h3><ul><li>Può risultare fredda per chi cerca una casa per le vacanze. Foto calde e luminose aiutano a bilanciarla.</li><li>Il monospazio va usato poco, solo per etichette e numeri.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · TETTI ================= -->
+<section class="board t3" id="t3">
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <div class="num">Direzione 3</div>
+        <h1>Tetti</h1>
+        <div class="kw"><span>luminosa</span><span>accogliente</span><span>editoriale</span></div>
+      </div>
+      <p>Un graziato da rivista con un corsivo espressivo, un fondo chiaro come un intonaco, il petrolio del logo per i dettagli forti e un giallo luminoso per gli accenti. I colori vengono dalla terrazza sui tetti di Via Po. Ha l’impaginazione di una rivista di viaggio e mette al centro l’accoglienza.</p>
+    </div>
+
+    <div class="label">Home</div>
+    <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>easyguest.it</span></div>
+      <div class="site">
+        <nav class="nav">
+          <img src="../prototipo-layout/img/logo-wordmark.svg" alt="EasyGuest">
+          <div class="sp"></div>
+          <a class="hide-s" href="#t3">Appartamenti</a><a class="hide-s" href="#t3">Per i proprietari</a><a class="hide-s" href="#t3">Chi siamo</a>
+          <a href="#t3" style="color:var(--mute)">IT · EN</a>
+          <a class="btn" href="#t3" style="padding:11px 18px;font-size:14px">Contattaci</a>
+        </nav>
+        <div class="hero">
+          <div>
+            <div class="kicker">Property manager boutique a Torino, dal 2015</div>
+            <h2>Torino,<br>vista <em>da casa</em></h2>
+            <p>Diciassette appartamenti in centro, scelti e seguiti di persona. Restiamo a disposizione per tutto il soggiorno.</p>
+            <div class="btns"><a class="btn sun" href="#t3">Scopri le case</a><a class="btn ghost" href="#t3">Affida la tua casa</a></div>
+          </div>
+          <figure>
+            <img src="../prototipo-layout/img/g-terrazza-sui-tetti-08.jpg" alt="">
+            <figcaption>La Terrazza sui Tetti, Via Po</figcaption>
+          </figure>
+        </div>
+        <div class="band">
+          <div><h4>Case scelte</h4><p>Un numero limitato di appartamenti, ognuno visitato e preparato da noi.</p></div>
+          <div><h4>Una persona, non un call center</h4><p>Risponde chi conosce la casa, in italiano e in inglese.</p></div>
+          <div><h4>Nel centro</h4><p>Dal Quadrilatero alla Mole, tutto si raggiunge a piedi.</p></div>
+        </div>
+        <div class="listmap" data-list>
+          <div class="list">
+            <div class="kicker">Gli appartamenti</div>
+            <h3>Dove <em>dormire</em> a Torino</h3>
+            <div class="items grid"></div>
+          </div>
+          <div class="map"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label">Colori e caratteri</div>
+    <div class="kit">
+      <div class="card-kit"><div class="swatches">
+        <div class="sw"><div style="background:#F4F6F5"></div><p><b>Intonaco</b><code>#F4F6F5</code></p></div>
+        <div class="sw"><div style="background:#DCEBEE"></div><p><b>Cielo</b><code>#DCEBEE</code></p></div>
+        <div class="sw"><div style="background:#0E4651"></div><p><b>Petrolio</b><code>#0E4651</code></p></div>
+        <div class="sw"><div style="background:#F2C230"></div><p><b>Giallo terrazza</b><code>#F2C230</code></p></div>
+        <div class="sw"><div style="background:#102A33"></div><p><b>Blu notte</b><code>#102A33</code></p></div>
+        <div class="sw"><div style="background:#007A8C"></div><p><b>Teal EasyGuest</b><code>#007A8C</code></p></div>
+      </div></div>
+      <div class="card-kit">
+        <div class="type-row"><div class="meta"><b>Titoli</b>Newsreader, corsivo per l’accento</div><div style="font:400 50px/1 Newsreader,serif;letter-spacing:-.02em;color:#102A33">Vista <em style="color:#007A8C">da casa</em></div></div>
+        <div class="type-row"><div class="meta"><b>Didascalie</b>Newsreader corsivo</div><div style="font:italic 400 18px/1.3 Newsreader,serif;color:#566B71">La Terrazza sui Tetti, Via Po</div></div>
+        <div class="type-row"><div class="meta"><b>Testo</b>Figtree 400</div><div style="font:400 16px/1.55 Figtree,sans-serif;color:#3C4F55">Ogni casa è seguita da una persona che la conosce.</div></div>
+        <div class="type-row"><div class="meta"><b>Bottoni</b>Pieni, angoli appena smussati</div><div class="site" style="background:transparent;display:flex;gap:10px;flex-wrap:wrap"><a class="btn sun" href="#t3">Prenota</a><a class="btn ghost" href="#t3">Scopri</a></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="card-kit"><h3>Perché funziona</h3><ul><li>È la più luminosa e la più vicina all’esperienza dell’ospite.</li><li>Il corsivo dà personalità ai titoli senza diventare formale.</li><li>Le foto a colori e luminose, come quelle delle terrazze, rendono al meglio.</li></ul></div>
+      <div class="card-kit"><h3>A cosa fare attenzione</h3><ul><li>È la meno vicina alle due reference.</li><li>Il giallo va usato poco: un bottone o un dettaglio per schermata.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===== Dati: appartamenti con posizione indicativa (da indirizzo) ===== */
+const IMG = '../prototipo-layout/img/';
+const APTS = [
+  ['the-heritage','The Heritage','Centro storico',9,4,45.0693,7.6862],
+  ['terrazza-sui-tetti','La Terrazza sui Tetti','Via Po',6,2,45.0682,7.6928],
+  ['maison-chic','Maison Chic','Corso Re Umberto',6,2,45.0640,7.6740],
+  ['obelisque-1850','Obelisque 1850','Piazza Savoia',6,2,45.0742,7.6800],
+  ['charmant-maison','Charmant Maison','Piazza Palazzo di Città',6,2,45.0731,7.6815],
+  ['loft-augusta','Loft Augusta','Centro storico',4,1,45.0715,7.6880],
+  ['cozy-flat-gioberti','Cozy Flat Gioberti','Via Gioberti',4,1,45.0624,7.6712],
+  ['bright-loft','The Bright Loft','Via Rattazzi',4,1,45.0662,7.6812],
+  ['casa-pietro-micca','Sentirsi a casa in Centro','Via Pietro Micca',8,2,45.0702,7.6815],
+  ['casetta-in-centro','La tua Casetta in Centro','Via Arsenale',4,1,45.0661,7.6760],
+  ['mole-33','Mole 33','Via Verdi',4,1,45.0702,7.6948],
+  ['rifugio-di-charme','Rifugio di Charme','Piazza Emanuele Filiberto',6,2,45.0766,7.6792],
+  ['torino-bohemienne','Torino Bohémienne','Via Artisti',5,2,45.0700,7.6992],
+  ['loft-33','Loft 33','Via Verdi',4,1,45.0708,7.6956],
+  ['casa-quadrilatero','La tua casa nel Quadrilatero','Via Santa Chiara',9,3,45.0766,7.6768],
+  ['my-home-turin','My Home Turin','Via Maria Vittoria',10,4,45.0660,7.6900],
+  ['mansarda-porta-nuova','Mansarda a Porta Nuova','Via dell’Arsenale',4,1,45.0656,7.6768],
+];
+/* proiezione semplice sul riquadro del centro */
+const BOX = { n: 45.0800, s: 45.0590, w: 7.6680, e: 7.7060 };
+const W = 800, H = Math.round(W * ((BOX.n - BOX.s) * 111) / ((BOX.e - BOX.w) * 78.7));
+const P = (lat, lng) => [ (lng - BOX.w) / (BOX.e - BOX.w) * W, (BOX.n - lat) / (BOX.n - BOX.s) * H ];
+
+function mapSVG() {
+  const L = (pts, cls, w) => `<path class="${cls}" stroke-width="${w}" d="M${pts.map(p => P(...p).map(v => v.toFixed(1)).join(' ')).join(' L')}"/>`;
+  // isolati: griglia leggermente ruotata come il centro di Torino
+  let blocks = '';
+  const ang = -0.06, cx = W * .45, cy = H * .5;
+  for (let i = -6; i < 14; i++) for (let j = -6; j < 12; j++) {
+    const x = i * 58, y = j * 52, rx = x * Math.cos(ang) - y * Math.sin(ang) + 20, ry = x * Math.sin(ang) + y * Math.cos(ang) + 10;
+    if (rx < -80 || rx > W + 40 || ry < -80 || ry > H + 40) continue;
+    const [px] = [rx]; if (px > P(45.07, 7.7025)[0] - 30) continue; // oltre il Po: niente griglia
+    blocks += `<rect class="blk" x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="46" height="40" rx="2" transform="rotate(${(ang * 57.3).toFixed(2)} ${rx.toFixed(1)} ${ry.toFixed(1)})"/>`;
+  }
+  const river = [[45.0820,7.7060],[45.0760,7.7048],[45.0700,7.7036],[45.0650,7.7032],[45.0610,7.6990],[45.0575,7.6930]];
+  const viaRoma = [[45.0712,7.6852],[45.0680,7.6830],[45.0640,7.6800],[45.0622,7.6785]];
+  const viaPo = [[45.0712,7.6862],[45.0690,7.6920],[45.0665,7.6985],[45.0652,7.7012]];
+  const viaGaribaldi = [[45.0735,7.6700],[45.0722,7.6780],[45.0712,7.6852]];
+  const corsoVE = [[45.0628,7.6690],[45.0622,7.6785],[45.0612,7.6900],[45.0605,7.6990]];
+  const corsoRM = [[45.0790,7.6690],[45.0785,7.6850],[45.0780,7.6990],[45.0770,7.7045]];
+  const pietroMicca = [[45.0712,7.6852],[45.0697,7.6800],[45.0685,7.6745]];
+  const parkReali = `<ellipse class="park" cx="${P(45.0748,7.6880)[0]}" cy="${P(45.0748,7.6880)[1]}" rx="70" ry="34"/>`;
+  const parkValentino = `<path class="park" d="M${P(45.0605,7.6905).join(' ')} L${P(45.0598,7.6975).join(' ')} L${P(45.0588,7.6960).join(' ')} L${P(45.0588,7.6890).join(' ')} Z"/>`;
+  const lm = (lat, lng, t, dx = 0, dy = 0) => { const [x, y] = P(lat, lng); return `<text class="lm" x="${x + dx}" y="${y + dy}">${t}</text>`; };
+  const pins = APTS.map((a, i) => { const [x, y] = P(a[5], a[6]); return `<g class="pin" data-i="${i}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${i + 1}</text></g>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mappa indicativa del centro di Torino con 17 appartamenti">
+    <rect width="${W}" height="${H}" fill="var(--map-bg)"/>${blocks}${parkReali}${parkValentino}
+    ${L(river, 'river', 26)}
+    ${L(corsoVE, 'st-main', 9)}${L(corsoRM, 'st-main', 9)}${L(viaRoma, 'st-main', 7)}${L(viaPo, 'st-main', 7)}${L(viaGaribaldi, 'st', 5)}${L(pietroMicca, 'st', 5)}
+    ${lm(45.0712,7.6852,'Piazza Castello',14,-14)}${lm(45.0690,7.6932,'Mole',14,22)}${lm(45.0618,7.6770,'Porta Nuova',-40,26)}
+    ${lm(45.0757,7.6800,'Quadrilatero',-90,-6)}${lm(45.0650,7.6995,'Piazza Vittorio',-40,26)}${lm(45.0720,7.7038,'Po',16,0)}${lm(45.0592,7.6930,'Valentino',-20,-12)}
+    ${pins}</svg>`;
+}
+
+/* ===== Elenco per ogni direzione ===== */
+const SHOW = [0, 1, 3, 10, 14, 12];
+function itemHTML(t, i) {
+  const a = APTS[i], img = `<img src="${IMG}c-${a[0]}.jpg" alt="" loading="lazy">`, n = String(i + 1).padStart(2, '0');
+  if (t === 't1') return `<div class="item" data-i="${i}">${img}<div><div class="n">N. ${n} · ${a[2]}</div><h4>${a[1]}</h4><p>${a[3]} ospiti · ${a[4]} ${a[4] > 1 ? 'camere' : 'camera'}</p></div></div>`;
+  if (t === 't2') return `<div class="item" data-i="${i}"><span class="mono" style="color:var(--mute)">${n}</span>${img}<div><h4><em>${a[1]}</em></h4><span class="mono" style="color:var(--mute)">${a[2]} · ${a[3]} ospiti</span></div><span class="arrow">↗</span></div>`;
+  return `<div class="item" data-i="${i}">${img}<span class="n">${i + 1}</span><h4>${a[1]}</h4><p>${a[2]} · ${a[3]} ospiti</p></div>`;
+}
+document.querySelectorAll('.board[class*="t"] [data-list]').forEach(box => {
+  const t = box.closest('.board').id;
+  box.querySelector('.items').innerHTML = SHOW.map(i => itemHTML(t, i)).join('');
+  const map = box.querySelector('.map');
+  map.innerHTML = mapSVG() + '<span class="map-note">Posizioni indicative</span>';
+  const hot = (i, on) => box.querySelectorAll(`[data-i="${i}"]`).forEach(el => el.classList.toggle('hot', on));
+  box.querySelectorAll('[data-i]').forEach(el => {
+    el.addEventListener('mouseenter', () => hot(el.dataset.i, true));
+    el.addEventListener('mouseleave', () => hot(el.dataset.i, false));
+  });
+});
+
+/* ===== Tab ===== */
+const tabs = [...document.querySelectorAll('.tabs button')];
+function show(id) {
+  if (!document.getElementById(id)) id = 'brief';
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === id));
+  document.querySelectorAll('.board').forEach(s => s.classList.toggle('on', s.id === id));
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+  window.scrollTo(0, 0);
+}
+tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+document.querySelectorAll('.board a[href^="#t"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1) || 'brief');
+</script>
+</body>
+</html>
