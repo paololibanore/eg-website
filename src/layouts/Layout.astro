@@ -3,6 +3,7 @@ import '../styles/base.css';
 import { Font } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
+import { LIVE } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -32,7 +33,7 @@ const langHref = { [lang]: Astro.url.pathname, [other]: alt } as Record<Lang, st
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || !LIVE) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(alt, Astro.site)} />
