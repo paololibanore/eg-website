@@ -10,7 +10,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - `src/components/` e `src/layouts/`: la grafica. Cambiarla non tocca i contenuti.
 - `src/lib/i18n.ts`: testi dell'interfaccia ed etichette dei servizi in IT/EN.
 - `public/admin/`: pannello di gestione (Decap/Sveltia CMS) che scrive sugli stessi file YAML.
-- `scripts/`: aggiunta foto, formato YAML uniforme, controllo contenuti.
+- `scripts/`: aggiunta foto, formato YAML uniforme, controllo contenuti, controllo peso foto (max 1 MB, blocca la build).
 
 ## Comandi
 

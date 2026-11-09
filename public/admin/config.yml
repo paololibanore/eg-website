@@ -24,6 +24,21 @@ logo_url: /logo.svg
 media_folder: public/uploads
 public_folder: /uploads
 
+# Foto caricate dal pannello: Sveltia CMS le riduce e comprime nel browser prima di salvarle,
+# così il repository non si riempie di foto da 5 MB scattate col telefono.
+# Lato lungo massimo 2000 px (come "npm run foto"), formato WebP qualità 82.
+# Funziona con Sveltia CMS (produzione); il pannello Decap usato in locale ignora queste opzioni.
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400   # 25 MB: rifiuta solo file anomali, le foto normali vengono ridotte
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
 collections:
   - name: apartments
     label: Appartamenti

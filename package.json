@@ -5,9 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-photos.mjs && astro build",
     "preview": "astro preview",
-    "check": "node scripts/format-content.mjs && astro sync && node scripts/check-content.mjs",
+    "check": "node scripts/format-content.mjs && astro sync && node scripts/check-content.mjs && node scripts/check-photos.mjs",
     "foto": "node scripts/add-photos.mjs",
     "cms": "decap-server",
     "format": "node scripts/format-content.mjs"
