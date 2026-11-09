@@ -1,26 +1,89 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import { appartamenti, zone } from '../lib/content';
-import { ui, routes, type Lang } from '../lib/i18n';
+import { ui, routes, WHY, REVIEWS, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const apts = await appartamenti();
 const zones = await zone();
+const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
+const byId = (id: string) => apts.find((a) => a.id === id);
+
+/** Case in evidenza: queste sei se pubblicate, altrimenti si completa con le prime dell'elenco */
+const PICK = ['the-heritage', 'obelisque-1850', 'terrazza-sui-tetti', 'maison-chic', 'charmant-maison', 'casa-quadrilatero'];
+const picked = PICK.map(byId).filter((a) => !!a);
+const featured = [...picked, ...apts.filter((a) => !picked.includes(a))].slice(0, 6);
+
+const hero = byId('the-heritage') ?? apts[0];
+const about = byId('obelisque-1850') ?? apts[1] ?? apts[0];
+const rev = REVIEWS[0];
 ---
-<Layout lang={lang} title={`EasyGuest · ${t.hero_title}`} description={t.hero_lead} alt={routes.home[lang === 'it' ? 'en' : 'it']}>
-  <section class="section hero wrap">
-    <p class="kicker">{t.hero_kicker}</p>
-    <h1>{t.hero_title}</h1>
-    <p class="lead">{t.hero_lead}</p>
-    <p style="margin-top:24px"><a class="btn" href={routes.list[lang]}>{t.all} ({apts.length})</a></p>
+<Layout lang={lang} title="EasyGuest · Torino" description={t.meta_home} alt={routes.home[lang === 'it' ? 'en' : 'it']} page="home">
+  <div class="hero">
+    <Image src={hero.data.copertina} alt="" widths={[800, 1280, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="in">
+      <div class="eyebrow">{t.hero_kicker}</div>
+      <h1 class="h-xl" set:html={t.hero_title} />
+      <hr class="rule" />
+      <p class="lead">{t.hero_lead}</p>
+      <div class="btns">
+        <a class="btn light" href={routes.list[lang]}>{t.see_homes}</a>
+        <a class="btn light-line" href={routes.owners[lang]}>{t.cta_owner}</a>
+      </div>
+    </div>
+    {hero.id === 'the-heritage' && <a class="cap" href={routes.apt[lang](hero.id)}>{t.hero_cap}</a>}
+  </div>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="eyebrow">EasyGuest</div>
+      <h2 class="h-l" set:html={t.intro_title} />
+      <p class="lead flush">{t.intro_lead}</p>
+    </div>
   </section>
-  <section class="section wrap">
-    <p class="kicker">{t.featured}</p>
-    <div class="grid">
-      {apts.slice(0, 3).map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} />)}
+
+  <section class="pt0">
+    <div class="wrap">
+      <div class="narrow head"><div class="eyebrow">{t.nav_apts}</div><h2 class="h-l">{t.where_title}</h2></div>
+      <div class="cards">
+        {featured.map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} n={num(a.id)} />)}
+      </div>
+      <div class="btns more"><a class="btn line" href={routes.list[lang]}>{t.all_homes_map(apts.length)}</a></div>
+    </div>
+  </section>
+
+  <section class="about grey" id="chi-siamo">
+    <div class="wrap">
+      <figure><Image src={about.data.copertina} alt="" widths={[600, 1000]} sizes="(max-width: 980px) 100vw, 540px" /></figure>
+      <div>
+        <div class="eyebrow">{t.nav_about}</div>
+        <h2 class="h-l" set:html={t.about_title} />
+        <p class="lead">{t.about_lead}</p>
+        <div class="why">{WHY.map((w) => <div><h3>{w.t[lang]}</h3><p>{w.d[lang]}</p></div>)}</div>
+      </div>
+    </div>
+  </section>
+
+  {rev && (
+    <section class="quote">
+      <div class="wrap narrow">
+        <hr class="rule" />
+        <blockquote lang={rev.lang.toLowerCase()}>«{rev.q}»</blockquote>
+        <cite>{rev.who} · {rev.from[lang]} · {t.original} ({rev.lang})</cite>
+      </div>
+    </section>
+  )}
+
+  <section class="night owners-band">
+    <div class="wrap narrow">
+      <div class="eyebrow">{t.nav_owners_long}</div>
+      <h2 class="h-l" set:html={t.owners_band_title} />
+      <p class="lead">{t.owners_band_lead}</p>
+      <div class="btns"><a class="btn light-line" href={routes.owners[lang]}>{t.cta_owner}</a></div>
     </div>
   </section>
 </Layout>

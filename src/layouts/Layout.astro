@@ -1,5 +1,7 @@
 ---
 import '../styles/base.css';
+import { Font } from 'astro:assets';
+import Icon from '../components/Icon.astro';
 import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -9,11 +11,19 @@ interface Props {
   /** percorso della stessa pagina nell'altra lingua */
   alt: string;
   jsonld?: object;
+  /** voce di menu attiva */
+  page?: 'home' | 'list' | 'apt' | 'owners' | 'book';
+  /** dove porta "Prenota ora" (dalla scheda: richiesta già impostata su quell'appartamento) */
+  bookHref?: string;
+  /** pagine di servizio da non indicizzare */
+  noindex?: boolean;
 }
-const { lang, title, description = '', alt, jsonld } = Astro.props;
+const { lang, title, description = '', alt, jsonld, page, bookHref = routes.book[lang](), noindex = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const cur = (p: string) => (page === p ? 'page' : undefined);
+const langHref = { [lang]: Astro.url.pathname, [other]: alt } as Record<Lang, string>;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -22,31 +32,82 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(alt, Astro.site)} />
-    <link rel="icon" href="/logo.svg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
   </head>
   <body>
-    <header class="site-head">
+    <header class="top" data-top>
       <div class="wrap">
-        <a href={routes.home[lang]} class="logo"><img src="/logo.svg" alt="EasyGuest" width="120" height="30" /></a>
-        <nav>
-          <a href={routes.list[lang]}>{t.nav_apts}</a>
-          <a href={`${routes.home[lang]}#proprietari`}>{t.nav_owners}</a>
-          <a href="#contatti">{t.nav_contact}</a>
-          <a href={alt} hreflang={other} lang={other} class="lang">{t.switch}</a>
+        <nav class="l" aria-label={t.main_nav}>
+          <a href={routes.list[lang]} aria-current={cur('list')}>{t.nav_apts}</a>
+          <a href={routes.owners[lang]} aria-current={cur('owners')}>{t.nav_owners}</a>
         </nav>
+        <a class="logo" href={routes.home[lang]}><img src="/logo.svg" alt="EasyGuest" width="154" height="39" /></a>
+        <nav class="r">
+          <a href={routes.about[lang]}>{t.nav_about}</a>
+          <a href="#contatti">{t.nav_contact}</a>
+          <span class="lang" role="group" aria-label={t.lang_label}>
+            {(['it', 'en'] as const).map((l) => (
+              <a href={langHref[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+            ))}
+          </span>
+          <a class="btn teal small cta" href={bookHref} aria-current={cur('book')}>{t.book_now}</a>
+        </nav>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu}><Icon name="menu" /></button>
       </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label={t.menu}>
+        <a href={routes.list[lang]}>{t.nav_apts}</a>
+        <a href={routes.owners[lang]}>{t.nav_owners_long}</a>
+        <a href={routes.about[lang]}>{t.nav_about}</a>
+        <a href="#contatti">{t.nav_contact}</a>
+      </nav>
     </header>
+
     <main><slot /></main>
-    <footer class="site-foot" id="contatti">
+
+    <footer id="contatti">
       <div class="wrap">
-        <p><strong>EasyGuest</strong> · {t.rights}</p>
-        <p>{CONTACT.email} · {CONTACT.phone}</p>
-        <p class="muted">{t.piemonte}</p>
+        <div class="brand">
+          <img src="/logo-badge-white.svg" alt="EasyGuest" width="120" height="112" loading="lazy" />
+          <p>{t.foot_claim}</p>
+        </div>
+        <div>
+          <h4>{t.nav_contact}</h4>
+          <p>{t.phone_label}: <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a></p>
+          <p>Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+        </div>
+        <div>
+          <h4>{t.site}</h4>
+          <p><a href={routes.list[lang]}>{t.nav_apts}</a></p>
+          <p><a href={routes.owners[lang]}>{t.nav_owners_long}</a></p>
+          <p><a href={routes.about[lang]}>{t.nav_about}</a></p>
+        </div>
+        <div>
+          <h4>{t.follow}</h4>
+          <p><a class="ig" href={CONTACT.instagram} target="_blank" rel="noopener"><Icon name="instagram" />{CONTACT.instagramHandle}</a></p>
+        </div>
+        <div class="copy">© {new Date().getFullYear()} EasyGuest · {t.rights}</div>
       </div>
     </footer>
+
+    <script>
+      /* Menu su schermi stretti */
+      const top = document.querySelector<HTMLElement>('[data-top]');
+      const burger = top?.querySelector<HTMLButtonElement>('.burger');
+      burger?.addEventListener('click', () => {
+        const open = top!.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      top?.querySelectorAll('.mobile-nav a').forEach((a) => a.addEventListener('click', () => {
+        top.classList.remove('open');
+        burger?.setAttribute('aria-expanded', 'false');
+      }));
+    </script>
   </body>
 </html>

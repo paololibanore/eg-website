@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { appartamenti } from '../lib/content';
+import { ui, routes, OWNER, CONTACT, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const apts = await appartamenti();
+const hero = apts.find((a) => a.id === 'charmant-maison') ?? apts[0];
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+---
+<Layout lang={lang} title={`${t.nav_owners_long} · EasyGuest`} description={t.meta_owners} alt={routes.owners[lang === 'it' ? 'en' : 'it']} page="owners">
+  <div class="hero hero-short">
+    <Image src={hero.data.copertina} alt="" widths={[800, 1280, 1800]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="in">
+      <div class="eyebrow">{t.owners_kicker}</div>
+      <h1 class="h-xl" set:html={t.owners_title} />
+      <hr class="rule" />
+      <p class="lead">{t.owners_lead}</p>
+      <div class="btns"><a class="btn light" href="#contatto-proprietari">{t.lets_talk}</a></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow head"><div class="eyebrow">EasyGuest</div><h2 class="h-l" set:html={t.why_title} /></div>
+      <div class="benefits">{OWNER.benefits.map((b) => <div><hr class="rule" /><h3>{b.t[lang]}</h3><p>{b.d[lang]}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="grey">
+    <div class="wrap">
+      <div class="narrow head"><div class="eyebrow">{t.process}</div><h2 class="h-l" set:html={t.how_title} /></div>
+      <ol class="steps">{OWNER.steps.map((s, i) => <li><div class="num">{roman[i]}</div><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="night">
+    <div class="wrap narrow">
+      <div class="eyebrow">{t.for_guests}</div>
+      <h2 class="h-l services-title" set:html={t.guests_title} />
+      <ul class="services">{OWNER.guestServices[lang].map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <section id="contatto-proprietari">
+    <div class="wrap narrow">
+      <div class="eyebrow">{t.nav_contact}</div>
+      <h2 class="h-l" set:html={t.tell_us} />
+      <p class="lead">{t.tell_us_lead}</p>
+      <div class="contact">
+        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

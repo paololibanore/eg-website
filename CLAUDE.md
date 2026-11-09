@@ -33,8 +33,9 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - Posizionamento: boutique, tra i primi a Torino, ogni appartamento seguito di persona. Evitare formule che sminuiscono ("piccolo", "poche case"): usare "case scelte", "un numero limitato di case".
 - Patrizia non fa più parte della società: non citarla. Le vecchie recensioni che la nominano non vanno usate.
 - Anno di fondazione: 2015 (il sito attuale riporta 2010 per errore).
-- Layout: due direzioni in attesa di scelta del cliente, prototipate in `design/prototipo-layout/` (A · Portici: Libre Bodoni, archi, giallo Torino; B · Cortile: Schibsted Grotesk, ricerca in evidenza). Per vederle: `cd design/prototipo-layout && ./build.sh`, poi apri `index.html` con un server statico.
-- La grafica attuale in `src/` è neutra di lavoro: quando il cliente sceglie, si riscrivono componenti e CSS, i contenuti restano.
+- Layout: scelta la direzione "Salotto 2" (prototipo in `design/prototipo-salotto-2/`, da vedere con `python3 -m http.server 4400 --bind 127.0.0.1 --directory design`). Logo al centro, Cormorant Garamond + Mulish, bianco panna, grigio #EAEAEA, teal per i dettagli e per il solo pulsante pieno "Prenota ora". Le direzioni scartate (Portici, Cortile, Salotto, Tetti) restano in `design/` come riferimento.
+- La grafica in `src/` segue Salotto 2: `src/styles/base.css` e i componenti in `src/components/`. Font self-hosted tramite `fonts` in `astro.config.mjs`.
+- Prenotazione: non c'è un motore con disponibilità. "Prenota ora" porta al modulo `/prenota/` (o `/prenota/<slug>/`), predisposto per Netlify Forms (`data-netlify`). Mappa illustrata con posizioni indicative in `src/lib/map.ts`.
 - Colori brand: teal del logo #0097B0, teal per testi e pulsanti #007A8C. Logo vettoriale in `design/prototipo-layout/img/logo-*.svg`.
 - Pannello: in prototipo solo locale (backend proxy). In produzione: Sveltia CMS + Worker `sveltia-cms-auth` su Cloudflare, Cristina con account GitHub collaboratore. Hosting previsto Cloudflare Pages o Netlify.
 - Aperti: motore di prenotazione attuale (campo `link_prenotazione`), recensioni recenti da Airbnb/Booking, CIR di Cozy Flat da correggere anche sul sito attuale.

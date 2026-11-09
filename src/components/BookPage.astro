@@ -1,0 +1,109 @@
+---
+/**
+ * Richiesta di prenotazione. Non c'è un motore con disponibilità: il modulo arriva via email a Cristina.
+ * Il modulo è predisposto per Netlify Forms (data-netlify): sul sito pubblicato su Netlify le richieste
+ * finiscono nel pannello Netlify e partono le notifiche email configurate lì. In locale l'invio non fa nulla.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { appartamenti, zone } from '../lib/content';
+import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; apt?: CollectionEntry<'apartments'> }
+const { lang, apt } = Astro.props;
+const t = ui[lang];
+const altLang: Lang = lang === 'it' ? 'en' : 'it';
+const apts = await appartamenti();
+const zones = await zone();
+const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
+const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
+---
+<Layout lang={lang} title={`${apt ? `${t.book_verb} ${apt.data.nome[lang]}` : t.req_kicker} · EasyGuest`} description={t.req_lead}
+  alt={routes.book[altLang](apt?.id)} page="book" bookHref={routes.book[lang](apt?.id)} noindex>
+  <section class="bookpage">
+    <div class="wrap">
+      <div class="bp-head">
+        <div class="eyebrow">{t.req_kicker}</div>
+        <h1 class="h-l" data-title data-generic={t.req_title} data-tpl={t.req_title_apt('%s')} set:html={apt ? t.req_title_apt(apt.data.nome[lang]) : t.req_title} />
+        <p class="lead">{t.req_lead}</p>
+      </div>
+      <div class="bp-grid">
+        <form class="bform" name="prenotazione" method="POST" action={routes.thanks[lang]} data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="prenotazione" />
+          <input type="hidden" name="lingua" value={lang} />
+          <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <label class="full">{t.f_apt}
+            <select name="appartamento">
+              <option value="" data-guests={MAX_GUESTS}>{t.f_apt_none}</option>
+              {apts.map((a) => <option value={a.data.nome.it} data-id={a.id} data-guests={a.data.ospiti} selected={apt?.id === a.id}>{a.data.nome[lang]}</option>)}
+            </select>
+          </label>
+          <label>{t.f_arrival}<input type="date" name="arrivo" required /></label>
+          <label>{t.f_departure}<input type="date" name="partenza" required /></label>
+          <label>{t.f_guests}<input type="number" name="ospiti" min="1" max={apt?.data.ospiti ?? MAX_GUESTS} value="2" required /></label>
+          <label>{t.f_name}<input type="text" name="nome" autocomplete="name" required /></label>
+          <label>{t.f_email}<input type="email" name="email" autocomplete="email" required /></label>
+          <label><span>{t.f_phone} <small>{t.optional}</small></span><input type="tel" name="telefono" autocomplete="tel" /></label>
+          <label class="full"><span>{t.f_message} <small>{t.optional}</small></span><textarea name="messaggio" rows="4" placeholder={t.f_message_ph}></textarea></label>
+          <label class="full check"><input type="checkbox" name="privacy" value="sì" required /> <span>{t.f_privacy}</span></label>
+          <div class="full send">
+            <button class="btn teal" type="submit">{t.f_send}</button>
+            <p class="err" role="alert" hidden data-msg={t.f_err} data-msg-dates={t.f_err_dates}></p>
+          </div>
+        </form>
+
+        <aside class="bsum">
+          <div data-sum="" hidden={!!apt}>
+            <div class="eyebrow">{t.sum_none_kicker}</div>
+            <h3>{t.sum_none_title}</h3>
+            <p>{t.sum_none_text}</p>
+            <p class="alt">{t.phone_label}: <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a><br />Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          </div>
+          {apts.map((a) => (
+            <div data-sum={a.id} hidden={apt?.id !== a.id}>
+              <Image src={a.data.copertina} alt="" widths={[400, 760]} sizes="380px" loading="lazy" />
+              <div class="eyebrow">N. {String(num(a.id)).padStart(2, '0')} · {a.data.indirizzo || zones[a.data.zona].nome[lang]}</div>
+              <h3>{a.data.nome[lang]}</h3>
+              <p>{a.data.sottotitolo[lang]}</p>
+              <p class="meta">{t.guests(a.data.ospiti)} · {t.bedrooms(a.data.camere)} · {t.baths(a.data.bagni)}</p>
+              <a class="textlink" href={routes.apt[lang](a.id)}>{t.back_to_listing}</a>
+            </div>
+          ))}
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('form.bform');
+  if (f) {
+    const sel = f.elements.namedItem('appartamento') as HTMLSelectElement;
+    const guests = f.elements.namedItem('ospiti') as HTMLInputElement;
+    const arr = f.elements.namedItem('arrivo') as HTMLInputElement;
+    const dep = f.elements.namedItem('partenza') as HTMLInputElement;
+    const err = f.querySelector<HTMLElement>('.err')!;
+    const title = document.querySelector<HTMLElement>('[data-title]');
+    // al cambio di appartamento: riepilogo, numero massimo di ospiti e titolo
+    sel.addEventListener('change', () => {
+      const opt = sel.selectedOptions[0];
+      const id = opt.dataset.id ?? '';
+      document.querySelectorAll<HTMLElement>('[data-sum]').forEach((el) => { el.hidden = el.dataset.sum !== id; });
+      guests.max = opt.dataset.guests ?? guests.max;
+      if (title) {
+        const safe = Object.assign(document.createElement('span'), { textContent: opt.textContent ?? '' }).innerHTML;
+        title.innerHTML = id ? (title.dataset.tpl ?? '').replace('%s', safe) : title.dataset.generic ?? '';
+      }
+    });
+    f.addEventListener('submit', (e) => {
+      dep.setCustomValidity(arr.value && dep.value && dep.value <= arr.value ? err.dataset.msgDates ?? '' : '');
+      if (!f.checkValidity()) {
+        e.preventDefault();
+        err.hidden = false;
+        err.textContent = dep.validationMessage && dep.value ? dep.validationMessage : err.dataset.msg ?? '';
+        f.reportValidity();
+      }
+    });
+  }
+</script>

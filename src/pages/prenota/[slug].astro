@@ -1,0 +1,10 @@
+---
+import BookPage from '../../components/BookPage.astro';
+import { appartamenti } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await appartamenti()).map((apt) => ({ params: { slug: apt.id }, props: { apt } }));
+}
+const { apt } = Astro.props;
+---
+<BookPage apt={apt} lang="it" />

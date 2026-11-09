@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Layout lang={lang} title={`${t.req_kicker} · EasyGuest`} alt={routes.thanks[lang === 'it' ? 'en' : 'it']} page="book" noindex>
+  <section class="thanks">
+    <div class="wrap narrow">
+      <div class="eyebrow">{t.req_kicker}</div>
+      <h1 class="h-l" set:html={t.thanks_title} />
+      <p class="lead">{t.thanks_lead}</p>
+      <div class="contact">
+        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      </div>
+      <div class="btns more"><a class="btn line" href={routes.home[lang]}>{t.back_home}</a></div>
+    </div>
+  </section>
+</Layout>

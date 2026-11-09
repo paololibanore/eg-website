@@ -3,8 +3,10 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
+import Icon from './Icon.astro';
+import Map from './Map.astro';
 import { appartamenti, zone } from '../lib/content';
-import { ui, routes, SERVIZI_LABEL, CONTACT, type Lang } from '../lib/i18n';
+import { ui, routes, SERVIZI_LABEL, SERVIZI_ICON, SERVIZI_ORDINE, CONTACT, type Lang } from '../lib/i18n';
 
 interface Props { apt: CollectionEntry<'apartments'>; lang: Lang }
 const { apt, lang } = Astro.props;
@@ -13,8 +15,23 @@ const t = ui[lang];
 const zones = await zone();
 const z = zones[d.zona];
 const altLang: Lang = lang === 'it' ? 'en' : 'it';
-const others = (await appartamenti()).filter((a) => a.id !== apt.id);
+const apts = await appartamenti();
+const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
+const others = apts.filter((a) => a.id !== apt.id);
 const related = [...others.filter((a) => a.data.zona === d.zona), ...others.filter((a) => a.data.zona !== d.zona)].slice(0, 3);
+
+/** In galleria la copertina va per prima */
+const key = (f: { src: string }) => f.src;
+const photos = [d.copertina, ...d.foto.filter((f) => key(f) !== key(d.copertina))];
+const rank = (s: string) => { const i = SERVIZI_ORDINE.indexOf(s); return i < 0 ? 99 : i; };
+const servizi = [...d.servizi].sort((a, b) => rank(a) - rank(b));
+const facts: [string, number, string][] = [
+  ['users', d.ospiti, t.guest_word(d.ospiti)],
+  ['bed', d.camere, t.bedroom_word(d.camere)],
+  ['bath', d.bagni, t.bath_word(d.bagni)],
+];
+if (d.metri_quadri) facts.push(['area', d.metri_quadri, 'm²']);
+const book = routes.book[lang](apt.id);
 
 // Dati strutturati per Google e per i motori di risposta AI
 const jsonld = {
@@ -32,43 +49,85 @@ const jsonld = {
   containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', email: CONTACT.email, telephone: CONTACT.phone },
 };
 ---
-<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={d.descrizione[lang].slice(0, 155)} alt={routes.apt[altLang](apt.id)} jsonld={jsonld}>
+<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={d.descrizione[lang].slice(0, 155)}
+  alt={routes.apt[altLang](apt.id)} jsonld={jsonld} page="apt" bookHref={book}>
   <div class="wrap">
     <div class="apt-head">
-      <a href={routes.list[lang]}>← {t.back}</a>
-      <h1>{d.nome[lang]}</h1>
-      <p class="sub">{z.nome[lang]}{d.indirizzo && ` · ${d.indirizzo}`} · {d.sottotitolo[lang]}</p>
+      <a class="back" href={routes.list[lang]}><Icon name="arrow" /><span class="eyebrow">{t.all_homes}</span></a>
+      <h1 class="h-l">{d.nome[lang]}</h1>
+      <div class="where"><Icon name="pin" />{d.indirizzo ? `${d.indirizzo} · ` : ''}{z.nome[lang]}</div>
     </div>
+
     <div class="gallery">
-      {d.foto.map((f, i) => (
-        <Image src={f} alt={`${d.nome[lang]} · ${i + 1}/${d.foto.length}`} class={i === 0 ? 'first' : ''}
-          widths={i === 0 ? [600, 1200] : [300, 600]} sizes={i === 0 ? '(max-width: 800px) 100vw, 580px' : '(max-width: 800px) 50vw, 290px'}
-          loading={i < 3 ? 'eager' : 'lazy'} />
+      {photos.slice(0, 5).map((f, i) => (
+        <button type="button" data-photo={i} aria-label={`${t.open_photo} ${i + 1}`}>
+          <Image src={f} alt="" widths={i === 0 ? [700, 1200, 1800] : [400, 700]}
+            sizes={i === 0 ? '(max-width: 980px) 100vw, 600px' : '(max-width: 980px) 50vw, 300px'} loading={i === 0 ? 'eager' : 'lazy'} />
+        </button>
       ))}
+      <button type="button" class="btn light all" data-photo="0">{t.all_photos} ({photos.length})</button>
     </div>
+
     <div class="apt-body">
       <div>
-        <div class="facts">
-          <span>{t.guests(d.ospiti)}</span><span>{t.bedrooms(d.camere)}</span><span>{t.baths(d.bagni)}</span>
-          {d.metri_quadri && <span>{d.metri_quadri} m²</span>}
-        </div>
-        <p style="margin-top:24px;font-size:17px">{d.descrizione[lang]}</p>
+        <ul class="facts">
+          {facts.map(([icon, n, label]) => <li><Icon name={icon} /><span><b>{n}</b> {label}</span></li>)}
+        </ul>
+        <p class="tagline">{d.sottotitolo[lang]}</p>
+        <p class="desc">{d.descrizione[lang]}</p>
         <h2>{t.services}</h2>
-        <ul class="services">{d.servizi.map((s) => <li>{SERVIZI_LABEL[s][lang]}</li>)}</ul>
-        <h2>{t.area}</h2>
-        <p><strong>{z.nome[lang]}</strong>. {z.descrizione[lang]}</p>
-        <h2>{t.codes}</h2>
-        <p class="codes">CIN <code>{d.codici.cin}</code> · CIR <code>{d.codici.cir}</code></p>
-        <p class="muted" style="font-size:14px;margin-top:4px">{t.codes_note}</p>
+        <ul class="feats">{servizi.map((s) => <li><Icon name={SERVIZI_ICON[s]} />{SERVIZI_LABEL[s][lang]}</li>)}</ul>
+        <h2>{t.the_zone}, <em>{z.nome[lang]}</em></h2>
+        <p class="desc zone-desc">{z.descrizione[lang]}</p>
+        <Map lang={lang} apts={apts} zones={zones} current={apt.id} />
+        <div class="codes">
+          <b>CIN</b><code>{d.codici.cin}</code><b>CIR</b><code>{d.codici.cir}</code>
+          <p>{t.codes_note}</p>
+        </div>
       </div>
       <aside class="book">
-        <strong>{t.guests(d.ospiti)} max</strong>
-        <a class="btn" href={d.link_prenotazione ?? `mailto:${CONTACT.email}?subject=${encodeURIComponent(d.nome.it)}`}>{t.book}</a>
-        <a class="btn ghost" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(d.nome.it)}`}>{t.write}</a>
-        <p class="muted" style="font-size:14px">{CONTACT.phone}</p>
+        <div class="eyebrow">{t.book_direct}</div>
+        <h3>{d.nome[lang]}</h3>
+        <p>{t.book_box(d.ospiti)}</p>
+        <a class="btn teal" href={book}>{t.book_now}</a>
+        <p class="who">{t.who_replies}</p>
       </aside>
     </div>
-    <h2 style="font-size:22px">{t.more}</h2>
-    <div class="grid">{related.map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} />)}</div>
   </div>
+
+  <div class="bookbar">
+    <span><b>{d.nome[lang]}</b>{t.up_to(d.ospiti)}</span>
+    <a class="btn teal small" href={book}>{t.book_now}</a>
+  </div>
+
+  <section class="grey">
+    <div class="wrap">
+      <div class="narrow head"><div class="eyebrow">{t.nav_apts}</div><h2 class="h-l">{t.more_apts}</h2></div>
+      <div class="cards">{related.map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} n={num(a.id)} />)}</div>
+      <div class="btns more"><a class="btn line" href={routes.list[lang]}>{t.all_homes}</a></div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label={d.nome[lang]}>
+    <form method="dialog"><button class="btn light close">{t.close}</button></form>
+    <div class="grid">
+      {photos.map((f, i) => (
+        <Image src={f} alt={`${d.nome[lang]}, ${t.photo} ${i + 1}`} id={`foto-${i + 1}`} widths={[800, 1200, 1800]} sizes="(max-width: 1100px) 100vw, 1100px" loading="lazy" />
+      ))}
+    </div>
+  </dialog>
 </Layout>
+
+<script>
+  /* Galleria a tutto schermo */
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((b) => b.addEventListener('click', () => {
+    if (!dlg) return;
+    dlg.showModal();
+    document.body.style.overflow = 'hidden';
+    const n = Number(b.dataset.photo);
+    const target = document.getElementById(`foto-${n + 1}`);
+    if (n > 0 && target) target.scrollIntoView(); else dlg.scrollTop = 0;
+  }));
+  dlg?.addEventListener('close', () => { document.body.style.overflow = ''; });
+</script>

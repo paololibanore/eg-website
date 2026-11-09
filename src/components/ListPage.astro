@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
+import Map from './Map.astro';
 import { appartamenti, zone } from '../lib/content';
 import { ui, routes, type Lang } from '../lib/i18n';
 
@@ -10,12 +11,22 @@ const t = ui[lang];
 const apts = await appartamenti();
 const zones = await zone();
 ---
-<Layout lang={lang} title={`${t.list_title} · EasyGuest`} description={t.list_lead} alt={routes.list[lang === 'it' ? 'en' : 'it']}>
-  <section class="section wrap">
-    <h1 style="font-size:clamp(30px,4vw,44px)">{t.list_title}</h1>
-    <p class="muted" style="margin-top:8px">{t.list_lead} · {t.count(apts.length)}</p>
-    <div class="grid">
-      {apts.map((a) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} />)}
+<Layout lang={lang} title={`${t.nav_apts} · EasyGuest`} description={t.list_lead(apts.length)} alt={routes.list[lang === 'it' ? 'en' : 'it']} page="list">
+  <section class="list-head">
+    <div class="wrap narrow">
+      <div class="eyebrow">{t.nav_apts}</div>
+      <h1 class="h-l">{t.list_title}</h1>
+      <p class="lead flush">{t.list_lead(apts.length)}</p>
+    </div>
+  </section>
+  <section class="pt0">
+    <div class="wrap">
+      <div class="listmap" data-sync>
+        <div class="cards">
+          {apts.map((a, i) => <AptCard apt={a} lang={lang} zoneName={zones[a.data.zona].nome[lang]} n={i + 1} variant="elenco" />)}
+        </div>
+        <div class="mapbox"><Map lang={lang} apts={apts} zones={zones} /></div>
+      </div>
     </div>
   </section>
 </Layout>

@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { POS, MW, MH, project, mapBase } from '../lib/map';
+import { ui, routes, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  /** tutti gli appartamenti pubblicati, nell'ordine del sito (il numero sul pin è la posizione) */
+  apts: CollectionEntry<'apartments'>[];
+  zones: Record<string, { nome: { it: string; en: string } }>;
+  /** appartamento della scheda: evidenziato, gli altri attenuati */
+  current?: string;
+}
+const { lang, apts, zones, current } = Astro.props;
+const t = ui[lang];
+const pins = apts
+  .map((a, i) => ({ a, n: i + 1, pos: POS[a.id] }))
+  .filter((p) => p.pos)
+  .map(({ a, n, pos }) => {
+    const [x, y] = project(...pos);
+    const where = a.data.indirizzo || zones[a.data.zona].nome[lang];
+    return {
+      id: a.id, n, x: x.toFixed(1), y: y.toFixed(1),
+      cls: a.id === current ? 'pin cur' : current ? 'pin dim' : 'pin',
+      name: a.data.nome[lang], tip: `${where} · ${t.guests(a.data.ospiti)}`, href: routes.apt[lang](a.id),
+    };
+  });
+---
+<div class="map" data-map>
+  <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={t.map_label}>
+    <Fragment set:html={mapBase()} />
+    {pins.map((p) => (
+      <a href={p.href} class={p.cls} data-id={p.id} data-name={p.name} data-tip={p.tip} aria-label={p.name}>
+        <circle cx={p.x} cy={p.y} r="15" /><text x={p.x} y={p.y}>{p.n}</text>
+      </a>
+    ))}
+  </svg>
+  <div class="map-tip" hidden></div>
+</div>
+<p class="map-note">{t.map_note}</p>
+
+<script>
+  /* Passando su un pin si evidenzia la scheda corrispondente, e viceversa (dentro lo stesso blocco data-sync) */
+  for (const map of document.querySelectorAll<HTMLElement>('[data-map]')) {
+    const root = map.closest<HTMLElement>('[data-sync]') ?? map.parentElement!;
+    const tip = map.querySelector<HTMLElement>('.map-tip')!;
+    const hot = (id: string, on: boolean) => root.querySelectorAll(`[data-id="${id}"]`).forEach((el) => el.classList.toggle('hot', on));
+    const show = (pin: SVGAElement | null) => {
+      if (!pin) { tip.hidden = true; return; }
+      const c = pin.querySelector('circle')!.getBoundingClientRect(), r = map.getBoundingClientRect();
+      tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: pin.dataset.name ?? '' }), pin.dataset.tip ?? '');
+      tip.style.left = `${c.left + c.width / 2 - r.left}px`;
+      tip.style.top = `${c.top - r.top}px`;
+      tip.hidden = false;
+    };
+    map.querySelectorAll<SVGAElement>('.pin').forEach((pin) => {
+      const id = pin.dataset.id!;
+      pin.addEventListener('mouseenter', () => { hot(id, true); show(pin); });
+      pin.addEventListener('mouseleave', () => { hot(id, false); show(null); });
+      pin.addEventListener('focus', () => show(pin));
+      pin.addEventListener('blur', () => show(null));
+    });
+    if (root.hasAttribute('data-sync')) root.querySelectorAll<HTMLElement>('.card[data-id]').forEach((card) => {
+      card.addEventListener('mouseenter', () => hot(card.dataset.id!, true));
+      card.addEventListener('mouseleave', () => hot(card.dataset.id!, false));
+    });
+  }
+</script>

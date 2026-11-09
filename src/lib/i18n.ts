@@ -1,13 +1,19 @@
 export type Lang = 'it' | 'en';
+type T = { it: string; en: string };
 
 /** Percorsi delle pagine nelle due lingue */
 export const routes = {
   home: { it: '/', en: '/en/' },
+  about: { it: '/#chi-siamo', en: '/en/#chi-siamo' },
   list: { it: '/appartamenti/', en: '/en/apartments/' },
   apt: { it: (slug: string) => `/appartamenti/${slug}/`, en: (slug: string) => `/en/apartments/${slug}/` },
+  owners: { it: '/proprietari/', en: '/en/owners/' },
+  /** richiesta di prenotazione: generica o già impostata su un appartamento */
+  book: { it: (slug?: string) => (slug ? `/prenota/${slug}/` : '/prenota/'), en: (slug?: string) => (slug ? `/en/book/${slug}/` : '/en/book/') },
+  thanks: { it: '/prenota/grazie/', en: '/en/book/thanks/' },
 };
 
-export const SERVIZI_LABEL: Record<string, { it: string; en: string }> = {
+export const SERVIZI_LABEL: Record<string, T> = {
   'vista-mole': { it: 'Vista sulla Mole', en: 'View of the Mole' },
   terrazza: { it: 'Terrazza', en: 'Terrace' },
   balcone: { it: 'Balcone', en: 'Balcony' },
@@ -26,41 +32,206 @@ export const SERVIZI_LABEL: Record<string, { it: string; en: string }> = {
   culla: { it: 'Culla per neonati', en: 'Baby cot' },
 };
 
+/** Icona di ogni servizio (disegni in src/components/Icon.astro) */
+export const SERVIZI_ICON: Record<string, string> = {
+  'vista-mole': 'view', terrazza: 'sun', balcone: 'sun', giardino: 'leaf', 'posto-auto': 'car', ascensore: 'lift',
+  'aria-condizionata': 'snow', scrivania: 'desk', lavastoviglie: 'dish', lavatrice: 'wash', asciugatrice: 'wash',
+  wifi: 'wifi', tv: 'tv', 'smart-tv': 'tv', cucina: 'pan', culla: 'cot',
+};
+
+/** Servizi mostrati per primi nella scheda */
+export const SERVIZI_ORDINE = ['vista-mole', 'terrazza', 'balcone', 'giardino', 'posto-auto', 'ascensore', 'aria-condizionata', 'scrivania'];
+
 export const ui = {
   it: {
-    nav_apts: 'Appartamenti', nav_owners: 'Per i proprietari', nav_contact: 'Contatti',
+    nav_apts: 'Appartamenti', nav_owners: 'Proprietari', nav_owners_long: 'Per i proprietari', nav_about: 'Chi siamo', nav_contact: 'Contatti',
+    book_now: 'Prenota ora', book_verb: 'Prenota', menu: 'Menu', lang_label: 'Lingua', main_nav: 'Navigazione principale',
     guests: (n: number) => `${n} ${n === 1 ? 'ospite' : 'ospiti'}`,
     bedrooms: (n: number) => `${n} ${n === 1 ? 'camera' : 'camere'}`,
     baths: (n: number) => `${n} ${n === 1 ? 'bagno' : 'bagni'}`,
-    count: (n: number) => `${n} ${n === 1 ? 'appartamento' : 'appartamenti'}`,
-    services: 'Servizi', area: 'La zona', codes: 'Codici identificativi',
+    guest_word: (n: number) => (n === 1 ? 'ospite' : 'ospiti'),
+    bedroom_word: (n: number) => (n === 1 ? 'camera' : 'camere'),
+    bath_word: (n: number) => (n === 1 ? 'bagno' : 'bagni'),
+    up_to: (n: number) => `fino a ${n} ${n === 1 ? 'ospite' : 'ospiti'}`,
+
+    hero_kicker: 'Torino · dal 2015',
+    hero_title: 'Case scelte nel cuore<br><em>di Torino</em>',
+    hero_lead: 'Seguiamo di persona un numero limitato di appartamenti nel centro di Torino.',
+    hero_cap: 'The Heritage, centro storico',
+    see_homes: 'Scopri le case', cta_owner: 'Affida la tua casa',
+    intro_title: 'Ogni casa ha qualcuno <em>che la conosce</em>',
+    intro_lead: 'Scegliamo gli appartamenti uno per uno, li prepariamo prima di ogni arrivo e restiamo a disposizione degli ospiti per tutto il soggiorno.',
+    where_title: 'Dove soggiornare', all_homes_map: (n: number) => `Tutte le ${n} case e la mappa`,
+    about_title: 'Dal 2015, <em>tra i primi a Torino</em>',
+    about_lead: 'Cristina Rondolino ha fondato EasyGuest nel 2015, quando gli affitti brevi in città erano agli inizi. Oggi segue con il suo gruppo un numero limitato di case nel centro.',
+    original: 'Recensione originale',
+    owners_band_title: 'Hai una casa a Torino? <em>Ce ne occupiamo noi</em>',
+    owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la casa, noi pensiamo al resto.',
+
+    list_title: 'Gli appartamenti',
+    list_lead: (n: number) => `${n} case nel centro di Torino, dal Quadrilatero a Vanchiglia. Passa sopra un appartamento per vederlo sulla mappa.`,
+    map_label: 'Mappa del centro di Torino con gli appartamenti',
+    map_note: 'Posizioni indicative.',
+
+    all_homes: 'Tutte le case', all_photos: 'Tutte le foto', open_photo: 'Apri foto', photo: 'foto', close: 'Chiudi',
+    services: 'Servizi', the_zone: 'La zona', more_apts: 'Altri appartamenti',
     codes_note: 'Codice Identificativo Nazionale e Codice Identificativo Regionale, obbligatori per gli affitti brevi.',
-    book: 'Verifica disponibilità', write: 'Scrivi a Cristina', all: 'Tutti gli appartamenti', back: 'Tutti gli appartamenti',
-    hero_kicker: 'Property manager boutique · Torino, dal 2015',
-    hero_title: 'Case scelte a Torino, seguite una per una',
-    hero_lead: 'EasyGuest è un property manager boutique torinese, tra i primi in città. Dal 2015 scegliamo e seguiamo di persona gli appartamenti in centro, e accogliamo gli ospiti a qualunque ora.',
-    featured: 'In evidenza', list_title: 'Appartamenti a Torino',
-    list_lead: 'Case intere con cucina, nel centro della città. Ogni appartamento è seguito di persona.',
-    photos: 'foto', switch: 'English', more: 'Altri appartamenti nella zona',
-    rights: 'Torino', piemonte: 'EasyGuest opera esclusivamente in Piemonte.',
+    book_direct: 'Prenota direttamente',
+    book_box: (n: number) => `Fino a ${n} ${n === 1 ? 'ospite' : 'ospiti'}. Indicaci le date e il numero di ospiti: controlliamo la disponibilità e ti rispondiamo con il prezzo del soggiorno.`,
+    who_replies: 'Risponde Cristina o una persona del suo gruppo, che conosce la casa.',
+
+    owners_kicker: 'Per i proprietari',
+    owners_title: 'La tua casa,<br><em>seguita come la nostra</em>',
+    owners_lead: 'Dal 2015 gestiamo appartamenti nel centro di Torino per conto dei proprietari. Ne seguiamo un numero limitato, per conoscerli tutti di persona.',
+    lets_talk: 'Parliamone',
+    why_title: 'Perché affidarci <em>la tua casa</em>',
+    process: 'Il percorso', how_title: 'Come <em>funziona</em>',
+    for_guests: 'Per i tuoi ospiti', guests_title: 'Cosa trovano <em>quando arrivano</em>',
+    tell_us: 'Raccontaci <em>la tua casa</em>', tell_us_lead: 'Scrivici o chiamaci per una prima valutazione della casa.',
+
+    req_kicker: 'Richiesta di prenotazione',
+    req_title_apt: (name: string) => `Prenota <em>${name}</em>`, req_title: 'Prenota <em>il tuo soggiorno</em>',
+    req_lead: 'Indicaci le date e il numero di ospiti. Controlliamo la disponibilità e ti rispondiamo con il prezzo del soggiorno.',
+    f_apt: 'Appartamento', f_apt_none: 'Non ho ancora scelto, consigliatemi voi',
+    f_arrival: 'Arrivo', f_departure: 'Partenza', f_guests: 'Ospiti', f_name: 'Nome e cognome', f_email: 'Email',
+    f_phone: 'Telefono', f_message: 'Messaggio', optional: 'facoltativo',
+    f_message_ph: 'Orario di arrivo, culla, parcheggio, altre richieste',
+    f_privacy: 'Ho letto l’informativa privacy e acconsento al trattamento dei dati per rispondere alla richiesta.',
+    f_send: 'Invia la richiesta',
+    f_err: 'Compila date, ospiti, nome, email e il consenso alla privacy.',
+    f_err_dates: 'La partenza deve essere dopo l’arrivo.',
+    sum_none_kicker: 'Non hai ancora scelto?', sum_none_title: 'Ti consigliamo noi',
+    sum_none_text: 'Scrivici date e numero di ospiti: ti proponiamo le case libere più adatte.',
+    back_to_listing: 'Torna alla scheda',
+    thanks_title: 'Grazie, <em>abbiamo ricevuto la richiesta</em>',
+    thanks_lead: 'Ti rispondiamo via email con disponibilità e prezzo del soggiorno. Per qualsiasi cosa puoi anche chiamarci.',
+    back_home: 'Torna alla home',
+
+    phone_label: 'Telefono', site: 'Il sito', follow: 'Seguici',
+    foot_claim: 'Property manager boutique a Torino, dal 2015.',
+    rights: 'Tutti i diritti riservati',
+    meta_home: 'EasyGuest, property manager boutique a Torino dal 2015: appartamenti scelti nel centro, seguiti di persona.',
+    meta_owners: 'Affida a EasyGuest il tuo appartamento a Torino: gestione, promozione, accoglienza e pulizie, seguite di persona dal 2015.',
   },
   en: {
-    nav_apts: 'Apartments', nav_owners: 'For owners', nav_contact: 'Contact',
+    nav_apts: 'Apartments', nav_owners: 'Owners', nav_owners_long: 'For owners', nav_about: 'About us', nav_contact: 'Contact',
+    book_now: 'Book now', book_verb: 'Book', menu: 'Menu', lang_label: 'Language', main_nav: 'Main navigation',
     guests: (n: number) => `${n} ${n === 1 ? 'guest' : 'guests'}`,
     bedrooms: (n: number) => `${n} ${n === 1 ? 'bedroom' : 'bedrooms'}`,
     baths: (n: number) => `${n} ${n === 1 ? 'bath' : 'baths'}`,
-    count: (n: number) => `${n} ${n === 1 ? 'apartment' : 'apartments'}`,
-    services: 'Amenities', area: 'The area', codes: 'Registration codes',
+    guest_word: (n: number) => (n === 1 ? 'guest' : 'guests'),
+    bedroom_word: (n: number) => (n === 1 ? 'bedroom' : 'bedrooms'),
+    bath_word: (n: number) => (n === 1 ? 'bath' : 'baths'),
+    up_to: (n: number) => `up to ${n} ${n === 1 ? 'guest' : 'guests'}`,
+
+    hero_kicker: 'Turin · since 2015',
+    hero_title: 'Selected homes in the heart<br><em>of Turin</em>',
+    hero_lead: 'We personally look after a limited number of apartments in the centre of Turin.',
+    hero_cap: 'The Heritage, historic centre',
+    see_homes: 'See the homes', cta_owner: 'List your home',
+    intro_title: 'Every home has someone <em>who knows it</em>',
+    intro_lead: 'We choose each apartment one by one, prepare it before every arrival and stay on hand for guests throughout their stay.',
+    where_title: 'Where to stay', all_homes_map: (n: number) => `All ${n} homes and the map`,
+    about_title: 'Since 2015, <em>among the first in Turin</em>',
+    about_lead: 'Cristina Rondolino founded EasyGuest in 2015, when short stays in the city were just getting started. Today she and her team look after a limited number of homes in the centre.',
+    original: 'Original review',
+    owners_band_title: 'Own a home in Turin? <em>We take care of it</em>',
+    owners_band_lead: 'Management, promotion, guest welcome and cleaning. You decide when to use your home, we handle the rest.',
+
+    list_title: 'The apartments',
+    list_lead: (n: number) => `${n} homes in the centre of Turin, from the Quadrilatero to Vanchiglia. Hover over an apartment to see it on the map.`,
+    map_label: 'Map of central Turin with the apartments',
+    map_note: 'Approximate positions.',
+
+    all_homes: 'All homes', all_photos: 'All photos', open_photo: 'Open photo', photo: 'photo', close: 'Close',
+    services: 'Amenities', the_zone: 'The area', more_apts: 'More apartments',
     codes_note: 'National and regional identification codes, required by Italian law for short‑term rentals.',
-    book: 'Check availability', write: 'Message Cristina', all: 'All apartments', back: 'All apartments',
-    hero_kicker: 'Boutique property manager · Turin, since 2015',
-    hero_title: 'Hand‑picked homes in Turin, each one cared for in person',
-    hero_lead: 'EasyGuest is a boutique property manager in Turin, one of the first in the city. Since 2015 we have chosen and personally looked after apartments in the centre, and we welcome guests at any hour.',
-    featured: 'Featured', list_title: 'Apartments in Turin',
-    list_lead: 'Entire homes with a kitchen, in the city centre. Every apartment is looked after in person.',
-    photos: 'photos', switch: 'Italiano', more: 'More apartments nearby',
-    rights: 'Turin', piemonte: 'EasyGuest operates exclusively in Piedmont.',
+    book_direct: 'Book direct',
+    book_box: (n: number) => `Up to ${n} ${n === 1 ? 'guest' : 'guests'}. Tell us your dates and how many guests: we check availability and reply with the price of your stay.`,
+    who_replies: 'Cristina or someone from her team will reply, someone who knows the place.',
+
+    owners_kicker: 'For owners',
+    owners_title: 'Your home,<br><em>looked after like ours</em>',
+    owners_lead: 'Since 2015 we have managed apartments in central Turin on behalf of their owners. We look after a limited number so that we know each one in person.',
+    lets_talk: 'Let’s talk',
+    why_title: 'Why entrust us <em>with your home</em>',
+    process: 'The process', how_title: 'How it <em>works</em>',
+    for_guests: 'For your guests', guests_title: 'What they find <em>when they arrive</em>',
+    tell_us: 'Tell us about <em>your home</em>', tell_us_lead: 'Write or call us for a first assessment of your home.',
+
+    req_kicker: 'Booking request',
+    req_title_apt: (name: string) => `Book <em>${name}</em>`, req_title: 'Book <em>your stay</em>',
+    req_lead: 'Tell us your dates and how many guests. We check availability and reply with the price of your stay.',
+    f_apt: 'Apartment', f_apt_none: 'Not sure yet, please suggest one',
+    f_arrival: 'Arrival', f_departure: 'Departure', f_guests: 'Guests', f_name: 'Full name', f_email: 'Email',
+    f_phone: 'Phone', f_message: 'Message', optional: 'optional',
+    f_message_ph: 'Arrival time, cot, parking, other requests',
+    f_privacy: 'I have read the privacy notice and agree to my data being used to answer this request.',
+    f_send: 'Send request',
+    f_err: 'Please fill in dates, guests, name, email and the privacy consent.',
+    f_err_dates: 'Departure must be after arrival.',
+    sum_none_kicker: 'Not sure yet?', sum_none_title: 'We’ll suggest one',
+    sum_none_text: 'Tell us your dates and how many guests: we’ll suggest the best available homes.',
+    back_to_listing: 'Back to the listing',
+    thanks_title: 'Thank you, <em>we have your request</em>',
+    thanks_lead: 'We will reply by email with availability and the price of your stay. You can also call us if you need anything.',
+    back_home: 'Back to the home page',
+
+    phone_label: 'Phone', site: 'Site', follow: 'Follow us',
+    foot_claim: 'Boutique property manager in Turin, since 2015.',
+    rights: 'All rights reserved',
+    meta_home: 'EasyGuest, boutique property manager in Turin since 2015: selected apartments in the centre, looked after in person.',
+    meta_owners: 'Let EasyGuest look after your apartment in Turin: management, promotion, guest welcome and cleaning, handled in person since 2015.',
   },
 } as const;
 
-export const CONTACT = { email: 'cristina@easyguest.it', phone: '+39 348 262 9088' };
+/** "Perché EasyGuest" in home */
+export const WHY: { t: T; d: T }[] = [
+  { t: { it: 'Una selezione ristretta', en: 'A select portfolio' },
+    d: { it: 'Gestiamo un numero limitato di case nel centro di Torino, scelte una per una. Conosciamo ognuna nei dettagli e sistemiamo le cose prima che un ospite debba chiederle.',
+         en: 'We manage a limited number of homes in central Turin, each one hand‑picked. We know every one in detail and sort things out before a guest has to ask.' } },
+  { t: { it: 'Seguiti di persona', en: 'Looked after in person' },
+    d: { it: 'Visitiamo, prepariamo e controlliamo ogni appartamento noi stessi. Quando scrivi o chiami, ti risponde chi conosce la casa.',
+         en: 'We visit, prepare and check every apartment ourselves. When you write or call, you talk to someone who knows the place.' } },
+  { t: { it: 'Tra i primi a Torino', en: 'Among the first in Turin' },
+    d: { it: 'Accogliamo ospiti dal 2015, quando gli affitti brevi in città erano agli inizi. In oltre dieci anni abbiamo imparato cosa rende facile un soggiorno.',
+         en: 'We have welcomed guests since 2015, when short stays in the city were just getting started. Over ten years we have learned what makes a stay easy.' } },
+  { t: { it: 'Accoglienza su misura', en: 'Hospitality on request' },
+    d: { it: 'Kit di benvenuto, consigli sulla città e, su richiesta, guida turistica, baby sitter o chef a domicilio.',
+         en: 'A welcome kit, tips on the city and, on request, a private guide, babysitter or chef at home.' } },
+];
+
+/** Pagina proprietari */
+export const OWNER = {
+  benefits: [
+    { t: { it: 'Maggiori guadagni', en: 'Higher returns' },
+      d: { it: 'La redditività cresce rispetto all’affitto tradizionale, con incassi garantiti e senza costi fissi.', en: 'Better returns than a traditional lease, with guaranteed income and no fixed costs.' } },
+    { t: { it: 'Zero problemi', en: 'No hassle' },
+      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza e ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check‑in and every guest request.' } },
+    { t: { it: 'Massima flessibilità', en: 'Full flexibility' },
+      d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home, it is always available to you.' } },
+  ],
+  steps: [
+    { t: { it: 'Analisi di mercato', en: 'Market analysis' }, d: { it: 'Valutiamo la casa e il prezzo giusto, poi lo monitoriamo nel tempo.', en: 'We assess your home and the right price, then keep monitoring it.' } },
+    { t: { it: 'Allestimento e foto', en: 'Styling and photos' }, d: { it: 'Consigli su arredi e accessori, servizio fotografico professionale.', en: 'Advice on furnishing and accessories, plus a professional photo shoot.' } },
+    { t: { it: 'Annuncio e promozione', en: 'Listing and promotion' }, d: { it: 'Annuncio multilingua sui principali canali di booking e promozione diretta.', en: 'Multilingual listings on the main booking channels and direct promotion.' } },
+    { t: { it: 'Ospiti e manutenzione', en: 'Guests and upkeep' }, d: { it: 'Selezione degli ospiti, accoglienza, pulizie e piccola manutenzione.', en: 'Guest screening, welcome, cleaning and minor maintenance.' } },
+  ],
+  guestServices: {
+    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Kit di benvenuto e informazioni su eventi in città', 'Pulizia, cambio biancheria e prodotti per il bagno', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
+    en: ['Real‑time answers to questions and bookings', 'Welcome kit and tips on what’s on in town', 'Cleaning, fresh linen and bathroom products', 'On request: private tour guide, babysitter, chef at home'],
+  },
+};
+
+/** Recensioni in home. Da sostituire con 3–4 recensioni recenti da Airbnb e Booking (punto aperto). */
+export const REVIEWS: { q: string; who: string; from: T; lang: string }[] = [
+  { who: 'Alain', from: { it: 'Svizzera', en: 'Switzerland' }, lang: 'FR',
+    q: 'Appartement sublime et immense. Cadre magnifique et calme. Accueil avec une bouteille de très bon vin. On y reviendra.' },
+];
+
+export const CONTACT = {
+  email: 'cristina@easyguest.it',
+  phone: '+39 348 262 9088',
+  instagram: 'https://www.instagram.com/easyguest_torino/',
+  instagramHandle: '@easyguest_torino',
+};
