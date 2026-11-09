@@ -1,22 +1,12 @@
 # Pannello di gestione per Cristina.
-# Ogni salvataggio diventa un commit sul repository: il sito si ricostruisce da solo.
-# PROTOTIPO: il pannello lavora solo in locale, sui file del computer (serve "npm run cms").
-# Nessun login e nessuna connessione a GitHub.
+# Questa configurazione vale in locale: Decap CMS scrive sui file del computer (serve "npm run cms").
+# Online (eg-website.netlify.app/admin/) si usa Sveltia CMS con la stessa configurazione, ma il blocco
+# backend viene sostituito da quello GitHub: vedi src/pages/admin/config-online.yml.ts.
+# Online ogni salvataggio diventa un commit su paololibanore/eg-website e il sito si ricostruisce da solo.
 backend:
   name: proxy
   proxy_url: http://localhost:8081/api/v1
   branch: main
-
-# PRODUZIONE (da attivare al go-live): login con GitHub tramite il nostro servizio di autenticazione
-# backend:
-#   name: github
-#   repo: paololibanore/eg-website
-#   branch: main
-#   base_url: https://easyguest-cms-auth.<account>.workers.dev
-#   commit_messages:
-#     update: 'Scheda {{slug}}: aggiornamento dal pannello'
-#     create: 'Scheda {{slug}}: nuovo appartamento dal pannello'
-#     uploadMedia: 'Foto {{path}}'
 
 locale: it
 site_url: https://www.easyguest.it
@@ -120,11 +110,13 @@ collections:
         fields:
           - { name: it, label: Italiano, widget: text }
           - { name: en, label: Inglese, widget: text }
-      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false }
+      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false, hint: 'La stessa foto va aggiunta anche nella galleria qui sotto' }
       - name: foto
         label: Galleria
         label_singular: foto
         widget: list
+        min: 3
+        hint: 'Almeno 3 foto, compresa la copertina'
         collapsed: false
         summary: '{{fields.file}}'
         field: { name: file, label: Foto, widget: image, choose_url: false }
