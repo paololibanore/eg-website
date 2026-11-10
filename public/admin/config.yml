@@ -116,13 +116,13 @@ collections:
           - { name: it, label: Italiano, widget: text }
           - { name: en, label: Inglese, widget: text }
       - { name: copertina, label: Foto di copertina, widget: image, choose_url: false, hint: 'La stessa foto va aggiunta anche nella galleria qui sotto' }
+      # Galleria con caricamento multiplo: si scelgono più foto in una volta (Sveltia CMS).
+      # Nella scheda resta una lista di nomi di file, come prima.
       - name: foto
         label: Galleria
-        label_singular: foto
-        widget: list
+        widget: image
+        multiple: true
         min: 3
-        hint: 'Almeno 3 foto, compresa la copertina'
-        collapsed: false
-        summary: '{{fields.file}}'
-        field: { name: file, label: Foto, widget: image, choose_url: false }
+        choose_url: false
+        hint: 'Almeno 3 foto, compresa la copertina. Puoi selezionarne più di una alla volta.'
       - { name: link_prenotazione, label: Link prenotazione, widget: string, required: false }
