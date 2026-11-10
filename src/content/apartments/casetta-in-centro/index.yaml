@@ -8,6 +8,7 @@ sottotitolo:
   en: Bright, with a small balcony
 zona: porta-nuova
 indirizzo: Via Arsenale 41
+posizione: '{"type":"Point","coordinates":[7.6769,45.0641]}'
 ospiti: 4
 camere: 1
 bagni: 1

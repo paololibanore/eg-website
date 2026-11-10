@@ -8,6 +8,7 @@ sottotitolo:
   en: Grand apartment on two levels
 zona: centro
 indirizzo: ""
+posizione: '{"type":"Point","coordinates":[7.6862,45.0693]}'
 ospiti: 9
 camere: 4
 bagni: 4

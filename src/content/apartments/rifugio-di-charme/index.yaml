@@ -8,6 +8,7 @@ sottotitolo:
   en: Historic, with parking
 zona: quadrilatero
 indirizzo: Piazza Emanuele Filiberto
+posizione: '{"type":"Point","coordinates":[7.6811,45.0764]}'
 ospiti: 6
 camere: 2
 bagni: 2

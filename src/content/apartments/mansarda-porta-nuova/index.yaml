@@ -8,6 +8,7 @@ sottotitolo:
   en: Restored attic flat
 zona: porta-nuova
 indirizzo: Via dell’Arsenale 42
+posizione: '{"type":"Point","coordinates":[7.6768,45.0641]}'
 ospiti: 4
 camere: 1
 bagni: 1

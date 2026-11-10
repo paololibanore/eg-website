@@ -8,6 +8,7 @@ sottotitolo:
   en: Large terrace facing the Mole
 zona: mole-via-po
 indirizzo: Via Po 38
+posizione: '{"type":"Point","coordinates":[7.6921,45.0667]}'
 ospiti: 6
 camere: 2
 bagni: 1

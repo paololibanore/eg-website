@@ -8,6 +8,7 @@ sottotitolo:
   en: Fourth floor on the City Hall square
 zona: quadrilatero
 indirizzo: Piazza Palazzo di Città
+posizione: '{"type":"Point","coordinates":[7.6815,45.073]}'
 ospiti: 6
 camere: 2
 bagni: 2

@@ -4,12 +4,14 @@
  * "astro sync" ha già validato ogni scheda con lo schema di src/content.config.ts:
  * se arriviamo qui, i dati sono validi. Questo script stampa un riepilogo:
  * - quali schede sono online, nascoste o incomplete (e cosa manca per andare online);
- * - avvisi non bloccanti: CIN/CIR mancanti o con un formato insolito, testi inglesi mancanti;
+ * - avvisi non bloccanti: CIN/CIR mancanti o con un formato insolito, posizione mancante o fuori
+ *   dall'area della mappa, testi inglesi mancanti;
  * - le foto caricate ma non usate da nessuna scheda.
  */
 import fs from 'node:fs';
 import YAML from 'yaml';
 import { mancanti } from '../src/lib/completezza.js';
+import { puntoDa, nellArea } from '../src/lib/mappa-area.js';
 
 const dir = 'src/content/apartments';
 const schede = fs.readdirSync(dir).filter((d) => fs.existsSync(`${dir}/${d}/index.yaml`))
@@ -42,6 +44,9 @@ const avvisi = schede.filter((s) => s.pubblicato !== false).flatMap((s) => {
   else if (!/^IT\d{6}[A-Z]\d[A-Z0-9]{8}$/.test(cin)) a.push(`CIN con formato insolito (${cin})`);
   if (!cir) a.push('manca il CIR');
   else if (!/^\d{11}$/.test(cir)) a.push(`CIR con formato insolito (${cir})`);
+  const punto = puntoDa(s.posizione);
+  if (!punto) a.push('manca la posizione: non compare sulla mappa');
+  else if (!nellArea(punto)) a.push("posizione fuori dall'area della mappa: non compare (si allarga con npm run mappa)");
   for (const k of ['nome', 'sottotitolo', 'descrizione']) if (s[k]?.it && !s[k]?.en) a.push(`manca ${k} in inglese (si usa l'italiano)`);
   return a.map((x) => `${s.id}: ${x}`);
 });

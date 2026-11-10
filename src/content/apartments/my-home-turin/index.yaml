@@ -8,6 +8,7 @@ sottotitolo:
   en: Art Nouveau building, 4 en‑suite rooms
 zona: centro
 indirizzo: Via Maria Vittoria 35
+posizione: '{"type":"Point","coordinates":[7.691,45.0656]}'
 ospiti: 10
 camere: 4
 bagni: 4

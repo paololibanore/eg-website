@@ -10,6 +10,26 @@
   <!-- Pannello di gestione: Sveltia CMS con la configurazione di config.yml (stessa cartella).
        Online: login con GitHub, ogni salvataggio è un commit.
        Sul computer: "Lavora con Repository Locale", scrive sui file senza commit (Chrome o Edge). -->
+  <script>
+    /* Campo Posizione: la ricerca degli indirizzi di Sveltia interroga OpenStreetMap (Nominatim) senza
+       limiti di zona, e "Torino" trova anche i comuni della provincia. Qui le ricerche vengono limitate
+       all'area del comune di Torino. Se una versione futura di Sveltia cambiasse il modo di cercare,
+       la ricerca torna semplicemente quella normale. */
+    (function () {
+      var NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+      var TORINO = { viewbox: '7.600,45.110,7.735,45.020', bounded: '1', countrycodes: 'it', 'accept-language': 'it' };
+      var fetchOriginale = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : input instanceof URL ? input.href : input && input.url;
+        if (url && url.indexOf(NOMINATIM) === 0) {
+          var u = new URL(url);
+          Object.keys(TORINO).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, TORINO[k]); });
+          return fetchOriginale(u.href, init);
+        }
+        return fetchOriginale(input, init);
+      };
+    })();
+  </script>
   <script src="https://unpkg.com/@sveltia/cms@0.262.1/dist/sveltia-cms.js" type="module"></script>
 </body>
 </html>

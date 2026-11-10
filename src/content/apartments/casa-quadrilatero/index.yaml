@@ -8,6 +8,7 @@ sottotitolo:
   en: Sleeps up to 9
 zona: quadrilatero
 indirizzo: Via Santa Chiara 8
+posizione: '{"type":"Point","coordinates":[7.6816,45.0751]}'
 ospiti: 9
 camere: 3
 bagni: 1

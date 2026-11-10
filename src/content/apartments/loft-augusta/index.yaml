@@ -8,6 +8,7 @@ sottotitolo:
   en: Steps from Piazza Castello
 zona: centro
 indirizzo: ""
+posizione: '{"type":"Point","coordinates":[7.688,45.0715]}'
 ospiti: 4
 camere: 1
 bagni: 1

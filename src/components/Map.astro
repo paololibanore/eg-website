@@ -1,6 +1,7 @@
 ---
 import type { Apt } from '../lib/content';
-import { POS, MW, MH, project, mapBase } from '../lib/map';
+import { LUOGHI, MW, MH, project } from '../lib/map';
+import { nellArea } from '../lib/mappa-area.js';
 import { ui, routes, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -13,11 +14,17 @@ interface Props {
 }
 const { lang, apts, zones, current } = Astro.props;
 const t = ui[lang];
-const pins = apts
-  .map((a, i) => ({ a, n: i + 1, pos: POS[a.id] }))
-  .filter((p) => p.pos)
-  .map(({ a, n, pos }) => {
-    const [x, y] = project(...pos);
+/** Pin troppo vicini (stesso palazzo, case di fronte) si affiancano invece di sovrapporsi */
+const raw = apts.map((a, i) => ({ a, n: i + 1, pos: a.data.punto })).filter((p) => p.pos && nellArea(p.pos)).map((p) => ({ ...p, xy: project(...p.pos!) }));
+const groups: (typeof raw)[] = [];
+for (const p of raw) {
+  const g = groups.find((g) => Math.hypot(g[0].xy[0] - p.xy[0], g[0].xy[1] - p.xy[1]) < 22);
+  if (g) g.push(p); else groups.push([p]);
+}
+for (const g of groups) { const [cx, cy] = g[0].xy; g.forEach((p, i) => { p.xy = [cx + (i - (g.length - 1) / 2) * 34, cy]; }); }
+const pins = raw
+  .map(({ a, n, xy }) => {
+    const [x, y] = xy;
     const where = a.data.indirizzo || zones[a.data.zona].nome[lang];
     return {
       id: a.id, n, x: x.toFixed(1), y: y.toFixed(1),
@@ -28,7 +35,8 @@ const pins = apts
 ---
 <div class="map" data-map>
   <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={t.map_label}>
-    <Fragment set:html={mapBase()} />
+    <image href="/mappa/centro.svg" width={MW} height={MH} />
+    {LUOGHI.map(([lat, lng, name, dx, dy]) => { const [x, y] = project(lat, lng); return <text class="lm" x={(x + dx).toFixed(1)} y={(y + dy).toFixed(1)}>{name}</text>; })}
     {pins.map((p) => (
       <a href={p.href} class={p.cls} data-id={p.id} data-name={p.name} data-tip={p.tip} aria-label={p.name}>
         <circle cx={p.x} cy={p.y} r="15" /><text x={p.x} y={p.y}>{p.n}</text>
@@ -37,7 +45,7 @@ const pins = apts
   </svg>
   <div class="map-tip" hidden></div>
 </div>
-<p class="map-note">{t.map_note}</p>
+<p class="map-note">{t.map_note} Dati © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
 
 <script>
   /* Passando su un pin si evidenzia la scheda corrispondente, e viceversa (dentro lo stesso blocco data-sync) */
@@ -49,9 +57,15 @@ const pins = apts
       if (!pin) { tip.hidden = true; return; }
       const c = pin.querySelector('circle')!.getBoundingClientRect(), r = map.getBoundingClientRect();
       tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: pin.dataset.name ?? '' }), pin.dataset.tip ?? '');
-      tip.style.left = `${c.left + c.width / 2 - r.left}px`;
-      tip.style.top = `${c.top - r.top}px`;
       tip.hidden = false;
+      // sopra il pin, centrato; vicino ai bordi resta dentro la mappa, e sotto il pin se in alto non c'è spazio
+      const w = tip.offsetWidth, h = tip.offsetHeight, gap = 10, m = 6;
+      const cx = c.left + c.width / 2 - r.left;
+      const left = Math.min(Math.max(cx - w / 2, m), r.width - w - m);
+      const above = c.top - r.top - h - gap;
+      const top = above >= m ? above : c.bottom - r.top + gap;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${Math.min(top, r.height - h - m)}px`;
     };
     map.querySelectorAll<SVGAElement>('.pin').forEach((pin) => {
       const id = pin.dataset.id!;

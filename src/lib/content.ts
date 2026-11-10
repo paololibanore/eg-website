@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { mancanti, fotoUniche } from './completezza.js';
+import { puntoDa } from './mappa-area.js';
 
 type Entry = CollectionEntry<'apartments'>;
 type Data = Entry['data'];
@@ -14,6 +15,8 @@ export type Apt = Omit<Entry, 'data'> & {
     copertina: Foto; codici: { cin?: string; cir?: string };
     /** tutte le foto senza doppioni, copertina per prima */
     galleria: Foto[];
+    /** [lat, lng] dal campo posizione, se c'è */
+    punto?: [number, number];
   };
 };
 
@@ -36,6 +39,7 @@ export async function appartamenti(): Promise<Apt[]> {
         descrizione: testo(a.data.descrizione),
         codici: a.data.codici ?? {},
         galleria: fotoUniche(a.data) as Foto[],
+        punto: puntoDa(a.data.posizione) ?? undefined,
       } as Apt['data'],
     }));
 }

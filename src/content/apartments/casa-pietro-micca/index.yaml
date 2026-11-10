@@ -8,6 +8,7 @@ sottotitolo:
   en: Sleeps up to 8
 zona: centro
 indirizzo: Via Pietro Micca
+posizione: '{"type":"Point","coordinates":[7.6805,45.0705]}'
 ospiti: 8
 camere: 2
 bagni: 2

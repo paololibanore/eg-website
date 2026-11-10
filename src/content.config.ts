@@ -18,6 +18,7 @@ import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import fs from 'node:fs';
 import YAML from 'yaml';
+import { puntoDa } from './lib/mappa-area.js';
 
 /** Servizi ammessi. Le etichette IT/EN sono in src/lib/i18n.ts */
 export const SERVIZI = [
@@ -67,6 +68,8 @@ const apartments = defineCollection({
       sottotitolo: opz(testo),
       zona: opz(z.enum(ZONE, { error: `Zona non valida. Valori ammessi: ${ZONE.join(', ')}` })),
       indirizzo: opz(z.string()),
+      /** punto scelto sulla mappa del pannello (GeoJSON come testo); serve per il pin sulla mappa del sito */
+      posizione: opz(z.custom<string>((v) => puntoDa(v) !== null, 'Posizione non valida: va scelta sulla mappa del pannello')),
       ospiti: opz(z.number().int().min(1).max(16)),
       camere: opz(z.number().int().min(0).max(10)),
       bagni: opz(z.number().int().min(1).max(10)),

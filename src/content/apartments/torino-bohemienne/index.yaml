@@ -8,6 +8,7 @@ sottotitolo:
   en: Fifth floor in Vanchiglia
 zona: vanchiglia
 indirizzo: Via Artisti 13
+posizione: '{"type":"Point","coordinates":[7.6968,45.0694]}'
 ospiti: 5
 camere: 2
 bagni: 1

@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "node scripts/format-content.mjs && astro sync && node scripts/check-content.mjs && node scripts/check-photos.mjs",
     "foto": "node scripts/add-photos.mjs",
-    "format": "node scripts/format-content.mjs"
+    "format": "node scripts/format-content.mjs",
+    "mappa": "node scripts/mappa-centro.mjs"
   },
   "dependencies": {
     "astro": "7.4.2",

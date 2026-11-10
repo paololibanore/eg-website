@@ -90,6 +90,14 @@ collections:
           - { label: Mole e Via Po, value: mole-via-po }
           - { label: Vanchiglia, value: vanchiglia }
       - { name: indirizzo, label: Indirizzo, widget: string, required: false }
+      - name: posizione
+        label: Posizione
+        widget: map
+        required: false
+        decimals: 5
+        center: [7.6868, 45.0680]
+        zoom: 14
+        hint: 'Clicca sulla mappa nel punto dove si trova l’appartamento: è la posizione del pin nella mappa del sito.'
       - { name: ospiti, label: Posti letto ●, widget: number, value_type: int, min: 1, max: 16, required: false, hint: 'Necessario per pubblicare' }
       - { name: camere, label: Camere ●, widget: number, value_type: int, min: 0, max: 10, required: false, hint: 'Necessario per pubblicare' }
       - { name: bagni, label: Bagni ●, widget: number, value_type: int, min: 1, max: 10, required: false, hint: 'Necessario per pubblicare' }

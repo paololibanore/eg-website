@@ -18,6 +18,7 @@ I quartieri ammessi sono le chiavi di `src/content/zones.yaml`. I servizi ammess
    - I testi vanno sempre in **italiano e inglese**. Se l'utente scrive solo in italiano, traduci tu in inglese con lo stesso tono e segnalalo nel riepilogo.
    - Se cambiano posti letto, camere o servizi, controlla che la descrizione non dica cose ormai sbagliate e proponi la correzione.
    - Il CIR va sempre tra virgolette (`"00127208104"`).
+   - `posizione` è il punto sulla mappa, come testo GeoJSON con prima la longitudine: `'{"type":"Point","coordinates":[7.6932,45.0681]}'`. Se cambia l'indirizzo, aggiorna anche la posizione (o segnala che va rimessa dal pannello).
 3. **Foto nuove:** usa lo script, che ridimensiona, rinomina e aggiorna la scheda:
    `npm run foto -- <slug> percorso/foto1.jpg percorso/foto2.jpg [--copertina]`
    Per togliere una foto, rimuovila dalla lista `foto` e cancella il file. Per cambiare l'ordine, riordina la lista.

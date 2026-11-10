@@ -8,6 +8,7 @@ sottotitolo:
   en: Mezzanine loft with two balconies
 zona: porta-nuova
 indirizzo: Via Rattazzi 1
+posizione: '{"type":"Point","coordinates":[7.6817,45.0634]}'
 ospiti: 4
 camere: 1
 bagni: 1

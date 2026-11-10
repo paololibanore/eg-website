@@ -8,6 +8,7 @@ sottotitolo:
   en: With courtyard parking
 zona: quadrilatero
 indirizzo: Piazza Savoia
+posizione: '{"type":"Point","coordinates":[7.6772,45.0753]}'
 ospiti: 6
 camere: 2
 bagni: 1

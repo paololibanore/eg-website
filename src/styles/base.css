@@ -142,8 +142,8 @@ footer .copy { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .1);
 .listmap .card img { aspect-ratio: 4 / 3; }
 .listmap .card .tag { margin: 0 0 4px; color: var(--text); font-size: 15px; }
 .mapbox { position: sticky; top: 56px; }
-.map { position: relative; background: var(--map-bg); overflow: hidden; aspect-ratio: 800 / 623; max-width: 100%; }
-.map svg { display: block; width: 100%; height: 100%; }
+.map { position: relative; background: var(--map-bg); overflow: hidden; max-width: 100%; }
+.map svg { display: block; width: 100%; height: auto; }
 .map .bg { fill: var(--map-bg); }
 .map .pin:focus-visible { outline: none; }
 .map .pin:focus-visible circle { stroke: var(--ink); }
@@ -158,7 +158,7 @@ footer .copy { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .1);
 .map .pin text { font: 600 14px/1 var(--sans); fill: var(--bg); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .map .pin.hot circle, .map .pin.cur circle { fill: var(--night); r: 20; }
 .map .pin.dim { opacity: .35; }
-.map-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line); padding: 8px 14px; font-size: 13px; transform: translate(-50%, calc(-100% - 18px)); white-space: nowrap; text-align: center; }
+.map-tip { position: absolute; z-index: 2; pointer-events: none; background: #fff; border: 1px solid var(--line); padding: 8px 14px; font-size: 13px; width: max-content; max-width: min(280px, calc(100% - 12px)); text-align: center; box-shadow: 0 4px 14px rgb(0 0 0 / .08); }
 .map-tip b { font: 400 19px/1.2 var(--serif); display: block; }
 .map-tip[hidden] { display: none; }
 .map-note { font-size: 12.5px; color: var(--mute); margin: 12px 0 0; }

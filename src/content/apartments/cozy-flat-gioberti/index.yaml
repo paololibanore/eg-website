@@ -8,6 +8,7 @@ sottotitolo:
   en: With a small balcony
 zona: porta-nuova
 indirizzo: Via Gioberti 68
+posizione: '{"type":"Point","coordinates":[7.671,45.0573]}'
 ospiti: 4
 camere: 1
 bagni: 2
