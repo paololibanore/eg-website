@@ -9,6 +9,11 @@ backend:
   branch: main
 
 locale: it
+
+# Campi facoltativi lasciati vuoti: Sveltia CMS non li scrive nella scheda. Altrimenti scrive
+# "metri_quadri: null" o "link_prenotazione: ''", che lo schema rifiuta e che fermano la build.
+output:
+  omit_empty_optional_fields: true
 site_url: https://www.easyguest.it
 logo_url: /logo.svg
 media_folder: public/uploads
