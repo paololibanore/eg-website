@@ -43,6 +43,7 @@ collections:
   - name: apartments
     label: Appartamenti
     label_singular: Appartamento
+    description: 'Per salvare basta il nome. Una scheda va online quando sono compilati anche i campi con il pallino ●.'
     folder: src/content/apartments
     path: '{{slug}}/index'       # ogni appartamento è una cartella con index.yaml e le sue foto
     media_folder: ''             # le foto caricate finiscono nella stessa cartella della scheda
@@ -61,7 +62,7 @@ collections:
       # Obbligatorio è solo il nome in italiano: si può salvare una scheda un po' alla volta.
       # Sul sito compare solo quando ha copertina, almeno 3 foto, zona, ospiti, camere e bagni
       # (regola in src/lib/completezza.js). npm run check dice cosa manca.
-      - { name: pubblicato, label: Pubblicato sul sito, widget: boolean, default: true, required: false, hint: 'Va online solo quando la scheda ha copertina, almeno 3 foto, zona, ospiti, camere e bagni' }
+      - { name: pubblicato, label: Pubblicato sul sito, widget: boolean, default: true, required: false, hint: 'La scheda va online solo quando sono compilati tutti i campi con il pallino ●: zona, posti letto, camere, bagni, copertina e almeno 3 foto' }
       - { name: ordine, label: Ordine nell'elenco, widget: number, value_type: int, default: 99, required: false, hint: '1 = primo' }
       - name: nome
         label: Nome
@@ -78,7 +79,8 @@ collections:
           - { name: it, label: Italiano, widget: string, required: false }
           - { name: en, label: Inglese, widget: string, required: false }
       - name: zona
-        label: Zona
+        label: Zona ●
+        hint: 'Necessario per pubblicare'
         widget: select
         required: false
         options:
@@ -88,9 +90,9 @@ collections:
           - { label: Mole e Via Po, value: mole-via-po }
           - { label: Vanchiglia, value: vanchiglia }
       - { name: indirizzo, label: Indirizzo, widget: string, required: false }
-      - { name: ospiti, label: Posti letto, widget: number, value_type: int, min: 1, max: 16, required: false }
-      - { name: camere, label: Camere, widget: number, value_type: int, min: 0, max: 10, required: false }
-      - { name: bagni, label: Bagni, widget: number, value_type: int, min: 1, max: 10, required: false }
+      - { name: ospiti, label: Posti letto ●, widget: number, value_type: int, min: 1, max: 16, required: false, hint: 'Necessario per pubblicare' }
+      - { name: camere, label: Camere ●, widget: number, value_type: int, min: 0, max: 10, required: false, hint: 'Necessario per pubblicare' }
+      - { name: bagni, label: Bagni ●, widget: number, value_type: int, min: 1, max: 10, required: false, hint: 'Necessario per pubblicare' }
       - { name: metri_quadri, label: Metri quadri, widget: number, value_type: int, required: false }
       - name: servizi
         label: Servizi
@@ -128,13 +130,13 @@ collections:
         fields:
           - { name: it, label: Italiano, widget: text, required: false }
           - { name: en, label: Inglese, widget: text, required: false }
-      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false, required: false, hint: 'Compare per prima anche nella galleria della scheda' }
+      - { name: copertina, label: Foto di copertina ●, widget: image, choose_url: false, required: false, hint: 'Necessario per pubblicare. Compare per prima anche nella galleria della scheda' }
       # Galleria con caricamento multiplo: si scelgono più foto in una volta (Sveltia CMS).
       # Nella scheda resta una lista di nomi di file, come prima.
       - name: foto
-        label: Galleria
+        label: Galleria ●
         widget: image
         multiple: true
         required: false
         choose_url: false
-        hint: 'Per andare online servono almeno 3 foto, contando la copertina. Puoi selezionarne più di una alla volta.'
+        hint: 'Necessario per pubblicare: almeno 3 foto, contando la copertina. Puoi selezionarne più di una alla volta.'
