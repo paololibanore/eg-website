@@ -19,10 +19,14 @@ servizi:
   - cucina
 codici:
   cin: IT001272C2KBUPUF7E
-  cir: '00127200377'
+  cir: "00127200377"
 descrizione:
-  it: Loft luminoso nel cortile interno di una via pedonale, con la Mole sullo sfondo. Ingresso con divano letto matrimoniale, cucina attrezzata, cabina armadio, bagno con doccia e soppalco con letto matrimoniale.
-  en: A bright loft in the inner courtyard of a pedestrian street, with the Mole in the background. Entrance with double sofa bed, equipped kitchen, walk‑in wardrobe, shower room and a mezzanine with double bed.
+  it: Loft luminoso nel cortile interno di una via pedonale, con la Mole sullo
+    sfondo. Ingresso con divano letto matrimoniale, cucina attrezzata, cabina
+    armadio, bagno con doccia e soppalco con letto matrimoniale.
+  en: A bright loft in the inner courtyard of a pedestrian street, with the Mole
+    in the background. Entrance with double sofa bed, equipped kitchen, walk‑in
+    wardrobe, shower room and a mezzanine with double bed.
 copertina: 01.jpg
 foto:
   - 01.jpg

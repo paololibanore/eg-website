@@ -1,7 +1,6 @@
-# EasyGuest · prototipo sito Astro
+# EasyGuest · sito Astro
 
-Prototipo tecnico per capire come si aggiornano le schede degli appartamenti.
-La grafica è volutamente neutra: verrà sostituita dalla direzione scelta (Portici o Cortile).
+Sito di EasyGuest con la grafica "Salotto 2". Prova online: https://eg-website.netlify.app/
 
 ## Avvio
 
@@ -17,8 +16,10 @@ Ci sono tre modi per modificarla, e tutti scrivono sugli stessi file:
 
 1. **Chat con Claude** (Claude Code o Cowork collegato alla cartella): si descrive la modifica a parole,
    Claude segue la skill `.claude/skills/aggiorna-appartamento`, valida, mostra il diff e pubblica dopo conferma.
-2. **Pannello** per Cristina: `/admin/`, form con i campi della scheda. In locale:
-   `npm run cms` in un terminale, `npm run dev` in un altro, poi http://localhost:4321/admin/index.html
+2. **Pannello** per Cristina (Sveltia CMS): `/admin/`, form con i campi della scheda.
+   Online si entra con "Accedi con GitHub" e ogni salvataggio è un commit.
+   In locale, con `npm run dev` acceso, si apre http://localhost:4321/admin/index.html in Chrome o Edge,
+   si sceglie "Lavora con Repository Locale" e la cartella del progetto: Sveltia scrive sui file, senza commit.
 3. **A mano**: si modifica `index.yaml` con un editor qualsiasi.
 
 Prima di pubblicare: `npm run check` (valida tutte le schede) e `npm run build`.

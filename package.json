@@ -9,14 +9,10 @@
     "preview": "astro preview",
     "check": "node scripts/format-content.mjs && astro sync && node scripts/check-content.mjs && node scripts/check-photos.mjs",
     "foto": "node scripts/add-photos.mjs",
-    "cms": "decap-server",
     "format": "node scripts/format-content.mjs"
   },
   "dependencies": {
     "astro": "7.4.2",
     "yaml": "2.9.1"
-  },
-  "devDependencies": {
-    "decap-server": "3.11.4"
   }
 }

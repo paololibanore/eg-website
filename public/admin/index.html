@@ -7,24 +7,9 @@
   <title>EasyGuest · Gestione appartamenti</title>
 </head>
 <body>
-  <!-- Pannello di gestione: legge e scrive gli stessi file YAML del sito.
-       Sul computer (localhost): Decap CMS sui file locali, serve "npm run cms" (config.yml).
-       Online: Sveltia CMS che salva su GitHub, login con GitHub (config-online.yml, generato da config.yml). -->
-  <script>
-    (function () {
-      var local = ['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) !== -1;
-      var cfg = document.createElement('link');
-      cfg.rel = 'cms-config-url';
-      cfg.type = 'text/yaml';
-      cfg.href = local ? '/admin/config.yml' : '/admin/config-online.yml';
-      document.head.appendChild(cfg);
-      var s = document.createElement('script');
-      s.src = local
-        ? 'https://unpkg.com/decap-cms@3.17.1/dist/decap-cms.js'
-        : 'https://unpkg.com/@sveltia/cms@0.262.1/dist/sveltia-cms.js';
-      if (!local) s.type = 'module';
-      document.body.appendChild(s);
-    })();
-  </script>
+  <!-- Pannello di gestione: Sveltia CMS con la configurazione di config.yml (stessa cartella).
+       Online: login con GitHub, ogni salvataggio è un commit.
+       Sul computer: "Lavora con Repository Locale", scrive sui file senza commit (Chrome o Edge). -->
+  <script src="https://unpkg.com/@sveltia/cms@0.262.1/dist/sveltia-cms.js" type="module"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - `src/content.config.ts`: lo schema che valida ogni scheda (CIN, CIR, servizi, foto esistenti, testi IT/EN).
 - `src/components/` e `src/layouts/`: la grafica. Cambiarla non tocca i contenuti.
 - `src/lib/i18n.ts`: testi dell'interfaccia ed etichette dei servizi in IT/EN.
-- `public/admin/`: pannello di gestione (Decap/Sveltia CMS) che scrive sugli stessi file YAML.
+- `public/admin/`: pannello di gestione (Sveltia CMS, configurazione in `config.yml`) che scrive sugli stessi file YAML.
 - `scripts/`: aggiunta foto, formato YAML uniforme, controllo contenuti, controllo peso foto (max 1 MB, blocca la build).
 
 ## Comandi
@@ -18,7 +18,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - `npm run check`: uniforma il formato e valida tutte le schede
 - `npm run build`: genera il sito in `dist/`
 - `npm run foto -- <slug> foto1.jpg …`: aggiunge foto a una scheda
-- `npm run cms` (insieme a `npm run dev`): pannello in locale su http://localhost:4321/admin/index.html
+- Pannello in locale: con `npm run dev` acceso, http://localhost:4321/admin/index.html in Chrome o Edge, "Lavora con Repository Locale" (scrive sui file, senza commit)
 
 ## Regole
 
@@ -37,6 +37,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - La grafica in `src/` segue Salotto 2: `src/styles/base.css` e i componenti in `src/components/`. Font self-hosted tramite `fonts` in `astro.config.mjs`.
 - Prenotazione: non c'è un motore con disponibilità. "Prenota ora" porta al modulo `/prenota/` (o `/prenota/<slug>/`), predisposto per Netlify Forms (`data-netlify`). Mappa illustrata con posizioni indicative in `src/lib/map.ts`.
 - Colori brand: teal del logo #0097B0, teal per testi e pulsanti #007A8C. Logo vettoriale in `design/prototipo-layout/img/logo-*.svg`.
-- Pannello: in prototipo solo locale (backend proxy). In produzione: Sveltia CMS + Worker `sveltia-cms-auth` su Cloudflare, Cristina con account GitHub collaboratore. Hosting previsto Cloudflare Pages o Netlify.
+- Pannello: Sveltia CMS, backend GitHub su `paololibanore/eg-website`, login tramite l'OAuth di Netlify. Ogni salvataggio online è un commit su `main` e quindi una build Netlify (piano gratuito: circa 20 build al mese). Cristina userà un suo account GitHub collaboratore solo di questo repository.
+- Hosting: Netlify (https://eg-website.netlify.app/), repository GitHub `paololibanore/eg-website`. Il sito resta in noindex finché non è in produzione su www.easyguest.it.
 - Aperti: motore di prenotazione attuale (campo `link_prenotazione`), recensioni recenti da Airbnb/Booking, CIR di Cozy Flat da correggere anche sul sito attuale.
 - Comunicazione con Paolo (Sixeleven): sempre in italiano. Testi per il cliente in italiano naturale, senza antitesi a effetto, em-dash o formule enfatiche.

@@ -1,12 +1,18 @@
-# Pannello di gestione per Cristina.
-# Questa configurazione vale in locale: Decap CMS scrive sui file del computer (serve "npm run cms").
-# Online (eg-website.netlify.app/admin/) si usa Sveltia CMS con la stessa configurazione, ma il blocco
-# backend viene sostituito da quello GitHub: vedi src/pages/admin/config-online.yml.ts.
-# Online ogni salvataggio diventa un commit su paololibanore/eg-website e il sito si ricostruisce da solo.
+# Pannello di gestione per Cristina: Sveltia CMS, legge e scrive gli stessi file YAML del sito.
+# Online (eg-website.netlify.app/admin/): "Accedi con GitHub", ogni salvataggio diventa un commit
+#   su paololibanore/eg-website e Netlify ricostruisce il sito.
+# Sul computer (localhost:4321/admin/, con npm run dev, in Chrome o Edge): "Lavora con Repository Locale"
+#   e si sceglie la cartella del progetto. Sveltia scrive sui file del computer, senza commit.
 backend:
-  name: proxy
-  proxy_url: http://localhost:8081/api/v1
+  name: github
+  repo: paololibanore/eg-website
   branch: main
+  commit_messages:
+    update: 'Scheda {{slug}}: aggiornamento dal pannello'
+    create: 'Scheda {{slug}}: nuovo appartamento dal pannello'
+    delete: 'Scheda {{slug}}: eliminata dal pannello'
+    uploadMedia: 'Foto {{path}}'
+    deleteMedia: 'Foto {{path}} eliminata'
 
 locale: it
 
@@ -22,7 +28,6 @@ public_folder: /uploads
 # Foto caricate dal pannello: Sveltia CMS le riduce e comprime nel browser prima di salvarle,
 # così il repository non si riempie di foto da 5 MB scattate col telefono.
 # Lato lungo massimo 2000 px (come "npm run foto"), formato WebP qualità 82.
-# Funziona con Sveltia CMS (produzione); il pannello Decap usato in locale ignora queste opzioni.
 media_libraries:
   default:
     config:
