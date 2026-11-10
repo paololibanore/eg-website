@@ -2,7 +2,7 @@
 import '../styles/base.css';
 import { Font } from 'astro:assets';
 import Icon from '../components/Icon.astro';
-import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
+import { ui, routes, CONTACT, COMPANY, type Lang } from '../lib/i18n';
 import { LIVE } from '../lib/site';
 
 interface Props {
@@ -93,7 +93,7 @@ const langHref = { [lang]: Astro.url.pathname, [other]: alt } as Record<Lang, st
           <h4>{t.follow}</h4>
           <p><a class="ig" href={CONTACT.instagram} target="_blank" rel="noopener"><Icon name="instagram" />{CONTACT.instagramHandle}</a></p>
         </div>
-        <div class="copy">© {new Date().getFullYear()} EasyGuest · {t.rights}</div>
+        <div class="copy">© {new Date().getFullYear()} {COMPANY.name} · {t.vat_label} {COMPANY.vat} · {t.rights}</div>
       </div>
     </footer>
 

@@ -109,7 +109,7 @@ export const ui = {
 
     phone_label: 'Telefono', site: 'Il sito', follow: 'Seguici',
     foot_claim: 'Property manager boutique a Torino, dal 2015.',
-    rights: 'Tutti i diritti riservati',
+    rights: 'Tutti i diritti riservati', vat_label: 'C.F./P.IVA',
     meta_home: 'EasyGuest, property manager boutique a Torino dal 2015: appartamenti scelti nel centro, seguiti di persona.',
     meta_owners: 'Affida a EasyGuest il tuo appartamento a Torino: gestione, promozione, accoglienza e pulizie, seguite di persona dal 2015.',
   },
@@ -179,7 +179,7 @@ export const ui = {
 
     phone_label: 'Phone', site: 'Site', follow: 'Follow us',
     foot_claim: 'Boutique property manager in Turin, since 2015.',
-    rights: 'All rights reserved',
+    rights: 'All rights reserved', vat_label: 'Tax code/VAT no.',
     meta_home: 'EasyGuest, boutique property manager in Turin since 2015: selected apartments in the centre, looked after in person.',
     meta_owners: 'Let EasyGuest look after your apartment in Turin: management, promotion, guest welcome and cleaning, handled in person since 2015.',
   },
@@ -235,3 +235,6 @@ export const CONTACT = {
   instagram: 'https://www.instagram.com/easyguest_torino/',
   instagramHandle: '@easyguest_torino',
 };
+
+/** Dati fiscali nel piè di pagina (obbligatori sul sito di un'attività) */
+export const COMPANY = { name: 'OM-EasyGuest s.a.s.', vat: '11267270012' };

@@ -6,7 +6,7 @@ import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
 import Map from './Map.astro';
 import { appartamenti, zone } from '../lib/content';
-import { ui, routes, SERVIZI_LABEL, SERVIZI_ICON, SERVIZI_ORDINE, CONTACT, type Lang } from '../lib/i18n';
+import { ui, routes, SERVIZI_LABEL, SERVIZI_ICON, SERVIZI_ORDINE, CONTACT, COMPANY, type Lang } from '../lib/i18n';
 
 interface Props { apt: Apt; lang: Lang }
 const { apt, lang } = Astro.props;
@@ -45,7 +45,7 @@ const jsonld = {
   ...(d.metri_quadri ? { floorSize: { '@type': 'QuantitativeValue', value: d.metri_quadri, unitCode: 'MTK' } } : {}),
   amenityFeature: d.servizi.map((s) => ({ '@type': 'LocationFeatureSpecification', name: SERVIZI_LABEL[s][lang], value: true })),
   address: { '@type': 'PostalAddress', streetAddress: d.indirizzo || undefined, addressLocality: 'Torino', addressRegion: 'TO', addressCountry: 'IT' },
-  containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', email: CONTACT.email, telephone: CONTACT.phone },
+  containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', legalName: COMPANY.name, vatID: `IT${COMPANY.vat}`, email: CONTACT.email, telephone: CONTACT.phone },
 };
 ---
 <Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={(d.descrizione[lang] || d.sottotitolo[lang] || d.nome[lang]).slice(0, 155)}
