@@ -1,16 +1,16 @@
 ---
+import type { Apt } from '../lib/content';
 /**
  * Richiesta di prenotazione. Non c'è un motore con disponibilità: il modulo arriva via email a Cristina.
  * Il modulo è predisposto per Netlify Forms (data-netlify): sul sito pubblicato su Netlify le richieste
  * finiscono nel pannello Netlify e partono le notifiche email configurate lì. In locale l'invio non fa nulla.
  */
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import { appartamenti, zone } from '../lib/content';
 import { ui, routes, CONTACT, type Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; apt?: CollectionEntry<'apartments'> }
+interface Props { lang: Lang; apt?: Apt }
 const { lang, apt } = Astro.props;
 const t = ui[lang];
 const altLang: Lang = lang === 'it' ? 'en' : 'it';
@@ -65,7 +65,7 @@ const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
               <Image src={a.data.copertina} alt="" widths={[400, 760]} sizes="380px" loading="lazy" />
               <div class="eyebrow">N. {String(num(a.id)).padStart(2, '0')} · {a.data.indirizzo || zones[a.data.zona].nome[lang]}</div>
               <h3>{a.data.nome[lang]}</h3>
-              <p>{a.data.sottotitolo[lang]}</p>
+              {a.data.sottotitolo[lang] && <p>{a.data.sottotitolo[lang]}</p>}
               <p class="meta">{t.guests(a.data.ospiti)} · {t.bedrooms(a.data.camere)} · {t.baths(a.data.bagni)}</p>
               <a class="textlink" href={routes.apt[lang](a.id)}>{t.back_to_listing}</a>
             </div>

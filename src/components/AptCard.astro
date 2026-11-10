@@ -1,10 +1,10 @@
 ---
+import type { Apt } from '../lib/content';
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import { ui, routes, type Lang } from '../lib/i18n';
 
 interface Props {
-  apt: CollectionEntry<'apartments'>;
+  apt: Apt;
   lang: Lang;
   zoneName: string;
   /** numero dell'appartamento (lo stesso del pin sulla mappa) */
@@ -23,6 +23,6 @@ const list = variant === 'elenco';
   </div>
   <div class="eyebrow">N. {String(n).padStart(2, '0')} · {d.indirizzo || zoneName}</div>
   <h3>{d.nome[lang]}</h3>
-  {list && <p class="tag">{d.sottotitolo[lang]}</p>}
+  {list && d.sottotitolo[lang] && <p class="tag">{d.sottotitolo[lang]}</p>}
   <p>{t.guests(d.ospiti)} · {t.bedrooms(d.camere)}{list && ` · ${t.baths(d.bagni)}`}</p>
 </a>

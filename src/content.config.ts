@@ -5,8 +5,13 @@
  * index.yaml (i dati) e le foto. Nella scheda si scrive solo il nome del file della foto.
  *
  * Questo schema è il "contratto" che protegge il sito: se una scheda contiene un valore
- * sbagliato (un CIN malformato, un servizio inesistente, una foto mancante), la build si ferma
- * con un messaggio in italiano e il sito online resta com'era.
+ * sbagliato (un servizio inesistente, una zona sconosciuta, una foto che non esiste), la build si
+ * ferma con un messaggio in italiano e il sito online resta com'era.
+ *
+ * Obbligatorio è solo il nome in italiano: Cristina può salvare una scheda un po' alla volta.
+ * Una scheda incompleta resta salvata ma non compare sul sito finché non ha quello che serve
+ * (regola in src/lib/completezza.js; npm run check dice cosa manca).
+ * CIN e CIR sono testo libero, senza controllo di formato.
  */
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
@@ -24,15 +29,23 @@ export const SERVIZI = [
 /** Le zone ammesse sono le chiavi di src/content/zones.yaml */
 const ZONE = Object.keys(YAML.parse(fs.readFileSync('src/content/zones.yaml', 'utf8'))) as [string, ...string[]];
 
-const testo = z.object({
+/** Campo vuoto nel pannello ("" o null) = campo assente */
+const vuoto = (v: unknown) => (v === null || (typeof v === 'string' && v.trim() === '') ? undefined : v);
+const opz = <T extends z.ZodType>(t: T) => z.preprocess(vuoto, t.optional());
+
+/** Testo in italiano e inglese, entrambi facoltativi (sul sito l'inglese mancante usa l'italiano) */
+const testo = z.object({ it: opz(z.string().trim()), en: opz(z.string().trim()) });
+
+/** Testo obbligatorio in italiano e inglese (quartieri) */
+const testoCompleto = z.object({
   it: z.string().trim().min(1, 'Manca il testo in italiano'),
   en: z.string().trim().min(1, 'Manca il testo in inglese'),
 });
 
-/** Il CIR è di 11 cifre: se in YAML manca il virgolettato, gli zeri iniziali si perdono e li rimettiamo */
+/** Il CIR è numerico: se in YAML manca il virgolettato, gli zeri iniziali si perdono e li rimettiamo */
 const cir = z.preprocess(
-  (v) => (typeof v === 'number' ? String(v).padStart(11, '0') : v),
-  z.string().regex(/^\d{11}$/, 'CIR non valido: servono 11 cifre (es. "00127208104")'),
+  (v) => (typeof v === 'number' ? String(v).padStart(11, '0') : vuoto(v)),
+  z.string().trim().optional(),
 );
 
 const apartments = defineCollection({
@@ -47,40 +60,30 @@ const apartments = defineCollection({
       (v) => (typeof v === 'string' && !/^\.{0,2}\//.test(v) ? `./${v}` : v),
       image(),
     );
-    return z
-    .object({
+    return z.object({
       pubblicato: z.boolean().default(true),
       ordine: z.number().int().default(99),
-      nome: testo,
-      sottotitolo: testo,
-      zona: z.enum(ZONE, { error: `Zona non valida. Valori ammessi: ${ZONE.join(', ')}` }),
-      indirizzo: z.string().optional().default(''),
-      ospiti: z.number().int().min(1).max(16),
-      camere: z.number().int().min(0).max(10),
-      bagni: z.number().int().min(1).max(10),
-      metri_quadri: z.number().int().positive().optional(),
-      servizi: z.array(z.enum(SERVIZI, { error: `Servizio non riconosciuto. Valori ammessi: ${SERVIZI.join(', ')}` })).min(1),
-      codici: z.object({
-        cin: z.string().regex(/^IT\d{6}[A-Z]\d[A-Z0-9]{8}$/, 'CIN non valido: formato atteso IT001272C2 + 8 caratteri (es. IT001272C2R39WMTD5)'),
-        cir,
-      }),
-      descrizione: testo,
-      copertina: foto,
-      foto: z.array(foto).min(3, 'Servono almeno 3 foto'),
-      link_prenotazione: z.url().optional(),
-    })
-    .superRefine((a, ctx) => {
-      const key = (f: unknown) => (typeof f === 'string' ? f : (f as { src: string }).src);
-      if (!a.foto.some((f) => key(f) === key(a.copertina))) {
-        ctx.addIssue({ code: 'custom', path: ['copertina'], message: 'La copertina deve essere anche nella lista "foto"' });
-      }
+      nome: z.object({ it: z.string().trim().min(1, 'Manca il nome in italiano'), en: opz(z.string().trim()) }),
+      sottotitolo: opz(testo),
+      zona: opz(z.enum(ZONE, { error: `Zona non valida. Valori ammessi: ${ZONE.join(', ')}` })),
+      indirizzo: opz(z.string()),
+      ospiti: opz(z.number().int().min(1).max(16)),
+      camere: opz(z.number().int().min(0).max(10)),
+      bagni: opz(z.number().int().min(1).max(10)),
+      metri_quadri: opz(z.number().int().positive()),
+      servizi: z.preprocess(vuoto, z.array(z.enum(SERVIZI, { error: `Servizio non riconosciuto. Valori ammessi: ${SERVIZI.join(', ')}` })).default([])),
+      codici: opz(z.object({ cin: opz(z.string().trim()), cir })),
+      descrizione: opz(testo),
+      copertina: opz(foto),
+      foto: z.preprocess(vuoto, z.array(foto).default([])),
+      link_prenotazione: opz(z.url()),
     });
   },
 });
 
 const zones = defineCollection({
   loader: file('src/content/zones.yaml'),
-  schema: z.object({ nome: testo, descrizione: testo }),
+  schema: z.object({ nome: testoCompleto, descrizione: testoCompleto }),
 });
 
 export const collections = { apartments, zones };

@@ -39,5 +39,6 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - Colori brand: teal del logo #0097B0, teal per testi e pulsanti #007A8C. Logo vettoriale in `design/prototipo-layout/img/logo-*.svg`.
 - Pannello: Sveltia CMS, backend GitHub su `paololibanore/eg-website`, login tramite l'OAuth di Netlify. Ogni salvataggio online è un commit su `main` e quindi una build Netlify (piano gratuito: circa 20 build al mese). Cristina userà un suo account GitHub collaboratore solo di questo repository.
 - Hosting: Netlify (https://eg-website.netlify.app/), repository GitHub `paololibanore/eg-website`. Il sito resta in noindex finché non è in produzione su www.easyguest.it.
-- Aperti: motore di prenotazione attuale (campo `link_prenotazione`), recensioni recenti da Airbnb/Booking, CIR di Cozy Flat da correggere anche sul sito attuale.
+- Schede: obbligatorio solo il nome IT; online compaiono solo quelle complete (copertina, 3 foto, zona, ospiti, camere, bagni). CIN/CIR facoltativi e senza controllo di formato: `npm run check` avvisa se mancano o sono insoliti. Il campo `link_prenotazione` resta nello schema ma non è più nel pannello né usato dal sito.
+- Aperti: recensioni recenti da Airbnb/Booking, CIR di Cozy Flat da correggere anche sul sito attuale.
 - Comunicazione con Paolo (Sixeleven): sempre in italiano. Testi per il cliente in italiano naturale, senza antitesi a effetto, em-dash o formule enfatiche.

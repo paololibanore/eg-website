@@ -13,7 +13,7 @@ I quartieri ammessi sono le chiavi di `src/content/zones.yaml`. I servizi ammess
 
 ## Procedura
 
-1. **Capisci la richiesta e trova la scheda.** Se l'appartamento non è chiaro, elenca le cartelle e chiedi conferma. Se mancano dati obbligatori (per un nuovo appartamento: nome, zona, ospiti, camere, bagni, CIN, CIR, almeno 3 foto), chiedili prima di scrivere.
+1. **Capisci la richiesta e trova la scheda.** Se l'appartamento non è chiaro, elenca le cartelle e chiedi conferma. Obbligatorio è solo il nome in italiano, ma la scheda va online solo se ha copertina, almeno 3 foto (copertina compresa), zona, ospiti, camere e bagni (`src/lib/completezza.js`). Per un nuovo appartamento chiedi questi dati e anche CIN e CIR; se mancano, salva comunque e segnala che la scheda resterà fuori dal sito, o senza codici, finché non arrivano.
 2. **Modifica solo i campi richiesti** in `index.yaml`, lasciando invariato il resto. Il file usa lo stesso formato YAML del pannello di gestione (`npm run format` lo uniforma).
    - I testi vanno sempre in **italiano e inglese**. Se l'utente scrive solo in italiano, traduci tu in inglese con lo stesso tono e segnalalo nel riepilogo.
    - Se cambiano posti letto, camere o servizi, controlla che la descrizione non dica cose ormai sbagliate e proponi la correzione.

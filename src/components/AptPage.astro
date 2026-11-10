@@ -1,6 +1,6 @@
 ---
+import type { Apt } from '../lib/content';
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
@@ -8,7 +8,7 @@ import Map from './Map.astro';
 import { appartamenti, zone } from '../lib/content';
 import { ui, routes, SERVIZI_LABEL, SERVIZI_ICON, SERVIZI_ORDINE, CONTACT, type Lang } from '../lib/i18n';
 
-interface Props { apt: CollectionEntry<'apartments'>; lang: Lang }
+interface Props { apt: Apt; lang: Lang }
 const { apt, lang } = Astro.props;
 const d = apt.data;
 const t = ui[lang];
@@ -20,9 +20,8 @@ const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
 const others = apts.filter((a) => a.id !== apt.id);
 const related = [...others.filter((a) => a.data.zona === d.zona), ...others.filter((a) => a.data.zona !== d.zona)].slice(0, 3);
 
-/** In galleria la copertina va per prima */
-const key = (f: { src: string }) => f.src;
-const photos = [d.copertina, ...d.foto.filter((f) => key(f) !== key(d.copertina))];
+/** In galleria la copertina va per prima, senza doppioni */
+const photos = d.galleria;
 const rank = (s: string) => { const i = SERVIZI_ORDINE.indexOf(s); return i < 0 ? 99 : i; };
 const servizi = [...d.servizi].sort((a, b) => rank(a) - rank(b));
 const facts: [string, number, string][] = [
@@ -38,7 +37,7 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Apartment',
   name: d.nome[lang],
-  description: d.descrizione[lang],
+  description: d.descrizione[lang] || undefined,
   url: new URL(routes.apt[lang](apt.id), Astro.site).href,
   numberOfRooms: d.camere,
   numberOfBathroomsTotal: d.bagni,
@@ -49,7 +48,7 @@ const jsonld = {
   containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', email: CONTACT.email, telephone: CONTACT.phone },
 };
 ---
-<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={d.descrizione[lang].slice(0, 155)}
+<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={(d.descrizione[lang] || d.sottotitolo[lang] || d.nome[lang]).slice(0, 155)}
   alt={routes.apt[altLang](apt.id)} jsonld={jsonld} page="apt" bookHref={book}>
   <div class="wrap">
     <div class="apt-head">
@@ -73,17 +72,22 @@ const jsonld = {
         <ul class="facts">
           {facts.map(([icon, n, label]) => <li><Icon name={icon} /><span><b>{n}</b> {label}</span></li>)}
         </ul>
-        <p class="tagline">{d.sottotitolo[lang]}</p>
-        <p class="desc">{d.descrizione[lang]}</p>
-        <h2>{t.services}</h2>
-        <ul class="feats">{servizi.map((s) => <li><Icon name={SERVIZI_ICON[s]} />{SERVIZI_LABEL[s][lang]}</li>)}</ul>
+        {d.sottotitolo[lang] && <p class="tagline">{d.sottotitolo[lang]}</p>}
+        {d.descrizione[lang] && <p class="desc">{d.descrizione[lang]}</p>}
+        {servizi.length > 0 && <>
+          <h2>{t.services}</h2>
+          <ul class="feats">{servizi.map((s) => <li><Icon name={SERVIZI_ICON[s]} />{SERVIZI_LABEL[s][lang]}</li>)}</ul>
+        </>}
         <h2>{t.the_zone}, <em>{z.nome[lang]}</em></h2>
         <p class="desc zone-desc">{z.descrizione[lang]}</p>
         <Map lang={lang} apts={apts} zones={zones} current={apt.id} />
-        <div class="codes">
-          <b>CIN</b><code>{d.codici.cin}</code><b>CIR</b><code>{d.codici.cir}</code>
-          <p>{t.codes_note}</p>
-        </div>
+        {(d.codici.cin || d.codici.cir) && (
+          <div class="codes">
+            {d.codici.cin && <><b>CIN</b><code>{d.codici.cin}</code></>}
+            {d.codici.cir && <><b>CIR</b><code>{d.codici.cir}</code></>}
+            <p>{t.codes_note}</p>
+          </div>
+        )}
       </div>
       <aside class="book">
         <div class="eyebrow">{t.book_direct}</div>

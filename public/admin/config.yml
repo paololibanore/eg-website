@@ -17,7 +17,7 @@ backend:
 locale: it
 
 # Campi facoltativi lasciati vuoti: Sveltia CMS non li scrive nella scheda. Altrimenti scrive
-# "metri_quadri: null" o "link_prenotazione: ''", che lo schema rifiuta e che fermano la build.
+# "metri_quadri: null" o campi vuoti, inutili nelle schede.
 output:
   omit_empty_optional_fields: true
 site_url: https://www.easyguest.it
@@ -58,24 +58,29 @@ collections:
     view_filters:
       - { label: Nascosti, field: pubblicato, pattern: false }
     fields:
-      - { name: pubblicato, label: Pubblicato sul sito, widget: boolean, default: true }
-      - { name: ordine, label: Ordine nell'elenco, widget: number, value_type: int, default: 99, hint: '1 = primo' }
+      # Obbligatorio è solo il nome in italiano: si può salvare una scheda un po' alla volta.
+      # Sul sito compare solo quando ha copertina, almeno 3 foto, zona, ospiti, camere e bagni
+      # (regola in src/lib/completezza.js). npm run check dice cosa manca.
+      - { name: pubblicato, label: Pubblicato sul sito, widget: boolean, default: true, required: false, hint: 'Va online solo quando la scheda ha copertina, almeno 3 foto, zona, ospiti, camere e bagni' }
+      - { name: ordine, label: Ordine nell'elenco, widget: number, value_type: int, default: 99, required: false, hint: '1 = primo' }
       - name: nome
         label: Nome
         widget: object
         collapsed: false
         fields:
           - { name: it, label: Italiano, widget: string }
-          - { name: en, label: Inglese, widget: string }
+          - { name: en, label: Inglese, widget: string, required: false, hint: 'Se manca, in inglese si usa il nome italiano' }
       - name: sottotitolo
         label: Sottotitolo
         widget: object
+        required: false
         fields:
-          - { name: it, label: Italiano, widget: string }
-          - { name: en, label: Inglese, widget: string }
+          - { name: it, label: Italiano, widget: string, required: false }
+          - { name: en, label: Inglese, widget: string, required: false }
       - name: zona
         label: Zona
         widget: select
+        required: false
         options:
           - { label: Quadrilatero Romano, value: quadrilatero }
           - { label: Centro storico, value: centro }
@@ -83,14 +88,15 @@ collections:
           - { label: Mole e Via Po, value: mole-via-po }
           - { label: Vanchiglia, value: vanchiglia }
       - { name: indirizzo, label: Indirizzo, widget: string, required: false }
-      - { name: ospiti, label: Posti letto, widget: number, value_type: int, min: 1, max: 16 }
-      - { name: camere, label: Camere, widget: number, value_type: int, min: 0, max: 10 }
-      - { name: bagni, label: Bagni, widget: number, value_type: int, min: 1, max: 10 }
+      - { name: ospiti, label: Posti letto, widget: number, value_type: int, min: 1, max: 16, required: false }
+      - { name: camere, label: Camere, widget: number, value_type: int, min: 0, max: 10, required: false }
+      - { name: bagni, label: Bagni, widget: number, value_type: int, min: 1, max: 10, required: false }
       - { name: metri_quadri, label: Metri quadri, widget: number, value_type: int, required: false }
       - name: servizi
         label: Servizi
         widget: select
         multiple: true
+        required: false
         options:
           - { label: Vista sulla Mole, value: vista-mole }
           - { label: Terrazza, value: terrazza }
@@ -111,23 +117,24 @@ collections:
       - name: codici
         label: Codici CIN e CIR
         widget: object
+        required: false
         fields:
-          - { name: cin, label: CIN, widget: string, pattern: ['^IT\d{6}[A-Z]\d[A-Z0-9]{8}$', 'Formato: IT001272C2 + 8 caratteri'] }
-          - { name: cir, label: CIR, widget: string, pattern: ['^\d{11}$', 'Servono 11 cifre'] }
+          - { name: cin, label: CIN, widget: string, required: false }
+          - { name: cir, label: CIR, widget: string, required: false }
       - name: descrizione
         label: Descrizione
         widget: object
+        required: false
         fields:
-          - { name: it, label: Italiano, widget: text }
-          - { name: en, label: Inglese, widget: text }
-      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false, hint: 'La stessa foto va aggiunta anche nella galleria qui sotto' }
+          - { name: it, label: Italiano, widget: text, required: false }
+          - { name: en, label: Inglese, widget: text, required: false }
+      - { name: copertina, label: Foto di copertina, widget: image, choose_url: false, required: false, hint: 'Compare per prima anche nella galleria della scheda' }
       # Galleria con caricamento multiplo: si scelgono più foto in una volta (Sveltia CMS).
       # Nella scheda resta una lista di nomi di file, come prima.
       - name: foto
         label: Galleria
         widget: image
         multiple: true
-        min: 3
+        required: false
         choose_url: false
-        hint: 'Almeno 3 foto, compresa la copertina. Puoi selezionarne più di una alla volta.'
-      - { name: link_prenotazione, label: Link prenotazione, widget: string, required: false }
+        hint: 'Per andare online servono almeno 3 foto, contando la copertina. Puoi selezionarne più di una alla volta.'
