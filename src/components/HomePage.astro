@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
+import Icon from './Icon.astro';
 import { appartamenti, zone } from '../lib/content';
 import { ui, routes, WHY, REVIEWS, type Lang } from '../lib/i18n';
 
@@ -20,7 +21,7 @@ const featured = [...picked, ...apts.filter((a) => !picked.includes(a))].slice(0
 
 const hero = byId('the-heritage') ?? apts[0];
 const about = byId('obelisque-1850') ?? apts[1] ?? apts[0];
-const rev = REVIEWS[0];
+const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`)) : '';
 ---
 <Layout lang={lang} title="EasyGuest · Torino" description={t.meta_home} alt={routes.home[lang === 'it' ? 'en' : 'it']} page="home">
   <div class="hero">
@@ -68,12 +69,25 @@ const rev = REVIEWS[0];
     </div>
   </section>
 
-  {rev && (
-    <section class="quote">
+  {REVIEWS.length > 0 && (
+    <section class="quote" aria-roledescription="carousel" aria-label={t.reviews}>
       <div class="wrap narrow">
         <hr class="rule" />
-        <blockquote lang={rev.lang.toLowerCase()}>«{rev.q}»</blockquote>
-        <cite>{rev.who} · {rev.from[lang]} · {t.original} ({rev.lang})</cite>
+        <div class="reviews" data-reviews tabindex="0">
+          {REVIEWS.map((r, i) => (
+            <figure class="review" aria-roledescription="slide" aria-label={t.review_n(i + 1, REVIEWS.length)}>
+              <blockquote lang={r.lang.toLowerCase()}>«{r.q}»</blockquote>
+              <figcaption>{[r.who, r.from?.[lang], month(r.date), `${t.original} (${r.lang})`].filter(Boolean).join(' · ')}</figcaption>
+            </figure>
+          ))}
+        </div>
+        {REVIEWS.length > 1 && (
+          <div class="rev-nav">
+            <button type="button" class="rev-prev" aria-label={t.prev}><Icon name="arrow" /></button>
+            <div class="dots">{REVIEWS.map((_, i) => <button type="button" aria-label={t.review_n(i + 1, REVIEWS.length)} aria-current={i === 0 ? 'true' : undefined} data-i={i}></button>)}</div>
+            <button type="button" class="rev-next" aria-label={t.next}><Icon name="arrow" /></button>
+          </div>
+        )}
       </div>
     </section>
   )}
@@ -87,3 +101,20 @@ const rev = REVIEWS[0];
     </div>
   </section>
 </Layout>
+
+<script>
+  /* Recensioni: una alla volta, si scorrono con le frecce, i pallini o il dito */
+  for (const box of document.querySelectorAll<HTMLElement>('[data-reviews]')) {
+    const nav = box.nextElementSibling as HTMLElement | null;
+    if (!nav) continue;
+    const slides = [...box.children] as HTMLElement[];
+    const dots = [...nav.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const current = () => Math.round(box.scrollLeft / box.clientWidth);
+    const go = (i: number) => box.scrollTo({ left: ((i + slides.length) % slides.length) * box.clientWidth, behavior: 'smooth' });
+    nav.querySelector('.rev-prev')?.addEventListener('click', () => go(current() - 1));
+    nav.querySelector('.rev-next')?.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(current() - 1); if (e.key === 'ArrowRight') go(current() + 1); });
+    box.addEventListener('scroll', () => { const c = current(); dots.forEach((d, i) => d.toggleAttribute('aria-current', i === c)); }, { passive: true });
+  }
+</script>

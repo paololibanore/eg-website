@@ -64,7 +64,7 @@ export const ui = {
     where_title: 'Dove soggiornare', all_homes_map: (n: number) => `Tutte le ${n} case e la mappa`,
     about_title: 'Dal 2015, <em>tra i primi a Torino</em>',
     about_lead: 'Cristina Rondolino ha fondato EasyGuest nel 2015, quando gli affitti brevi in città erano agli inizi. Oggi segue con il suo gruppo un numero limitato di case nel centro.',
-    original: 'Recensione originale',
+    original: 'Recensione originale', reviews: 'Recensioni degli ospiti', prev: 'Recensione precedente', next: 'Recensione successiva', review_n: (i: number, n: number) => `Recensione ${i} di ${n}`,
     owners_band_title: 'Hai una casa a Torino? <em>Ce ne occupiamo noi</em>',
     owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la casa, noi pensiamo al resto.',
 
@@ -134,7 +134,7 @@ export const ui = {
     where_title: 'Where to stay', all_homes_map: (n: number) => `All ${n} homes and the map`,
     about_title: 'Since 2015, <em>among the first in Turin</em>',
     about_lead: 'Cristina Rondolino founded EasyGuest in 2015, when short stays in the city were just getting started. Today she and her team look after a limited number of homes in the centre.',
-    original: 'Original review',
+    original: 'Original review', reviews: 'Guest reviews', prev: 'Previous review', next: 'Next review', review_n: (i: number, n: number) => `Review ${i} of ${n}`,
     owners_band_title: 'Own a home in Turin? <em>We take care of it</em>',
     owners_band_lead: 'Management, promotion, guest welcome and cleaning. You decide when to use your home, we handle the rest.',
 
@@ -223,8 +223,19 @@ export const OWNER = {
   },
 };
 
-/** Recensioni in home. Da sostituire con 3–4 recensioni recenti da Airbnb e Booking (punto aperto). */
-export const REVIEWS: { q: string; who: string; from: T; lang: string }[] = [
+/**
+ * Recensioni in home, dalla più recente. Il testo resta nella lingua originale dell'ospite.
+ * date: 'AAAA-MM' (mese del soggiorno); from: provenienza, se nota.
+ */
+export const REVIEWS: { q: string; who: string; date?: string; from?: T; lang: string }[] = [
+  { who: 'Malvina & Maxime', date: '2022-03', lang: 'EN',
+    q: 'The flat is worth every single cent you pay for it. The kitchen is well equipped, the flat is cozy and very central and the host is very responsive. The flat is also very child friendly: there is a crib, toys and high chair. We enjoyed immensely the stay and we cannot recommend it enough.' },
+  { who: 'Monique', date: '2021-10', lang: 'EN',
+    q: 'Absolutely fantastic location, central to everything! Great hosts, super easy check-in…. Don’t waste your time looking any further — book this place!' },
+  { who: 'Lorenza', date: '2020-10', lang: 'IT',
+    q: 'Posizione perfetta tra baretti e ristoranti a breve distanza dal Centro. Spazi ampi e luminosi. Calda atmosfera di una casa della borghesia piemontese. Bello!' },
+  { who: 'Thomas', date: '2020-02', lang: 'EN',
+    q: 'Highly recommended, very conveniently located, brilliant combination between modern and old, very nice host and straight forward check-in/out' },
   { who: 'Alain', from: { it: 'Svizzera', en: 'Switzerland' }, lang: 'FR',
     q: 'Appartement sublime et immense. Cadre magnifique et calme. Accueil avec une bouteille de très bon vin. On y reviendra.' },
 ];
