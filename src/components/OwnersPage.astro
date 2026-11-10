@@ -8,7 +8,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const apts = await appartamenti();
-const hero = apts.find((a) => a.id === 'charmant-maison') ?? apts[0];
+/** Apertura: il soggiorno con la libreria di Rifugio di Charme, una casa vissuta e curata */
+const hero = apts.find((a) => a.id === 'rifugio-di-charme') ?? apts[0];
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 ---
 <Layout lang={lang} title={`${t.nav_owners_long} · EasyGuest`} description={t.meta_owners} alt={routes.owners[lang === 'it' ? 'en' : 'it']} page="owners">

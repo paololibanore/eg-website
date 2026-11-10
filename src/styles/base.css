@@ -321,7 +321,7 @@ dialog.lightbox::backdrop { background: rgb(18 21 22 / .96); }
 .btns.more { margin-top: 56px; }
 .grey { background: var(--paper); }
 .hero-short { min-height: min(64vh, 620px); }
-.hero-short::after { background: linear-gradient(rgb(18 21 22 / .38), rgb(18 21 22 / .66)); }
+.hero-short::after { background: linear-gradient(rgb(18 21 22 / .32), rgb(18 21 22 / .62)); }
 .list-head { padding-block: 72px 48px; }
 .zone-desc { margin-bottom: 24px; }
 .services-title { margin-bottom: 28px; }
