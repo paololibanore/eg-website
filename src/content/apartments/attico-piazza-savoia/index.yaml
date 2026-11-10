@@ -1,0 +1,49 @@
+pubblicato: true
+ordine: 18
+nome:
+  it: Attico Piazza Savoia
+  en: Piazza Savoia Attic
+sottotitolo:
+  it: Mansarda all'ultimo piano, con vista sulla piazza
+  en: Top-floor attic overlooking the square
+zona: quadrilatero
+indirizzo: Piazza Savoia
+posizione: '{"type":"Point","coordinates":[7.6772,45.0753]}'
+ospiti: 4
+camere: 1
+bagni: 1
+servizi:
+  - ascensore
+  - aria-condizionata
+  - lavatrice
+  - wifi
+  - smart-tv
+  - cucina
+codici:
+  cin: IT001272C287QCRMMQ
+  cir: "00127211235"
+descrizione:
+  it: Mansarda all'ultimo piano di un palazzo con ascensore, affacciata su Piazza
+    Savoia nel centro storico. Una camera matrimoniale e un divano letto nella
+    zona giorno, per un massimo di quattro ospiti. Cucina attrezzata, lavatrice,
+    aria condizionata e riscaldamento autonomo.
+  en: A top-floor attic in a building with a lift, overlooking Piazza Savoia in
+    the historic centre. One double bedroom and a sofa bed in the living area,
+    for up to four guests. Equipped kitchen, washing machine, air conditioning
+    and independent heating.
+foto:
+  - 01.jpg
+  - 02.jpg
+  - 03.jpg
+  - 04.jpg
+  - 05.jpg
+  - 06.jpg
+  - 07.jpg
+  - 08.jpg
+  - 09.jpg
+  - 10.jpg
+  - 11.jpg
+  - 12.jpg
+  - 13.jpg
+  - 14.jpg
+copertina: 01.jpg
