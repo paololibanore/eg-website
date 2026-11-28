@@ -14,8 +14,9 @@ npm run dev          # http://localhost:4321
 Ogni appartamento è una cartella in `src/content/apartments/` con `index.yaml` e le foto.
 Ci sono tre modi per modificarla, e tutti scrivono sugli stessi file:
 
-1. **Chat con Claude** (Claude Code o Cowork collegato alla cartella): si descrive la modifica a parole,
-   Claude segue la skill `.claude/skills/aggiorna-appartamento`, valida, mostra il diff e pubblica dopo conferma.
+1. **Chat con un assistente AI** (Claude Code, Codex/ChatGPT collegato al repository): si descrive la modifica
+   a parole, l'assistente segue `AGENTS.md` e la procedura `docs/aggiornare-schede.md`, valida e mostra il diff.
+   Con Codex la modifica arriva come pull request, con l'anteprima di Netlify da controllare prima di unirla.
 2. **Pannello** per Cristina (Sveltia CMS): `/admin/`, form con i campi della scheda.
    Online si entra con "Accedi con GitHub" e ogni salvataggio è un commit.
    In locale, con `npm run dev` acceso, si apre http://localhost:4321/admin/index.html in Chrome o Edge,
