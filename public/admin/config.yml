@@ -73,6 +73,7 @@ collections:
           - { name: en, label: Inglese, widget: string, required: false, hint: 'Se manca, in inglese si usa il nome italiano' }
       - name: sottotitolo
         label: Sottotitolo
+        hint: 'Compare sotto il nome, in cima alla scheda, ed entra nel titolo della pagina su Google. Se l’appartamento ha un altro nome su Airbnb o Booking, scrivilo qui: chi lo cerca con quel nome trova la scheda.'
         widget: object
         required: false
         fields:

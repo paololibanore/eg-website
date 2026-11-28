@@ -1,6 +1,6 @@
 ---
 import type { Apt } from '../lib/content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
@@ -32,13 +32,31 @@ const facts: [string, number, string][] = [
 if (d.metri_quadri) facts.push(['area', d.metri_quadri, 'm²']);
 const book = routes.book[lang](apt.id);
 
+/**
+ * Sottotitolo: spesso è il nome con cui l'appartamento è conosciuto su Airbnb o Booking.
+ * Sta nell'H1 (seconda riga), nel titolo della pagina, nella description e nei dati strutturati
+ * come nome alternativo, così chi cerca quel nome su Google o in un assistente AI trova la scheda.
+ */
+const sub = d.sottotitolo[lang];
+const altNames = [...new Set([d.sottotitolo.it, d.sottotitolo.en, d.nome[altLang]].filter((n) => n && n !== d.nome[lang]))];
+const pageTitle = [d.nome[lang], sub, `EasyGuest ${lang === 'it' ? 'Torino' : 'Turin'}`].filter(Boolean).join(' · ');
+const metaDesc = [sub, d.descrizione[lang]].filter(Boolean).join('. ').slice(0, 155) || d.nome[lang];
+const coverAlt = [d.nome[lang], sub].filter(Boolean).join(', ');
+const cover = await getImage({ src: d.copertina, width: 1200, format: 'jpg' });
+const pageUrl = new URL(routes.apt[lang](apt.id), Astro.site).href;
+
 // Dati strutturati per Google e per i motori di risposta AI
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Apartment',
+  '@id': `${pageUrl}#appartamento`,
   name: d.nome[lang],
-  description: d.descrizione[lang] || undefined,
-  url: new URL(routes.apt[lang](apt.id), Astro.site).href,
+  ...(altNames.length ? { alternateName: altNames } : {}),
+  description: [sub, d.descrizione[lang]].filter(Boolean).join('. ') || undefined,
+  url: pageUrl,
+  image: new URL(cover.src, Astro.site).href,
+  ...(d.punto ? { geo: { '@type': 'GeoCoordinates', latitude: d.punto[0], longitude: d.punto[1] } } : {}),
+  ...(d.codici.cin ? { identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: d.codici.cin } } : {}),
   numberOfRooms: d.camere,
   numberOfBathroomsTotal: d.bagni,
   occupancy: { '@type': 'QuantitativeValue', maxValue: d.ospiti },
@@ -48,19 +66,22 @@ const jsonld = {
   containedInPlace: { '@type': 'LodgingBusiness', name: 'EasyGuest', legalName: COMPANY.name, vatID: `IT${COMPANY.vat}`, email: CONTACT.email, telephone: CONTACT.phone },
 };
 ---
-<Layout lang={lang} title={`${d.nome[lang]} · ${z.nome[lang]} · EasyGuest`} description={(d.descrizione[lang] || d.sottotitolo[lang] || d.nome[lang]).slice(0, 155)}
+<Layout lang={lang} title={pageTitle} description={metaDesc}
   alt={routes.apt[altLang](apt.id)} jsonld={jsonld} page="apt" bookHref={book}>
   <div class="wrap">
     <div class="apt-head">
       <a class="back" href={routes.list[lang]}><Icon name="arrow" /><span class="eyebrow">{t.all_homes}</span></a>
-      <h1 class="h-l">{d.nome[lang]}</h1>
+      <h1 class="h-l apt-title">
+        <span class="nome">{d.nome[lang]}</span>
+        {sub && <span class="sub">{sub}</span>}
+      </h1>
       <div class="where"><Icon name="pin" />{d.indirizzo ? `${d.indirizzo} · ` : ''}{z.nome[lang]}</div>
     </div>
 
     <div class="gallery">
       {photos.slice(0, 5).map((f, i) => (
         <button type="button" data-photo={i} aria-label={`${t.open_photo} ${i + 1}`}>
-          <Image src={f} alt="" widths={i === 0 ? [700, 1200, 1800] : [400, 700]}
+          <Image src={f} alt={i === 0 ? coverAlt : ''} widths={i === 0 ? [700, 1200, 1800] : [400, 700]}
             sizes={i === 0 ? '(max-width: 980px) 100vw, 600px' : '(max-width: 980px) 50vw, 300px'} loading={i === 0 ? 'eager' : 'lazy'} />
         </button>
       ))}
@@ -72,7 +93,6 @@ const jsonld = {
         <ul class="facts">
           {facts.map(([icon, n, label]) => <li><Icon name={icon} /><span><b>{n}</b> {label}</span></li>)}
         </ul>
-        {d.sottotitolo[lang] && <p class="tagline">{d.sottotitolo[lang]}</p>}
         {d.descrizione[lang] && <p class="desc">{d.descrizione[lang]}</p>}
         {servizi.length > 0 && <>
           <h2>{t.services}</h2>
