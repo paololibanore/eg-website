@@ -6,6 +6,7 @@ import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
 import Map from './Map.astro';
 import { appartamenti, zone } from '../lib/content';
+import { testoRicco, testoSemplice } from '../lib/testo';
 import { ui, routes, SERVIZI_LABEL, SERVIZI_ICON, SERVIZI_ORDINE, CONTACT, COMPANY, type Lang } from '../lib/i18n';
 
 interface Props { apt: Apt; lang: Lang }
@@ -40,7 +41,9 @@ const book = routes.book[lang](apt.id);
 const sub = d.sottotitolo[lang];
 const altNames = [...new Set([d.sottotitolo.it, d.sottotitolo.en, d.nome[altLang]].filter((n) => n && n !== d.nome[lang]))];
 const pageTitle = [d.nome[lang], sub, `EasyGuest ${lang === 'it' ? 'Torino' : 'Turin'}`].filter(Boolean).join(' · ');
-const metaDesc = [sub, d.descrizione[lang]].filter(Boolean).join('. ').slice(0, 155) || d.nome[lang];
+const descHtml = testoRicco(d.descrizione[lang]);
+const descTesto = testoSemplice(d.descrizione[lang]);
+const metaDesc = [sub, descTesto].filter(Boolean).join('. ').slice(0, 155) || d.nome[lang];
 const coverAlt = [d.nome[lang], sub].filter(Boolean).join(', ');
 const cover = await getImage({ src: d.copertina, width: 1200, format: 'jpg' });
 const pageUrl = new URL(routes.apt[lang](apt.id), Astro.site).href;
@@ -52,7 +55,7 @@ const jsonld = {
   '@id': `${pageUrl}#appartamento`,
   name: d.nome[lang],
   ...(altNames.length ? { alternateName: altNames } : {}),
-  description: [sub, d.descrizione[lang]].filter(Boolean).join('. ') || undefined,
+  description: [sub, descTesto].filter(Boolean).join('. ') || undefined,
   url: pageUrl,
   image: new URL(cover.src, Astro.site).href,
   ...(d.punto ? { geo: { '@type': 'GeoCoordinates', latitude: d.punto[0], longitude: d.punto[1] } } : {}),
@@ -93,7 +96,7 @@ const jsonld = {
         <ul class="facts">
           {facts.map(([icon, n, label]) => <li><Icon name={icon} /><span><b>{n}</b> {label}</span></li>)}
         </ul>
-        {d.descrizione[lang] && <p class="desc">{d.descrizione[lang]}</p>}
+        {descHtml && <div class="desc testo" set:html={descHtml} />}
         {servizi.length > 0 && <>
           <h2>{t.services}</h2>
           <ul class="feats">{servizi.map((s) => <li><Icon name={SERVIZI_ICON[s]} />{SERVIZI_LABEL[s][lang]}</li>)}</ul>

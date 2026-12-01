@@ -197,6 +197,11 @@ footer .copy { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .1);
 .facts b { font-weight: 700; color: var(--ink); }
 .apt-body .desc { color: var(--text); font-size: 16.5px; max-width: 38em; }
 .apt-body .facts + .desc { margin-top: 32px; }
+.testo p { margin: 0 0 14px; }
+.testo ul, .testo ol { margin: 0 0 16px; padding-left: 1.3em; }
+.testo li { margin: 4px 0; }
+.testo li::marker { color: var(--accent); }
+.testo strong { color: var(--ink); font-weight: 700; }
 .apt-body h2 { font: 300 34px/1.15 var(--serif); margin: 56px 0 18px; }
 .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; list-style: none; padding: 0; margin: 0; }
 .feats li { display: flex; gap: 12px; align-items: center; padding-block: 12px; border-bottom: 1px solid var(--line); }

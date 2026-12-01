@@ -132,13 +132,16 @@ collections:
         fields:
           - { name: cin, label: CIN, widget: string, required: false }
           - { name: cir, label: CIR, widget: string, required: false }
+      # Descrizione con formattazione semplice: grassetto, corsivo, elenchi. Si può incollare testo
+      # già formattato, oppure passare alla modalità testo e incollare Markdown o i tag <b>, <i>, <br>.
       - name: descrizione
         label: Descrizione
+        hint: 'Puoi usare grassetto, corsivo ed elenchi. Per incollare un testo con tag come <b>, passa alla modalità testo dell’editor.'
         widget: object
         required: false
         fields:
-          - { name: it, label: Italiano, widget: text, required: false }
-          - { name: en, label: Inglese, widget: text, required: false }
+          - { name: it, label: Italiano, widget: markdown, required: false, buttons: [bold, italic, bulleted-list, numbered-list], editor_components: [], modes: [rich_text, raw] }
+          - { name: en, label: Inglese, widget: markdown, required: false, buttons: [bold, italic, bulleted-list, numbered-list], editor_components: [], modes: [rich_text, raw] }
       - { name: copertina, label: Foto di copertina ●, widget: image, choose_url: false, required: false, hint: 'Necessario per pubblicare. Compare per prima anche nella galleria della scheda' }
       # Galleria con caricamento multiplo: si scelgono più foto in una volta (Sveltia CMS).
       # Nella scheda resta una lista di nomi di file, come prima.
