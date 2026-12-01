@@ -1,17 +1,15 @@
 pubblicato: true
 ordine: 18
 nome:
-  it: Attico Piazza Savoia
-  en: Piazza Savoia Attic
-sottotitolo:
-  it: Mansarda all'ultimo piano, con vista sulla piazza
-  en: Top-floor attic overlooking the square
+  it: Piazza Savoia Attico con vista!
+  en: Piazza Savoia Attic with a View!
 zona: quadrilatero
 indirizzo: Piazza Savoia
 posizione: '{"type":"Point","coordinates":[7.6772,45.0753]}'
 ospiti: 4
 camere: 1
 bagni: 1
+metri_quadri: 70
 servizi:
   - ascensore
   - aria-condizionata
@@ -23,27 +21,121 @@ codici:
   cin: IT001272C287QCRMMQ
   cir: "00127211235"
 descrizione:
-  it: Mansarda all'ultimo piano di un palazzo con ascensore, affacciata su Piazza
-    Savoia nel centro storico. Una camera matrimoniale e un divano letto nella
-    zona giorno, per un massimo di quattro ospiti. Cucina attrezzata, lavatrice,
-    aria condizionata e riscaldamento autonomo.
-  en: A top-floor attic in a building with a lift, overlooking Piazza Savoia in
-    the historic centre. One double bedroom and a sofa bed in the living area,
-    for up to four guests. Equipped kitchen, washing machine, air conditioning
-    and independent heating.
+  it: >-
+    Benvenuti nell' Attico di Piazza Savoia!
+
+
+    Nel cuore del centro storico di Torino, affacciata sulla suggestiva Piazza
+    Savoia, questa accogliente mansarda all'ultimo piano è il luogo ideale per
+    vivere la città da una prospettiva speciale.
+
+
+    Situata all'ultimo piano di un palazzo dotato di ascensore, l'appartamento
+    dispone di una camera matrimoniale e di un comodo divano letto nella zona
+    giorno, offrendo ospitalità fino a 4 persone.
+
+
+    Il vero punto di forza è la vista dall'alto su Piazza Savoia, uno scorcio
+    suggestivo che permette di immergersi nell'atmosfera di Torino e ammirare il
+    fascino dei suoi palazzi storici.
+
+
+    La posizione è ideale per esplorare la città a piedi, passeggiare tra le vie
+    del centro, scoprire piazze, monumenti, musei e assaporare la tradizione
+    gastronomica torinese.
+
+    Comodo supermercato sotto casa!
+
+
+    Un piccolo luminoso rifugio nel cuore di Torino, perfetto per chi desidera
+    vivere la città tra charme, comfort e autenticità.
+
+
+    Una posizione strategica per scoprire Torino a piedi!
+
+      Le principali attrazioni sono facilmente raggiungibili a piedi:
+
+    • Quadrilatero Romano: 5 minuti
+
+    • Via Garibaldi: 5 minuti
+
+    • Piazza Castello e Palazzo Reale: 10 minuti
+
+    • Duomo di Torino: 10 minuti
+
+    • Museo Egizio: 15 minuti
+
+    • Piazza San Carlo: 15 minuti
+
+    • Mole Antonelliana e Museo del Cinema: 20 minuti
+
+    • Stazione di Porta Susa: 15 minuti
+
+    • L'aeroporto internazionale di Torino Caselle dista circa 16 km ed è
+    raggiungibile in circa 30minuti in auto o taxi.
+  en: >-
+    Welcome to the Piazza Savoia Penthouse!
+
+
+    Located in the heart of Turin’s historic center and overlooking the charming
+    Piazza Savoia, this cozy top-floor attic apartment is the perfect place to
+    experience the city from a unique perspective.
+
+
+    Situated on the top floor of a building with an elevator, the apartment
+    features a double bedroom and a comfortable sofa bed in the living area,
+    accommodating up to 4 guests.
+
+
+    The highlight is undoubtedly the elevated view over Piazza Savoia—a
+    captivating vantage point that allows you to immerse yourself in the
+    atmosphere of Turin and admire the allure of its historic buildings.
+
+
+    The location is ideal for exploring the city on foot: wander through the
+    streets of the center, discover squares, monuments, and museums, and savor
+    Turin’s rich culinary traditions. There is even a convenient supermarket
+    right downstairs!
+
+
+    A bright, intimate retreat in the heart of Turin—perfect for those seeking a
+    stay defined by charm, comfort, and authenticity.
+
+
+    A strategic location for discovering Turin on foot!
+
+
+    Major attractions are easily accessible on foot:
+
+
+    • Quadrilatero Romano: 5 minutes
+
+    • Via Garibaldi: 5 minutes
+
+    • Piazza Castello and the Royal Palace (Palazzo Reale): 10 minutes
+
+    • Turin Cathedral (Duomo di Torino): 10 minutes
+
+    • Egyptian Museum (Museo Egizio): 15 minutes
+
+    • Piazza San Carlo: 15 minutes
+
+    • Mole Antonelliana and the National Cinema Museum: 20 minutes
+
+    • Porta Susa Train Station: 15 minutes
+
+    • Turin-Caselle International Airport is approximately 16 km away and can be
+    reached in about 30 minutes by car or taxi.
+copertina: 02.jpg
 foto:
+  - Tavola apparecchiata con vino e candele (1).webp
+  - Tavola apparecchiata con vino e acqua (1).webp
   - 01.jpg
   - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
-  - 06.jpg
-  - 07.jpg
   - 08.jpg
-  - 09.jpg
   - 10.jpg
   - 11.jpg
-  - 12.jpg
   - 13.jpg
-  - 14.jpg
-copertina: 01.jpg
+  - Camera da letto accogliente con runner rosso ruggine (2).webp
+  - Camera da letto moderna in toni crema e verde acqua (2).webp
+  - Camera da letto simmetrica con dettagli teal (2).webp
