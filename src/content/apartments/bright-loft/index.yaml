@@ -4,14 +4,15 @@ nome:
   it: The Bright Loft
   en: The Bright Loft
 sottotitolo:
-  it: Loft con soppalco e due balconi
-  en: Mezzanine loft with two balconies
+  it: Balcone&AC!
+  en: Balcony&AC!
 zona: porta-nuova
 indirizzo: Via Rattazzi 1
 posizione: '{"type":"Point","coordinates":[7.6817,45.0634]}'
 ospiti: 4
 camere: 1
 bagni: 1
+metri_quadri: 40
 servizi:
   - aria-condizionata
   - balcone
@@ -23,14 +24,59 @@ servizi:
   - cucina
 codici:
   cin: IT001272C29LARYE8J
-  cir: "00127209936"
+  cir: '00127209936'
 descrizione:
-  it: Loft luminoso a pochi passi da Porta Nuova. Salotto con divano letto e
-    scrivania, soppalco con letto alla francese (altezza massima 1,70 m), bagno
-    con doccia, cucina attrezzata, due balconi e aria condizionata.
-  en: A bright loft a short walk from Porta Nuova. Living room with sofa bed and
-    desk, mezzanine with a small double bed (max ceiling height 1.70 m), shower
-    room, equipped kitchen, two balconies and air conditioning.
+  it: |-
+    Luminoso loft  con soppalco nel cuore di Torino, a pochi passi dalla stazione di Porta Nuova nella pedonale **Via Rattazzi 1.** 
+
+    Composto da salotto con divano letto matrimoniale, scrivania , tv, soppalco (altezza massima 1.70) con letto alla francese (140×190 cm), bagno con doccia,  cucina attrezzata, lavatrice, 2 balconi e aria condizionata! 
+
+    **L'appartamento è composto da:** 
+
+    •  Soppalco con letto alla francese 
+
+    • Soggiorno con divano letto matrimoniale, ampio armadio, tv e scrivania e balconcino con tavolino.
+
+    •  Sala da pranzo con cucina completamente attrezzata forno, microonde, frigorifero, freezer, lavastoviglie, bollitore, caffettiera moka, tostapane e tavolo da pranzo. Balcone e lavatrice. 
+
+    • Un balconcino adiacente la cucina con affaccio su cortile e un secondo balconcino con tavolino adiacente al salotto. 
+
+    • Bagno con doccia, sanitari e asciugacapelli. 
+
+     L'appartamento è dotato di riscaldamento autonomo, aria condizionata, asse e ferro da stiro 
+
+    La posizione è strategica per visitare la citta': a pochi passi dalla stazione di Porta Nuova e da Via Lagrange, comoda ai mezzi pubblici e alla metro, negozi, supermercati e ristoranti vicini. 
+
+    **Distanze principali**  
+
+    • Stazione di Porta Nuova 200 mt
+
+    • Supermercato 90mt
+
+    • Aereporto di Caselle: 19, 5km (30 minuti di taxi)
+
+    • Museo Egizio: 650 mt
+  en: |-
+    Bright loft with a mezzanine in the heart of Turin, just a few steps from Porta Nuova station on the pedestrian-only **Via Rattazzi 1.**
+
+    The space includes a living room with a double sofa bed, a desk, and a TV; a mezzanine (with a maximum height of 1.70m) featuring a French-size bed (140×190 cm); a bathroom with a shower; a fully equipped kitchen; a washing machine; two balconies; and air conditioning!
+
+    **The apartment consists of:**
+    • A mezzanine with a French-size bed.
+    • A living room with a double sofa bed, a large wardrobe, a TV, a desk, and a small balcony with a small table.
+    • A dining area with a fully equipped kitchen—including an oven, microwave, refrigerator, freezer, dishwasher, kettle, moka pot, and toaster—along with a dining table, a washing machine, and a balcony.
+    • One small balcony off the kitchen overlooking the courtyard, and a second small balcony with a table off the living room.
+    • A bathroom with a shower, toilet/bidet, and hairdryer.
+
+
+    The apartment is equipped with independent heating, air conditioning, and an iron with an ironing board.
+    The location is ideal for exploring the city: just a short walk from Porta Nuova station and Via Lagrange, with easy access to public transport and the metro, as well as nearby shops, supermarkets, and restaurants.
+
+    **Key distances:**
+    • Porta Nuova Station: 200 m
+    • Supermarket: 90 m
+    • Caselle Airport: 19.5 km (30 minutes by taxi)
+    • Egyptian Museum: 650 m
 copertina: 03.jpg
 foto:
   - 01.jpg
