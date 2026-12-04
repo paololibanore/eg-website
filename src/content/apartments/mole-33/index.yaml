@@ -4,14 +4,15 @@ nome:
   it: Mole 33
   en: Mole 33
 sottotitolo:
-  it: Loft in cortile su via pedonale
-  en: Courtyard loft on a pedestrian street
+  it: Loft nel Centro di Torino – AC!
+  en: Loft in Torino Center – AC!
 zona: mole-via-po
 indirizzo: Via Verdi 33
 posizione: '{"type":"Point","coordinates":[7.6932,45.0681]}'
 ospiti: 4
 camere: 1
 bagni: 1
+metri_quadri: 55
 servizi:
   - aria-condizionata
   - lavatrice
@@ -20,19 +21,23 @@ servizi:
   - cucina
 codici:
   cin: IT001272C2POGO7IKG
-  cir: "00127204556"
+  cir: '00127204556'
 descrizione:
-  it: Loft nel cortile interno di una via pedonale, con vista sulla Mole dal
-    cortile. Ingresso con divano letto alla francese, cucina attrezzata, cabina
-    armadio, bagno con doccia e soppalco con letto matrimoniale. Fresco grazie
-    all’aria condizionata.
-  en: A loft in the inner courtyard of a pedestrian street, with the Mole visible
-    from the courtyard. Entrance with small sofa bed, equipped kitchen, walk‑in
-    wardrobe, shower room and a mezzanine with double bed. Air‑conditioned.
-copertina: 01.jpg
+  it: Loft nel cortile interno di una via pedonale, con vista sulla Mole dal cortile. Ingresso con divano letto alla francese, cucina attrezzata, cabina armadio, bagno con doccia e soppalco con letto matrimoniale. Fresco grazie all’aria condizionata.
+  en: A loft in the inner courtyard of a pedestrian street, with the Mole visible from the courtyard. Entrance with small sofa bed, equipped kitchen, walk‑in wardrobe, shower room and a mezzanine with double bed. Air‑conditioned.
+copertina: Loft moderno con logo A_C in evidenza.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
+  - camera_soppalco_runner_verde.webp
+  - colazione_divano.webp
+  - Camera_runner_verde.webp
+  - Soggiorno_libro_occhiali (1).webp
+  - Soggiorno_quattro_cuscini.webp
+  - camera_runner_verde(1).webp
+  - cucina_colazione (2).webp
+  - Soggiorno_cuscini_verde_panna.webp
+  - bagno (2).webp
+  - Lavanderia.webp
+  - cucina_colazione(1).webp
+  - camera_runner_verde(2).webp
+  - colazione_vista_scala.webp
+  - camera_runner_verde(3).webp
