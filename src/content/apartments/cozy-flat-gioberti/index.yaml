@@ -1,17 +1,18 @@
 pubblicato: true
 ordine: 5
 nome:
-  it: Cozy Flat Gioberti
-  en: Cozy Flat Gioberti
+  it: Cozy Flat near Porta Nuova Station | Balcony & AC
+  en: Cozy Flat near Porta Nuova Station
 sottotitolo:
-  it: Con balconcino
-  en: With a small balcony
+  it: Con Balcone e Aria Condizionata
+  en: Balcony & AC
 zona: porta-nuova
 indirizzo: Via Gioberti 68
-posizione: '{"type":"Point","coordinates":[7.671,45.0573]}'
+posizione: '{"type":"Point","coordinates":[7.671,45.05732]}'
 ospiti: 4
 camere: 1
 bagni: 2
+metri_quadri: 80
 servizi:
   - ascensore
   - aria-condizionata
@@ -26,17 +27,98 @@ codici:
   cin: IT001272C2WVAXEF9T
   cir: "00127208859"
 descrizione:
-  it: Al primo piano con ascensore, a pochi passi da Porta Nuova. Ampio ingresso
-    con salotto e divano letto, camera matrimoniale, bagno con doccia, lavatrice
-    e asciugatrice, secondo bagno di servizio. Cucina con induzione, forno e
-    lavastoviglie, e un balconcino.
-  en: First floor with lift, a short walk from Porta Nuova. A wide entrance and
-    living room with sofa bed, a double bedroom, a shower room with washer and
-    dryer, and a second WC. Kitchen with induction hob, oven and dishwasher,
-    plus a small balcony.
-copertina: 03.jpg
+  it: >-
+    La tua casetta in Via Gioberti 68  a pochi passi dalla stazione di Porta
+    Nuova.Composta da camera da letto matrimoniale, salotto con divano letto
+    matrimoniale, bagno con doccia + bagno di servizio,  cucina attrezzata,
+    balconcino.
+
+
+    La posizione è strategica per visitare la citta': a pochi passi dalla
+    stazione di Porta Nuova, comoda ai mezzi pubblici e alla metro, negozi,
+    supermercati e ristoranti nella vivace area di San Salvario.
+
+
+    **Distanze principali**  
+
+
+    • Supermercato CRAI 900 mt
+
+
+    • Stazione di Porta Nuova 1,5 km
+
+
+    • Aereporto di Caselle: 19, 5km (30 minuti di taxi)
+
+
+    • Museo Egizio: 3 km
+
+
+    ✨ **PERCHÉ TI PIACERÀ**
+
+
+    Troverai il perfetto equilibrio tra una posizione centrale e un luogo
+    tranquillo dove rilassarti. Che tu sia qui per lavoro o per piacere, avrai
+    tutto il necessario per un soggiorno confortevole a Torino.
+
+
+    **Non vediamo l'ora di ospitarti!**
+  en: >-
+    Your home-away-from-home at Via Gioberti 68, just a short walk from the
+    Porta Nuova train station. The space includes a double bedroom, a living
+    room with a double sofa bed, a bathroom with a shower plus an additional
+    half-bath (powder room), a fully equipped kitchen, and a small balcony.
+
+
+    The location is ideal for exploring the city: just steps away from Porta
+    Nuova station, with easy access to public transport and the metro, as well
+    as the shops, supermarkets, and restaurants of the vibrant San Salvario
+    district.
+
+
+    **Key distances:**
+
+
+    • CRAI Supermarket: 900 m
+
+
+    • Porta Nuova Train Station: 1.5 km
+
+
+    • Caselle Airport: 19.5 km (30 minutes by taxi)
+
+
+    • Egyptian Museum: 3 km
+
+
+    ✨ **WHY YOU’LL LOVE IT**
+
+
+    You’ll find the perfect balance between a central location and a peaceful
+    retreat where you can relax. Whether you’re here for business or pleasure,
+    you’ll have everything you need for a comfortable stay in Turin.
+
+
+    **We look forward to hosting you!**
+
+
+    Invia commenti
+copertina: IMG_8140_logo_AC.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
+  - IMG_8137_modificata.webp
+  - IMG_8145_modificata.webp
+  - bagno_8159.webp
+  - vista_balcone.webp
+  - IMG_8161.webp
+  - IMG_8157_modificata.webp
+  - Cucina_8148.webp
+  - cucina_tavolo.webp
+  - Camera_8141.webp
+  - IMG_8151_modificata.webp
+  - IMG_8149_modificata.webp
+  - IMG_8138.webp
+  - IMG_8140_modificata.webp
+  - IMG_8130.webp
+  - IMG_8134.webp
+  - IMG_8127.webp
+  - IMG_8128.webp

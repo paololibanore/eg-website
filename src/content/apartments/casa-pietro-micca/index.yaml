@@ -1,14 +1,14 @@
 pubblicato: true
 ordine: 9
 nome:
-  it: Sentirsi a casa in Centro
-  en: Feel at Home in the Centre
+  it: Casa di charme in centro
+  en: Charming house in the city center |
 sottotitolo:
-  it: Fino a 8 ospiti
-  en: Sleeps up to 8
+  it: 8 posti letto + 2 bagni
+  en: Sleeps 8 + 2 bathrooms
 zona: centro
-indirizzo: Via Pietro Micca
-posizione: '{"type":"Point","coordinates":[7.6805,45.0705]}'
+indirizzo: Via Pietro Micca 17
+posizione: '{"type":"Point","coordinates":[7.67937,45.07026]}'
 ospiti: 8
 camere: 2
 bagni: 2
@@ -21,16 +21,165 @@ codici:
   cin: IT001272C2IQSOV6GP
   cir: "00127201260"
 descrizione:
-  it: Ampio appartamento in pieno centro, in Via Pietro Micca. Due camere da
-    letto, due bagni, cucina e un grande salotto con libreria e divano letto,
-    per un totale di otto posti letto.
-  en: A large apartment right in the centre, on Via Pietro Micca. Two bedrooms,
-    two bathrooms, a kitchen and a big living room with bookshelves and sofa
-    bed, sleeping eight in total.
-copertina: 01.jpg
+  it: >-
+    Ampio appartamento, in pieno CENTRO in Via Pietro Micca composto da 2 camere
+    da letto, 2 bagni, cucina, grande salotto con divano letto. 
+
+
+    **Accogliente trilocale nel cuore di Torino - 8 posti letto!**   
+
+
+    Scopri questo spazioso e confortevole appartamento in  **Via Pietro Micca
+    17**  ,  al quarto piano di uno stabile con ascensore, ne l centro di
+    Torino, a due passi da Piazza Castello e dalle principali attrazioni della
+    citta'. 
+
+
+    Perfetto per famiglie , gruppi di amici o soggiorni di lavoro. 
+
+     **L'alloggio e' cosi' composto:** 
+
+    • Ampio salone con grande libreria, tv e divano letto matrimoniale 
+
+
+    • Una camera matrimoniale + letto singolo e ampi armadi 
+
+
+    • Seconda camera matrimoniale + pouf letto singolo e balconcino con affaccio
+    sul cortile interno. 
+
+
+    • Due bagni: uno con doccia e lavatrice, l'altro con vasca da bagno. 
+
+
+    • Cucina attrezzata con piano cottuna, forno, frigo, bollitore,  caffettiera
+    moka
+
+
+    L'appartamento è dotato di buona connessione wifi, riscaldamento
+    centralizzato, lavatrice, tv, asciugacapelli, biancheria da letto e da
+    bagno.
+
+
+    **Totale: fino a 8 posti letto!**  
+
+
+    **A pochi passi da:**  
+
+
+    • Piazza Castello e Musei Reali (5 minuti a piedi)
+
+
+    • Museo Egizio (15 minuti a piedi) 
+
+
+    • Mole Antonelliana e Museo del Cinema (15 minuti a piedi)
+
+
+    • Aereporto di Caselle: 18 km (25 minuti di taxi)
+
+
+    Ottimamente collegato con mezzi pubblici e vicino a  ristoranti tipici,
+    negozi e caffe' storici!
+
+
+    L'appartamento si trova in  zona ZTL a traffico limitato dalle 7.30 alle
+    10.30.
+  en: >-
+    Spacious apartment located right in the city center on Via Pietro Micca,
+    featuring 2 bedrooms, 2 bathrooms, a kitchen, and a large living room with a
+    sofa bed.
+
+
+    A welcoming three-room apartment in the heart of Turin – sleeps up to 8!
+
+
+    Discover this roomy and comfortable apartment at Via Pietro Micca 17,
+    situated on the fourth floor of a building with an elevator. Located in the
+    center of Turin, it is just a stone's throw from Piazza Castello and the
+    city's main attractions.
+
+
+    Perfect for families, groups of friends, or business trips.
+
+
+    The accommodation consists of:
+
+
+    • A large living room with an expansive bookcase, a TV, and a double sofa
+    bed.
+
+
+    • One bedroom with a double bed, an additional single bed, and ample closet
+    space.
+
+
+    • A second bedroom with a double bed, a single-bed pouf, and a small balcony
+    overlooking the inner courtyard.
+
+
+    • Two bathrooms: one with a shower and washing machine, the other with a
+    bathtub.
+
+
+    • A kitchen equipped with a stovetop, oven, refrigerator, kettle, and a moka
+    coffee pot.
+
+
+    The apartment includes reliable Wi-Fi, central heating, a washing machine, a
+    TV, a hairdryer, and bed linens and towels.
+
+
+    Total capacity: up to 8 guests!
+
+
+    Within walking distance of:
+
+
+    • Piazza Castello and the Royal Museums (5-minute walk)
+
+
+    • The Egyptian Museum (15-minute walk)
+
+
+    • The Mole Antonelliana and the National Museum of Cinema (15-minute walk)
+
+
+    • Caselle Airport: 18 km (25 minutes by taxi)
+
+
+    Excellent public transport connections; close to traditional restaurants,
+    shops, and historic cafés!
+
+
+    Please note: The apartment is located within a ZTL (restricted traffic
+    zone), where vehicle access is limited between 7:30 AM and 10:30 AM.
+
+
+    Invia commenti
+copertina: camera_copriletto_verde_salvia.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
+  - camera_letti_verde_blu (1).webp
+  - libreria_luce_calda(1) (1).webp
+  - cucina_soggiorno_modificata (1).webp
+  - camera_copriletto_verde_salvia.webp
+  - Bagno caldo con dettagli marini (2).webp
+  - libreria_luce_migliorata (2).webp
+  - cucina_senza_bidone (1).webp
+  - cucina_tavola_mele (1).webp
+  - cucina_senza_strofinaccio (1).webp
+  - soggiorno_senza_ventilatore (1).webp
+  - soggiorno_senza_ventilatore(1) (1).webp
+  - foto_chaplin_migliorata (1).webp
+  - camera_letto_runner_blu (2).webp
+  - IMG_8082 (1) (2).webp
+  - libreria_luce_calda (1).webp
+  - libreria_legno_luce_migliorata (1).webp
+  - caffettiere_luce_migliorata (1).webp
+  - camera_letti_blu_senza_cuscino (1).webp
+  - Camera da letto modificata (1).webp
+  - cucina_lavagna_gessetti (1).webp
+  - bagno_asciugamano_verde (1).webp
+  - camera_letti_verde_blu(1) (1).webp
+  - bagno_giallo_tenue (1).webp
+  - bagno_3615 (1).webp

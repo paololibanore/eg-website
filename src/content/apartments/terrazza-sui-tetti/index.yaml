@@ -4,14 +4,15 @@ nome:
   it: La Terrazza sui Tetti
   en: The Roof Terrace
 sottotitolo:
-  it: Grande terrazzo con vista sulla Mole
-  en: Large terrace facing the Mole
+  it: Stunning Terrace with Mole View | Via Po, Lift&AC
+  en: Stunning Terrace with Mole View | Via Po, Lift&AC
 zona: mole-via-po
 indirizzo: Via Po 38
-posizione: '{"type":"Point","coordinates":[7.6921,45.0667]}'
+posizione: '{"type":"Point","coordinates":[7.69213,45.06673]}'
 ospiti: 6
 camere: 2
 bagni: 1
+metri_quadri: 80
 servizi:
   - vista-mole
   - terrazza
@@ -26,24 +27,109 @@ codici:
   cin: IT001272C2XXEHBDA6
   cir: "00127202002"
 descrizione:
-  it: Appartamento spazioso e luminosissimo in Via Po. Due camere matrimoniali,
-    una con vasca da bagno in camera, un bagno con doccia, cucina attrezzata e
-    un ampio salone con area smart working e divano letto. Dal grande terrazzo
-    si vede la Mole Antonelliana.
-  en: A spacious, very bright apartment on Via Po. Two double bedrooms, one with a
-    bathtub in the room, a shower room, an equipped kitchen and a large living
-    room with workspace and sofa bed. The big terrace looks straight onto the
-    Mole Antonelliana.
-copertina: 03.jpg
+  it: >-
+    Spazioso e luminosissimo appartamento  in CENTRO, in  Via Po 38  al sesto
+    piano con ascensore.  2camere da letto matrimoniali, 1 bagno con doccia,
+    cucina attrezzata, ampio salone con area smart working e divano letto,
+    lavatrice e lavastoviglie, aria condizionata e grande terrazzo con vista
+    sulla Mole Antonelliana!
+
+
+    📍 **POSIZIONE**
+
+
+    Non potreste desiderare una posizione migliore. Situato in Via Po, sarete a
+    pochi passi dal centro storico, dalle principali attrazioni, da caffè,
+    ristoranti e monumenti culturali. Tutto è raggiungibile a piedi.
+
+
+    **L'appartamento è a pochi passi da:**  
+
+
+    • Piazza Vittorio Veneto (2 minuti a piedi)
+
+
+    • Mole Antonelliana e Museo del Cinema (5 minuti a piedi)
+
+
+    • Museo Egizio (10 minuti a piedi) 
+
+
+    • Universita' degli Studi di Torino (2 minuti a piedi) 
+
+
+    • Aereporto di Caselle: 18 km (30 minuti di taxi)
+
+
+    Ottimamente collegato con mezzi pubblici e vicino a bar, ristoranti e
+    boutique locali. 
+
+
+    Supermercato Borello a due minuti a piedi da casa.
+
+
+    Parcheggio sotterraneo in Piazza Vittorio Veneto
+  en: >-
+    Spacious and exceptionally bright apartment in the CITY CENTER, located at
+    Via Po 38 on the sixth floor (with elevator). It features 2 double bedrooms,
+    1 bathroom with a shower, a fully equipped kitchen, and a large living area
+    with a dedicated smart-working space and a sofa bed. Amenities include a
+    washing machine, dishwasher, air conditioning, and a large terrace with a
+    view of the Mole Antonelliana!
+
+
+    📍 LOCATION
+
+
+    You couldn’t ask for a better location. Situated on Via Po, you will be just
+    steps away from the historic center, major attractions, cafés, restaurants,
+    and cultural landmarks. Everything is within walking distance.
+
+
+    The apartment is just a short walk from:
+
+
+    • Piazza Vittorio Veneto (2-minute walk)
+
+
+    • The Mole Antonelliana and the National Museum of Cinema (5-minute walk)
+
+
+    • The Egyptian Museum (10-minute walk)
+
+
+    • The University of Turin (2-minute walk)
+
+
+    • Caselle Airport: 18 km (30 minutes by taxi)
+
+
+    Excellent public transport connections; close to local bars, restaurants,
+    and boutiques.
+
+
+    A Borello supermarket is located just a two-minute walk away.
+
+
+    Underground parking is available at Piazza Vittorio Veneto.
+
+
+    Invia commenti
+copertina: terrazza_logo_AC.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
-  - 06.jpg
-  - 07.jpg
-  - 08.jpg
-  - 09.jpg
-  - 10.jpg
-  - 11.jpg
+  - IMG_2108_tende_allineate.webp
+  - IMG_2094.webp
+  - bagno_porta_aperta.webp
+  - IMG_2080_modificata.webp
+  - IMG_2111.webp
+  - IMG_2090_modificata.webp
+  - IMG_2073_migliorata.webp
+  - IMG_2100_modificata.webp
+  - IMG_2092_modificata.webp
+  - IMG_2099_modificata.webp
+  - IMG_2097.webp
+  - IMG_4344_computer.webp
+  - soggiorno_scrivania.webp
+  - divano_letto.webp
+  - a62c0a9f-9ccd-41c3-b8b3-1d8cf564b89c (1).webp
+  - ffd53607-6152-4614-ae06-e43ffa521688 (1).webp
