@@ -1,17 +1,18 @@
 pubblicato: true
 ordine: 4
 nome:
-  it: Obelisque 1850
-  en: Obelisque 1850
+  it: Obelisque 1850 con posto auto
+  en: Obelisque 1850 with parking
 sottotitolo:
-  it: Con posto auto in cortile
-  en: With courtyard parking
+  it: Quadrilatero | 2BR + Parking in Centro
+  en: Quadrilatero | 2BR + Parking in Center
 zona: quadrilatero
 indirizzo: Piazza Savoia
-posizione: '{"type":"Point","coordinates":[7.6772,45.0753]}'
+posizione: '{"type":"Point","coordinates":[7.67765,45.07464]}'
 ospiti: 6
 camere: 2
 bagni: 1
+metri_quadri: 70
 servizi:
   - posto-auto
   - lavastoviglie
@@ -23,17 +24,154 @@ codici:
   cin: IT001272C2OF3O5KY5
   cir: "00127204753"
 descrizione:
-  it: Appena ristrutturato, al piano ammezzato di un palazzo storico affacciato su
-    Piazza Savoia. Due camere matrimoniali, ampia cabina armadio, cucina living
-    con divano letto e bagno con doccia. Posto auto privato e gratuito nel
-    cortile, per auto di medie dimensioni.
-  en: Newly renovated, on the mezzanine floor of a historic building overlooking
-    Piazza Savoia. Two double bedrooms, a large walk‑in wardrobe, open
-    kitchen‑living room with sofa bed and a shower room. Free private parking in
-    the courtyard for a mid‑size car.
-copertina: 04.jpg
+  it: >-
+    Appartamento appena ristrutturato al piano ammezzato di uno stabile storico
+    affacciato su  Piazza Savoia.  Composto da: 2 camere da letto matrimoniali,
+    ampia cabina armadio, cucina living con divano letto matrimoniale, bagno con
+    doccia.
+
+
+    **Posto auto gratuito privato nel cortile!**
+
+
+    L'appartamento combina comfort moderni e charme torinese, perfetto per
+    coppie, famiglie o gruppi in visita alla citta'.  Fino a 6 posti letto.
+
+
+    **L'alloggio:**  
+
+
+    • Due camere matrimoniali con armadi
+
+
+    • Bagno moderno con ampia doccia, lavatrice, asciugacapelli
+
+
+    • Salotto accogliente con divano letto matrimoniale, zona pranzo, e cucina
+    completamente attrezzata (forno, lavastoviglie, piano cottura a induzione,
+    macchina del caffè, bollitore) 
+
+
+    • Stanza cabina armadio 
+
+     • Posto auto riservato in cortile 
+
+    L'appartamento è dotato di riscaldamento autonomo,  buona connessione wifi,
+    asse e ferro da stiro.
+
+     **Posizione:** 
+
+    L'appartamento si trova in Piazza Savoia, a due passi dalla pedonale Via
+    Garibaldi, da Piazza Castello e dal Mercato di Porta Palazzo. 
+
+
+    Ottimamente collegato con i mezzi pubblici e non distante dalle stazioni di
+    Porta Susa e Porta Nuova.
+
+
+    Comodo supermercato Carrefour sotto casa.
+
+
+    **A pochi minuti a piedi da:** 
+
+
+    • Piazza Castello e il Duomo di Torino
+
+
+    • Il Quadrilatero Romano con i suoi ristoranti e locali
+
+
+    • Musei, negozi e mercati storici
+
+
+    • Stazione di Porta Nuova e Porta Susa (20 minuti a piedi) 
+
+
+    • Aereporto di Caselle: 19, 5km (30 minuti di taxi)
+  en: >-
+    Newly renovated apartment located on the mezzanine floor of a historic
+    building overlooking Piazza Savoia. It features 2 double bedrooms, a
+    spacious walk-in closet, an open-plan kitchen/living area with a double sofa
+    bed, and a bathroom with a shower.
+
+
+    **Includes a private, free parking space in the courtyard!**
+
+
+    The apartment blends modern comforts with classic Turin charm—perfect for
+    couples, families, or groups visiting the city. Sleeps up to 6 guests.
+
+
+    **Accommodation details:**
+
+
+    • Two double bedrooms with wardrobes
+
+
+    • Modern bathroom with a large shower, washing machine, and hairdryer
+
+
+    • Cozy living area with a double sofa bed, dining space, and a fully
+    equipped kitchen (oven, dishwasher, induction cooktop, coffee machine, and
+    kettle)
+
+
+    • Walk-in closet
+
+
+    • Reserved parking space in the courtyard
+
+
+    The apartment is equipped with independent heating, reliable Wi-Fi, and an
+    iron with an ironing board.
+
+
+    **Location:**
+
+
+    The apartment is situated on Piazza Savoia, just steps away from the
+    pedestrianized Via Garibaldi, Piazza Castello, and the Porta Palazzo market.
+
+
+    Excellent public transport links; conveniently located near both Porta Susa
+    and Porta Nuova train stations.
+
+
+    A Carrefour supermarket is located right downstairs.
+
+
+    **Within a few minutes' walk of:**
+
+
+    • Piazza Castello and the Turin Cathedral (Duomo)
+
+
+    • The "Quadrilatero Romano" district, known for its restaurants and
+    nightlife
+
+
+    • Museums, shops, and historic markets
+
+
+    • Porta Nuova and Porta Susa train stations (a 20-minute walk)
+
+
+    • Caselle Airport: 19.5 km (30 minutes by taxi)
+
+
+    Invia commenti
+copertina: Salotto moderno con icona parcheggio verde.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
+  - Copriletto verde salvia drappeggiato (1).webp
+  - soggiorno_tavolino_libro_inclinato.webp
+  - cucina_luce_naturale.webp
+  - bagno_luce_migliorata.webp
+  - Camera letto asciugamani paralleli.webp
+  - camera_copriletto_salvia_asciugamani.webp
+  - corridoio_camera_cuscini_arancioni.webp
+  - soggiorno_luce_soffusa.webp
+  - cucina_sala_luce_soffusa.webp
+  - camera_letto_arancione_migliorata.webp
+  - camera_con_cesto_mele.webp
+  - Interno luminoso con tenda senape (1).webp
+  - Corridoio con specchio e quadro seppia (1).webp

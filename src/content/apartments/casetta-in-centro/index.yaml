@@ -4,14 +4,15 @@ nome:
   it: La tua Casetta in Centro
   en: Your Cozy Home in Turin
 sottotitolo:
-  it: Luminosa, con balconcino
-  en: Bright, with a small balcony
+  it: Central Torino Apartment with balcony and AC!
+  en: Central Torino Apartment with balcony and AC!
 zona: porta-nuova
 indirizzo: Via Arsenale 41
-posizione: '{"type":"Point","coordinates":[7.6769,45.0641]}'
+posizione: '{"type":"Point","coordinates":[7.67689,45.06411]}'
 ospiti: 4
 camere: 1
 bagni: 1
+metri_quadri: 40
 servizi:
   - aria-condizionata
   - balcone
@@ -29,8 +30,17 @@ descrizione:
   en: A bright little flat a short walk from Porta Nuova. Double bedroom, living
     room with sofa bed, shower room, equipped kitchen, small balcony and air
     conditioning.
-copertina: 01.jpg
+copertina: Soggiorno luminoso con cucina moderna (2).webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
+  - Camera da letto luminosa con letto giallo mustard (1).webp
+  - Angolo cucina con tavola apparecchiata (1).webp
+  - Balcone mediterraneo con pianta pensile (1).webp
+  - Bagno moderno luminoso con dettagli beige (1).webp
+  - Angolo da pranzo apparecchiato per due.webp
+  - Cesto intrecciato con pianta verde sul tavolo bianco.webp
+  - Soggiorno luminoso in stile scandinavo (1).webp
+  - Camera da letto moderna con trapunta gialla e asciugamani (1).webp
+  - Soggiorno moderno inondato di luce (1).webp
+  - Vetrina di Oishii Coffee all’Helvetia Palace (1).webp
+  - Camera da Letto e Balcone al Sole (1).webp
+  - Strada Helvetia sotto il sole (1).webp

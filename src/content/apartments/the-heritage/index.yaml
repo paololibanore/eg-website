@@ -4,11 +4,11 @@ nome:
   it: The Heritage
   en: The Heritage
 sottotitolo:
-  it: Grand apartment su due livelli
+  it: Grande appartamento su due livelli
   en: Grand apartment on two levels
 zona: centro
-indirizzo: ""
-posizione: '{"type":"Point","coordinates":[7.6862,45.0693]}'
+indirizzo: Corso Vinzaglio 3
+posizione: '{"type":"Point","coordinates":[7.67029,45.07228]}'
 ospiti: 9
 camere: 4
 bagni: 4
@@ -25,23 +25,151 @@ codici:
   cin: IT001272C286P7XS7O
   cir: "00127211026"
 descrizione:
-  it: 200 mq su due livelli, con parquet storico a spina di pesce e cementine
-    originali. Tre camere matrimoniali con bagno ensuite, una suite padronale
-    indipendente con vasca e due docce, cucina di design separata. Stazione,
-    metro e ristoranti si raggiungono a piedi.
+  it: >-
+    Vivi l’eleganza della Torino storica in una prestigiosa dimora di 200 mq su
+    due livelli, a pochi passi da Porta Susa. Tre camere con bagno privato,
+    quattro bagni complessivi, una grande cucina e un raffinato soggiorno.
+    Ideale per famiglie e gruppi fino a 9 ospiti che desiderano spazio, privacy
+    e una posizione centrale in Corso Vinzaglio 3.
+
+
+    Immagina una casa dalle proporzioni aristocratiche, nel cuore di una delle
+    zone più storiche/vibranti/eleganti di Torino, dove il carattere storico
+    incontra il comfort contemporaneo e tutto è a portata di mano. Lasciati
+    avvolgere dall’atmosfera delle grandi dimore torinesi: spazi ampi, dettagli
+    originali e una distribuzione nobile che racconta la storia della città. Qui
+    puoi muoverti a piedi tra portici storici, ristoranti, trattorie locali,
+    caffè e negozi, vivendo Torino in modo autentico, senza auto.
+
+
+    Situato in  **Corso Vinzaglio 3**,  a pochi passi dalla Stazione di Porta
+    Susa,  questo appartamento di  **200 mq su due livelli**conserva pavimenti
+    originali, parquet a spina di pesce, cementine storiche, soffitti decorati e
+    scale in ferro battuto, integrati con dotazioni moderne e tecnologia
+    avanzata.  The Heritage è una casa con oltre 100 anni di storia, dove
+    passato e presente convivono armoniosamente. Le spesse mura garantiscono
+    frescura nelle giornate estive, mentre l’aria condizionata e i comfort
+    moderni assicurano praticità e benessere in ogni stagione.
+
+
+    L’appartamento può ospitare **fino a 9 persone** , ed è ideale per famiglie,
+    gruppi o soggiorni  di lavoro. 
+
+     **INTERNI** 
+
+    **1 camera con bagno ensuite**   e soppalco (piano living) , arredata con
+    divano letto matrimoniale per una gestione flessibile degli spazi + futon
+    giapponese a terra sul soppalco (dimensione 140cm).  
+
+     NOTA BENE: ALTEZZA MASSIMA SOPPALCO 140 cm.
+
+     **1 camera con bagno bagno ensuite e soppalco (piano living)** arredata con divano letto matrimoniale per una gestione flessibile degli spazi. 
+
+    **Suite padronale (piano superiore)**  
+
+
+    Piano indipendente con camera matrimoniale e soppalco, bagno ensuite
+    completo con vasca e doccia separata, doppio lavabo in camera, una seconda
+    doccia e un bagno di servizio. Futon singolo giapponese a terra sul
+    soppalco.
+
+
+    NOTA BENE: ALTEZZA MASSIMA SOPPALCO 160 cm.
+
+     **Ampio living** 
+
+    Pensato per la convivialità, con  **Smart TV di grandi dimensioni
+    (55”+)**  , tavolo da gioco, giochi di societa', arredi di design e
+    abbondante luce naturale.
+
+     **Grande cucina separata** 
+
+    Ampia, scenografica e completamente attrezzata con elettrodomestici
+    avanzati, forni, microonde e frigorifero smart con lavagna digitale e
+    telecamera interna.
+
+     **Bagno di servizio** adiacente la cucina
+
+    **TRA I COMFORT PRICIPALI** 
+
+
+    \- Interni climatizzati
+
+
+    \- Tre camere indipendenti con bagno privato
+
+
+    \- Ascensore e palazzo storico
+
+
+    \- Wi-Fi veloce
+
+
+    **SERVIZI** 
+
+
+    \- Inclusi: Wi‑Fi, aria condizionata, smart tv,  lavanderia con
+    lavatrice/asciugatrice, biancheria da letto e da bagno, pulizia finale
+
+
+    La posizione è strategica per visitare la citta'a piedi. Situato a pochi
+    passi dalla Stazione di Porta Susa. 
+
+
+    Ottimamente collegato con mezzi pubblici e vicino a bar, ristoranti e
+    boutique locali. 
+
+
+    Supermercato Borello a due minuti a piedi da casa.
   en: 200 m² over two levels, with original herringbone parquet and cement tiles.
     Three double bedrooms with en‑suite bathrooms, a separate master suite with
     bathtub and two showers, and a designer kitchen. The station, metro and
     restaurants are all within walking distance.
-copertina: 03.jpg
+copertina: 11.jpg
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
-  - 06.jpg
-  - 07.jpg
-  - 08.jpg
-  - 09.jpg
-  - 10.jpg
+  - Torino_storica_theheritage_italy.webp
+  - IMG_2233_modificata.webp
+  - IMG_2355_modificata.webp
+  - Soggiorno raffinato con luce naturale (1).webp
+  - Salone storico con domino e specchi (1).webp
+  - Salone storico con affreschi e tende aperte (1).webp
+  - Scacchi nella biblioteca storica (1).webp
+  - IMG_2186_modificata.webp
+  - soggiorno_scacchiera.webp
+  - Soggiorno moderno con TV riflettente.webp
+  - IMG_2255.webp
+  - Camera da letto con avviso di altezza massima.webp
+  - IMG_2408.webp
+  - frigorifero_welcome.webp
+  - IMG_2404_modificata.webp
+  - IMG_2261.webp
+  - Camera da letto minimal con asciugamani piegati.webp
+  - IMG_2245.webp
+  - IMG_2205.webp
+  - IMG_2237_modificata.webp
+  - balcone (2).webp
+  - Bagno_IMG_2226.webp
+  - IMG_2215.webp
+  - IMG_2222_modificata.webp
+  - IMG_2219_modificata.webp
+  - IMG_2241_modificata.webp
+  - Bagno_asciugamano_tappetino.webp
+  - IMG_2175_modificata.webp
+  - IMG_2177.webp
+  - IMG_2163.webp
+  - IMG_2354_modificata.webp
+  - IMG_2368_modificata.webp
+  - IMG_2366.webp
+  - IMG_2363_modificata.webp
+  - IMG_2254_modificata.webp
+  - IMG_2331_modificata.webp
+  - IMG_2330_modificata.webp
+  - Camera da letto loft con annotazione altezza.webp
+  - Camera da letto mansardata con asciugamani piegati.webp
+  - IMG_2327_modificata.webp
+  - Bagno_2323.webp
+  - IMG_2317_modificata.webp
+  - IMG_2319.webp
+  - Ascensore.webp
+  - Portico ad archi con cortile luminoso (1).webp
+  - Antico ingresso italiano tra legno e pietra (1).webp
