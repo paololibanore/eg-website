@@ -12,6 +12,7 @@ posizione: '{"type":"Point","coordinates":[7.69324,45.06813]}'
 ospiti: 4
 camere: 1
 bagni: 1
+metri_quadri: 55
 servizi:
   - aria-condizionata
   - lavatrice
@@ -20,18 +21,70 @@ servizi:
   - cucina
 codici:
   cin: IT001272C2KBUPUF7E
-  cir: "00127200377"
+  cir: '00127200377'
 descrizione:
-  it: Loft luminoso nel cortile interno di una via pedonale, con la Mole sullo
-    sfondo. Ingresso con divano letto matrimoniale, cucina attrezzata, cabina
-    armadio, bagno con doccia e soppalco con letto matrimoniale.
-  en: A bright loft in the inner courtyard of a pedestrian street, with the Mole
-    in the background. Entrance with double sofa bed, equipped kitchen, walk‑in
-    wardrobe, shower room and a mezzanine with double bed.
-copertina: 01.jpg
+  it: |-
+    Loft situato in pieno CENTRO, in Via Verdi 33, in un interno cortile, vicino all'Università di Palazzo Nuovo e sotto la Mole Antonelliana, sede del Museo del Cinema. Camera da letto matrimoniale su ampio soppalco, aria condizionata, zona giorno con divano letto matrimoniale, cucina attrezzata, bagno, lavanderia, area relax esterna, aria condizionata e wifi! 
+
+
+    Loft su due livelli con vista Mole Antonelliana - Via Verdi 33, Torino
+
+    Questo loft si trova al piano terra di in un interno cortile nel cuore del centro, a due passi da Via Po, dall'Universita' degli studi di Torino, e con vista sulla Mole Antonelliana, sede del museo del cinema,  direttamente dal cortile.
+
+    Spazio esterno: tavolino e sedie in cortile perfetti per un caffe' al mattino o un aperitivo al tramonto. 
+
+     \<b> Gli spazi interni:  \</b>
+
+    • Letto matrimoniale su soppalco alto
+
+    • Divano letto matrimoniale nella zona living, tv e wifi 
+
+    • Cucina completamente attrezzata con piano cottura, frigorifero, freezer, forno, caffettiera moka,  tavolo da pranzo 
+
+    • Bagno moderno con doccia, sanitari, lavatrice e asciugacapelli. 
+
+     \<b> Aria condizionata e riscaldamento autonomo  \</b>
+
+     📍 POSIZIONE
+
+    Non potreste desiderare una posizione migliore. Situato nel tratto pedonale di Via Verdi,  a pochi passi dal centro storico, dalle principali attrazioni, da caffè, ristoranti e monumenti culturali. Tutto è raggiungibile a piedi.
+
+      \<b> L'appartamento è a pochi passi da:  \</b>
+
+    • Piazza Vittorio Veneto (2 minuti a piedi) con parcheggio sotteraneo
+
+    • Mole Antonelliana e Museo del Cinema (5 minuti a piedi)
+
+    • Museo Egizio (10 minuti a piedi) 
+
+    • Universita' degli Studi di Torino (2 minuti a piedi) 
+
+    • Aereporto di Caselle: 18 km (30 minuti di taxi)
+
+    Ottimamente collegato con mezzi pubblici e vicino a bar, ristoranti e boutique locali. 
+
+    Supermercato Borello a due minuti a piedi da casa.
+
+    Parcheggio sotteraneo piu’ economico a due minuti da casa: Parcheggio Aldo Moro
+  en: A bright loft in the inner courtyard of a pedestrian street, with the Mole in the background. Entrance with double sofa bed, equipped kitchen, walk‑in wardrobe, shower room and a mezzanine with double bed.
+copertina: Soggiorno AC con libro.webp
 foto:
-  - 01.jpg
-  - 02.jpg
-  - 03.jpg
-  - 04.jpg
-  - 05.jpg
+  - aperitivo_esterno (1).webp
+  - Vista dall'alto senza vassoio.webp
+  - Soggiorno AC con libro.webp
+  - cortile.webp
+  - MG_0421_modificata.webp
+  - Camera_libro.webp
+  - MG_0430_modificata.webp
+  - MG_0437_modificata.webp
+  - cucina_0458.webp
+  - bagno_0453.webp
+  - camera_0434.webp
+  - Camera_libro(1).webp
+  - IMG_8254_modificata.webp
+  - a_bright_clean_modern_studio_interior_scene_from.webp
+  - soggiorno (2).webp
+  - soggiorno_colazione.webp
+  - Soggiorno con vassoio colazione.webp
+  - cucina_0020.webp
+  - Cucina con vassoio caffè.webp
