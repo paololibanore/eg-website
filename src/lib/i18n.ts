@@ -56,7 +56,7 @@ export const ui = {
 
     hero_kicker: 'Torino · dal 2014',
     hero_title: 'Case scelte nel cuore<br><em>di Torino</em>',
-    hero_lead: 'Siamo una Property Manager Boutique e seguiamo di persona un numero selezionato di appartamenti nel centro di Torino',
+    hero_lead: 'Siamo una Property Manager Boutique, seguiamo di persona un numero selezionato di appartamenti nel centro di Torino',
     see_homes: 'Scopri le case', cta_owner: 'Affida la tua casa',
     intro_title: 'Ogni casa ha qualcuno <em>che la conosce</em>',
     intro_lead: 'Scegliamo gli appartamenti uno per uno, li prepariamo prima di ogni arrivo e restiamo a disposizione degli ospiti per tutto il soggiorno.',
@@ -68,7 +68,7 @@ export const ui = {
     owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la casa, noi pensiamo al resto.',
 
     list_title: 'Gli appartamenti',
-    list_lead: (n: number) => `${n} case nel centro di Torino, dal Quadrilatero a Vanchiglia. Passa sopra un appartamento per vederlo sulla mappa.`,
+    list_lead: (n: number) => `${n} case nel centro di Torino, dal Quadrilatero Romano al quartiere di Vanchiglia. Passa sopra un appartamento per vederlo sulla mappa.`,
     map_label: 'Mappa del centro di Torino con gli appartamenti',
     map_note: 'Posizioni indicative.',
 
@@ -125,7 +125,7 @@ export const ui = {
 
     hero_kicker: 'Turin · since 2014',
     hero_title: 'Selected homes in the heart<br><em>of Turin</em>',
-    hero_lead: 'We are a boutique property management company and we personally look after a select number of apartments in central Turin',
+    hero_lead: 'We are a boutique property management company. We personally look after a select number of apartments in central Turin',
     see_homes: 'See the homes', cta_owner: 'List your home',
     intro_title: 'Every home has someone <em>who knows it</em>',
     intro_lead: 'We choose each apartment one by one, prepare it before every arrival and stay on hand for guests throughout their stay.',
@@ -137,7 +137,7 @@ export const ui = {
     owners_band_lead: 'Management, promotion, guest welcome and cleaning. You decide when to use your home, we handle the rest.',
 
     list_title: 'The apartments',
-    list_lead: (n: number) => `${n} homes in the centre of Turin, from the Quadrilatero to Vanchiglia. Hover over an apartment to see it on the map.`,
+    list_lead: (n: number) => `${n} homes in the centre of Turin, from the Quadrilatero Romano to the Vanchiglia neighbourhood. Hover over an apartment to see it on the map.`,
     map_label: 'Map of central Turin with the apartments',
     map_note: 'Approximate positions.',
 
@@ -195,8 +195,8 @@ export const WHY: { t: T; d: T }[] = [
     d: { it: 'Accogliamo ospiti dal 2014, quando gli affitti brevi in città erano agli inizi. In oltre dieci anni abbiamo imparato cosa rende facile un soggiorno. E come districarci tra le innumerevoli incombenze burocratiche.',
          en: 'We have welcomed guests since 2014, when short stays in the city were just getting started. Over ten years we have learned what makes a stay easy. And how to navigate the many administrative requirements.' } },
   { t: { it: 'Accoglienza su misura', en: 'Hospitality on request' },
-    d: { it: 'Kit di benvenuto, consigli sulla città e, su richiesta, guida turistica, baby sitter o chef a domicilio.',
-         en: 'A welcome kit, tips on the city and, on request, a private guide, babysitter or chef at home.' } },
+    d: { it: 'Accoglienza di persona, consigli sulla città e, su richiesta, guida turistica, baby sitter o chef a domicilio.',
+         en: 'A personal welcome, tips on the city and, on request, a private guide, babysitter or chef at home.' } },
 ];
 
 /** Pagina proprietari */
@@ -210,14 +210,14 @@ export const OWNER = {
       d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home, it is always available to you.' } },
   ],
   steps: [
-    { t: { it: 'Analisi di mercato', en: 'Market analysis' }, d: { it: 'Valutiamo la casa e il prezzo giusto, poi lo monitoriamo nel tempo.', en: 'We assess your home and the right price, then keep monitoring it.' } },
+    { t: { it: 'Analisi di mercato', en: 'Market analysis' }, d: { it: 'Valutiamo la casa e il prezzo giusto, lo monitoriamo costantemente aggiornandolo in base agli eventi turistici.', en: 'We assess your home and set the right price. We monitor it regularly and adjust it based on events that draw visitors to the city.' } },
     { t: { it: 'Allestimento e foto', en: 'Styling and photos' }, d: { it: 'Consigli su arredi e accessori, servizio fotografico professionale.', en: 'Advice on furnishing and accessories, plus a professional photo shoot.' } },
     { t: { it: 'Annuncio e promozione', en: 'Listing and promotion' }, d: { it: 'Annuncio multilingua sui principali canali di booking e promozione diretta.', en: 'Multilingual listings on the main booking channels and direct promotion.' } },
     { t: { it: 'Ospiti e manutenzione', en: 'Guests and upkeep' }, d: { it: 'Selezione degli ospiti, accoglienza, pulizie e piccola manutenzione.', en: 'Guest screening, welcome, cleaning and minor maintenance.' } },
   ],
   guestServices: {
-    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Kit di benvenuto e informazioni su eventi in città', 'Pulizia, cambio biancheria e prodotti per il bagno', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
-    en: ['Real‑time answers to questions and bookings', 'Welcome kit and tips on what’s on in town', 'Cleaning, fresh linen and bathroom products', 'On request: private tour guide, babysitter, chef at home'],
+    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Accoglienza di persona e informazioni su eventi in città', 'Pulizia, cambio biancheria e prodotti per il bagno', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
+    en: ['Real‑time answers to questions and bookings', 'In-person welcome and information on local events', 'Cleaning, fresh linen and bathroom products', 'On request: private tour guide, babysitter, chef at home'],
   },
 };
 
@@ -226,6 +226,14 @@ export const OWNER = {
  * date: 'AAAA-MM' (mese del soggiorno); from: provenienza, se nota.
  */
 export const REVIEWS: { q: string; who: string; date?: string; from?: T; lang: string }[] = [
+  { who: '', lang: 'IT',
+    q: "L’appartamento è bellissimo e rispecchia perfettamente le foto dell’annuncio. Eravamo in 6 e siamo stati molto comodi. È caldo, accogliente e dotato di tutte le comodità necessarie per un soggiorno piacevole :)\n\nCristina è stata molto gentile e disponibile, sempre tempestiva nelle comunicazioni sia prima che durante il soggiorno. La ringraziamo anche per essersi adattata alle nostre esigenze per quanto riguarda gli orari di check-in e check-out.\n\nSe dovessi tornare in zona, la ricontatterei sicuramente!" },
+  { who: 'Dani', date: '2026-06', lang: 'EN',
+    q: 'Stunning place more beautiful than the photos can show. Also a very cool building with an old school elevator. Short walk to public transport. Cristina was helpful and thorough with the instructions on check-in. Highly recommend.' },
+  { who: 'Jory', date: '2026-03', from: { it: 'Palo Alto, California', en: 'Palo Alto, California' }, lang: 'EN',
+    q: "- the place was as good or better than the photos\n- our standards for cleanliness are high and were easily met or exceeded\n- host was extremely responsive... much faster than promised response time\n- bedrooms are quiet and easy to make dark... great for quality sleep!\n- in the upper floor bedroom i was surprised to espy a view of the alps!\n- plenty of HVAC flexibility between radiators and mini-splits\n- we enjoyed the stairs, but the elevator was also adorable+smooth\n- washer & dryer worked perfectly with generous sized drying rack\n- worth figuring out espresso machine (coffee provided when we visited :)" },
+  { who: 'John', date: '2026-11', lang: 'EN',
+    q: 'The location is the best thing about this apartment. It’s in the city plaza of the Turin government. Many events take place here. And it’s during the day, so at night it’s relatively quiet. Christina and Easy Guest were always responsive on the app.\nI was there for 32 days. Extended stay. So many wonderful restaurants from 5 meters away! Beautiful shopping via 10 meters away with a protected shopping experience for several hundred meters.' },
   { who: 'Bige', date: '2026-11', lang: 'EN',
     q: "My son and me dreamt about owning the house, that's all I'll tell ☺️ I certainly will stay here when I get back to Torino, the host was very understanding and careful, thanks for everything!" },
   { who: 'Malvina & Maxime', date: '2022-03', lang: 'EN',
