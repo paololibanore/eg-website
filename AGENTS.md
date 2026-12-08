@@ -33,18 +33,18 @@ Prima di proporre qualsiasi modifica: `npm run check` e `npm run build` devono t
 
 ## Chi fa cosa
 
-**EasyGuest (Cristina), con Codex/ChatGPT o con il pannello: i contenuti.**
-Può modificare:
+**EasyGuest (Cristina), con Codex/ChatGPT o con il pannello: i contenuti, con push diretto su `main`.**
+Modifiche di contenuto:
 - le schede in `src/content/apartments/` (testi, dati, foto, posizione, pubblicazione), seguendo `docs/aggiornare-schede.md`;
 - le descrizioni dei quartieri in `src/content/zones.yaml`;
 - le recensioni (`REVIEWS`), i contatti (`CONTACT`) e i testi delle pagine in `src/lib/i18n.ts`, solo nei valori di testo, senza cambiare la struttura del file.
 
-Non deve modificare, e l'assistente non deve proporre di modificare:
+Modifiche di struttura, cioè tutto il resto, in particolare:
 - schema e regole (`src/content.config.ts`, `src/lib/completezza.js`);
 - grafica e codice (`src/components/`, `src/layouts/`, `src/styles/`, `src/pages/`, `src/lib/` a parte i testi indicati sopra);
 - configurazione (`astro.config.mjs`, `netlify.toml`, `package.json`, `public/admin/`, `scripts/`).
 
-Se una richiesta richiede una di queste modifiche, l'assistente lo dice e suggerisce di chiedere a Sixeleven.
+Le modifiche di struttura si possono fare, ma solo tramite **pull request** verso `main`, mai con push diretto: Sixeleven le controlla prima di unirle. Se una richiesta tocca anche un solo file di struttura, l'assistente lo dice e porta tutto il lavoro su un ramo con pull request.
 
 **Sixeleven (Paolo), con Claude Code: tutto il resto.** Grafica, codice, schema, pannello, configurazione, hosting.
 
@@ -52,7 +52,8 @@ Se una richiesta richiede una di queste modifiche, l'assistente lo dice e sugger
 
 - Il riferimento è il repository GitHub `paololibanore/eg-website`, ramo `main`. Ogni commit su `main` pubblica il sito su Netlify.
 - Prima di iniziare: partire dall'ultima versione di `main` (`git pull`).
-- **EasyGuest con Codex**: lavorare su un ramo e aprire una **pull request** verso `main`, mai commit diretti su `main`. Netlify crea un'anteprima della pull request: va controllata prima di unirla.
+- **EasyGuest con Codex, modifiche di contenuto**: commit e push direttamente su `main`, dopo che `npm run check` e `npm run build` sono terminati senza errori. Il push pubblica subito il sito: controllarlo su https://eg-website.netlify.app/ appena Netlify ha finito.
+- **EasyGuest con Codex, modifiche di struttura**: lavorare su un ramo e aprire una **pull request** verso `main`, mai commit diretti su `main`. Netlify crea un'anteprima della pull request; Sixeleven la controlla e la unisce.
 - **EasyGuest con il pannello**: ogni salvataggio è un commit su `main` e una pubblicazione. Il pannello impedisce i dati non validi e mostra con il pallino ● i campi necessari per pubblicare.
 - **Sixeleven**: commit su `main` o pull request; push solo dopo conferma.
 - Commit piccoli, con messaggi in italiano che dicono cosa cambia (`Scheda maison-chic: 7 posti letto, asciugatrice, 2 foto`).

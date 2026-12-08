@@ -25,7 +25,7 @@ I quartieri ammessi sono le chiavi di `src/content/zones.yaml`. I servizi ammess
 5. **Controllare:** `npm run check` (uniforma anche il formato). Se lo schema segnala un errore, correggere il dato e rilanciare. Non aggirare mai lo schema modificando `src/content.config.ts`.
 6. **Verificare la build:** `npm run build` deve terminare senza errori.
 7. **Riepilogo**, in italiano: cosa è cambiato (campo per campo, prima → dopo), le traduzioni fatte, eventuali dubbi, il `git diff` della scheda.
-8. **Pubblicare** secondo il flusso di `AGENTS.md`: EasyGuest apre una pull request e controlla l'anteprima di Netlify; Sixeleven fa commit e push dopo conferma. Messaggio: `Scheda <slug>: <cosa è cambiato>`.
+8. **Pubblicare** secondo il flusso di `AGENTS.md`: EasyGuest fa commit e push direttamente su `main` e controlla il sito pubblicato (la pull request serve solo se la modifica tocca file di struttura); Sixeleven fa commit e push dopo conferma. Messaggio: `Scheda <slug>: <cosa è cambiato>`.
 
 ## Esempi di richieste
 
