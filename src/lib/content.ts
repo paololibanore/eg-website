@@ -44,6 +44,12 @@ export async function appartamenti(): Promise<Apt[]> {
     }));
 }
 
+/** Scelte della vetrina (src/content/vetrina.yaml) */
+export async function vetrina() {
+  const [v] = await getCollection('vetrina');
+  return v.data;
+}
+
 export async function zone() {
   const z = await getCollection('zones');
   return Object.fromEntries(z.map((e) => [e.id, e.data]));

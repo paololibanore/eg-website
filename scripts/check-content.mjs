@@ -50,6 +50,17 @@ const avvisi = schede.filter((s) => s.pubblicato !== false).flatMap((s) => {
   for (const k of ['nome', 'sottotitolo', 'descrizione']) if (s[k]?.it && !s[k]?.en) a.push(`manca ${k} in inglese (si usa l'italiano)`);
   return a.map((x) => `${s.id}: ${x}`);
 });
+// Vetrina: le schede scelte devono essere online, altrimenti il sito ne usa un'altra
+const vetrina = YAML.parse(fs.readFileSync('src/content/vetrina.yaml', 'utf8')) ?? {};
+const onlineIds = new Set(schede.filter((s) => s.pubblicato !== false && !mancanti(s).length).map((s) => s.id));
+const posti = { hero_home: 'foto in apertura della home', chi_siamo: 'foto di "Chi siamo"', hero_proprietari: 'foto in apertura della pagina proprietari' };
+for (const [k, label] of Object.entries(posti)) {
+  if (vetrina[k] && !onlineIds.has(vetrina[k])) avvisi.push(`vetrina: ${label} da ${vetrina[k]}, che non è online: il sito usa un'altra scheda`);
+}
+for (const id of vetrina.in_evidenza ?? []) {
+  if (!onlineIds.has(id)) avvisi.push(`vetrina: ${id} è tra le case in evidenza ma non è online: viene saltata`);
+}
+
 if (avvisi.length) console.log(`\n⚠ Da controllare (non blocca la pubblicazione):\n  ${avvisi.join('\n  ')}`);
 if (orfane.length) console.log(`\n⚠ Foto non usate da nessuna scheda (si possono cancellare):\n  ${orfane.join('\n  ')}`);
 console.log('');

@@ -89,4 +89,25 @@ const zones = defineCollection({
   schema: z.object({ nome: testoCompleto, descrizione: testoCompleto }),
 });
 
-export const collections = { apartments, zones };
+/** Gli appartamenti esistenti sono le cartelle di src/content/apartments con un index.yaml */
+const SLUG = fs.readdirSync('src/content/apartments')
+  .filter((d) => fs.existsSync(`src/content/apartments/${d}/index.yaml`)) as [string, ...string[]];
+const slug = z.enum(SLUG, { error: `Appartamento inesistente. Valori ammessi: ${SLUG.join(', ')}` });
+
+/**
+ * Vetrina: quali appartamenti danno le foto in apertura di home e pagina proprietari, la foto
+ * di "Chi siamo" e le case in evidenza in home. Si usa la copertina della scheda scelta.
+ * Se una scheda scelta non è online (nascosta o incompleta) il sito usa un'altra scheda
+ * e npm run check lo segnala.
+ */
+const vetrina = defineCollection({
+  loader: file('src/content/vetrina.yaml', { parser: (text) => [{ id: 'vetrina', ...YAML.parse(text) }] }),
+  schema: z.object({
+    hero_home: slug,
+    chi_siamo: slug,
+    hero_proprietari: slug,
+    in_evidenza: z.array(slug).max(6, 'Le case in evidenza sono al massimo 6').default([]),
+  }),
+});
+
+export const collections = { apartments, zones, vetrina };

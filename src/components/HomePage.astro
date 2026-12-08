@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
-import { appartamenti, zone } from '../lib/content';
+import { appartamenti, zone, vetrina } from '../lib/content';
 import { ui, routes, WHY, REVIEWS, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -14,13 +14,14 @@ const zones = await zone();
 const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
 const byId = (id: string) => apts.find((a) => a.id === id);
 
-/** Case in evidenza: queste sei se pubblicate, altrimenti si completa con le prime dell'elenco */
-const PICK = ['the-heritage', 'obelisque-1850', 'terrazza-sui-tetti', 'maison-chic', 'charmant-maison', 'casa-quadrilatero'];
-const picked = PICK.map(byId).filter((a) => !!a);
+/** Scelte in src/content/vetrina.yaml. Le schede non online si saltano (npm run check lo segnala) */
+const v = await vetrina();
+/** Case in evidenza: quelle della vetrina, completate fino a sei con le prime dell'elenco */
+const picked = v.in_evidenza.map(byId).filter((a) => !!a);
 const featured = [...picked, ...apts.filter((a) => !picked.includes(a))].slice(0, 6);
 
-const hero = byId('the-heritage') ?? apts[0];
-const about = byId('obelisque-1850') ?? apts[1] ?? apts[0];
+const hero = byId(v.hero_home) ?? apts[0];
+const about = byId(v.chi_siamo) ?? apts[1] ?? apts[0];
 const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`)) : '';
 ---
 <Layout lang={lang} title="EasyGuest · Torino" description={t.meta_home} alt={routes.home[lang === 'it' ? 'en' : 'it']} page="home">
@@ -36,7 +37,7 @@ const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT
         <a class="btn light-line" href={routes.owners[lang]}>{t.cta_owner}</a>
       </div>
     </div>
-    {hero.id === 'the-heritage' && <a class="cap" href={routes.apt[lang](hero.id)}>{t.hero_cap}</a>}
+    <a class="cap" href={routes.apt[lang](hero.id)}>{hero.data.nome[lang]}, {zones[hero.data.zona].nome[lang]}</a>
   </div>
 
   <section>

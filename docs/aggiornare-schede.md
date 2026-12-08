@@ -8,6 +8,8 @@ Ogni appartamento è una cartella `src/content/apartments/<slug>/` con:
 
 I quartieri ammessi sono le chiavi di `src/content/zones.yaml`. I servizi ammessi sono in `SERVIZI` in `src/content.config.ts`, con le etichette IT/EN in `src/lib/i18n.ts`.
 
+Le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le case in evidenza in home si scelgono in `src/content/vetrina.yaml` (o nel pannello, voce Vetrina) indicando lo slug di una scheda: si usa la sua copertina. Se si nasconde o si elimina una scheda usata lì, aggiornare anche la vetrina; `npm run check` lo segnala.
+
 ## Procedura
 
 1. **Capire la richiesta e trovare la scheda.** Se l'appartamento non è chiaro, elencare le cartelle e chiedere conferma. Obbligatorio è solo il nome in italiano, ma la scheda va online solo se ha copertina, almeno 3 foto (copertina compresa), zona, ospiti, camere e bagni (`src/lib/completezza.js`). Per un nuovo appartamento chiedere questi dati e anche CIN e CIR; se mancano, salvare comunque e segnalare che la scheda resterà fuori dal sito, o senza codici, finché non arrivano.

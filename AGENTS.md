@@ -8,6 +8,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 
 - `src/content/apartments/<slug>/index.yaml` + foto: una cartella per appartamento. È l'unico posto dove vivono i dati delle schede.
 - `src/content/zones.yaml`: i quartieri.
+- `src/content/vetrina.yaml`: quali schede danno le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le case in evidenza in home (si usa la copertina della scheda).
 - `src/content.config.ts`: lo schema che valida ogni scheda (campi ammessi, zone, servizi, foto esistenti).
 - `src/lib/completezza.js`: quando una scheda è abbastanza completa per comparire sul sito.
 - `src/components/` e `src/layouts/`: la grafica. Cambiarla non tocca i contenuti.
@@ -37,6 +38,7 @@ Prima di proporre qualsiasi modifica: `npm run check` e `npm run build` devono t
 Modifiche di contenuto:
 - le schede in `src/content/apartments/` (testi, dati, foto, posizione, pubblicazione), seguendo `docs/aggiornare-schede.md`;
 - le descrizioni dei quartieri in `src/content/zones.yaml`;
+- la vetrina in `src/content/vetrina.yaml` (foto in apertura e case in evidenza), anche dal pannello alla voce Vetrina;
 - le recensioni (`REVIEWS`), i contatti (`CONTACT`) e i testi delle pagine in `src/lib/i18n.ts`, solo nei valori di testo, senza cambiare la struttura del file.
 
 Modifiche di struttura, cioè tutto il resto, in particolare:

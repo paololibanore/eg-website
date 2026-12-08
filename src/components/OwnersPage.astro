@@ -1,15 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { appartamenti } from '../lib/content';
+import { appartamenti, vetrina } from '../lib/content';
 import { ui, routes, OWNER, CONTACT, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const apts = await appartamenti();
-/** Apertura: il soggiorno con la libreria di Rifugio di Charme, una casa vissuta e curata */
-const hero = apts.find((a) => a.id === 'rifugio-di-charme') ?? apts[0];
+/** Apertura: la copertina della scheda scelta in src/content/vetrina.yaml */
+const { hero_proprietari } = await vetrina();
+const hero = apts.find((a) => a.id === hero_proprietari) ?? apts[0];
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 ---
 <Layout lang={lang} title={`${t.nav_owners_long} · EasyGuest`} description={t.meta_owners} alt={routes.owners[lang === 'it' ? 'en' : 'it']} page="owners">
