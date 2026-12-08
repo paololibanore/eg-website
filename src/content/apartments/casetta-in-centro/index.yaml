@@ -22,14 +22,10 @@ servizi:
   - cucina
 codici:
   cin: IT001272C2E7QOYJMZ
-  cir: "00127201827"
+  cir: '00127201827'
 descrizione:
-  it: Casetta luminosa a pochi passi da Porta Nuova. Camera matrimoniale, salotto
-    con divano letto, bagno con doccia, cucina attrezzata, balconcino e aria
-    condizionata.
-  en: A bright little flat a short walk from Porta Nuova. Double bedroom, living
-    room with sofa bed, shower room, equipped kitchen, small balcony and air
-    conditioning.
+  it: Casetta luminosa a pochi passi da Porta Nuova. Camera matrimoniale, salotto con divano letto, bagno con doccia, cucina attrezzata, balconcino e aria condizionata.
+  en: A bright little flat a short walk from Porta Nuova. Double bedroom, living room with sofa bed, shower room, equipped kitchen, small balcony and air conditioning.
 copertina: Soggiorno luminoso con cucina moderna (2).webp
 foto:
   - Camera da letto luminosa con letto giallo mustard (1).webp

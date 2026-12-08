@@ -20,14 +20,10 @@ servizi:
   - cucina
 codici:
   cin: IT001272C2Q9TJH262
-  cir: "00127201424"
+  cir: '00127201424'
 descrizione:
-  it: In uno stabile tranquillo nel quartiere di Vanchiglia, al quinto piano con
-    ascensore. Due camere matrimoniali, un pouf letto singolo in una delle
-    camere, un bagno e la cucina.
-  en: In a quiet building in the Vanchiglia district, on the fifth floor with
-    lift. Two double bedrooms, a single pouf bed in one of them, a bathroom and
-    the kitchen.
+  it: In uno stabile tranquillo nel quartiere di Vanchiglia, al quinto piano con ascensore. Due camere matrimoniali, un pouf letto singolo in una delle camere, un bagno e la cucina.
+  en: In a quiet building in the Vanchiglia district, on the fifth floor with lift. Two double bedrooms, a single pouf bed in one of them, a bathroom and the kitchen.
 copertina: 02.jpg
 foto:
   - 01.jpg
