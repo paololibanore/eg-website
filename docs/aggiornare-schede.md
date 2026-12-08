@@ -16,7 +16,7 @@ Le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le ca
 2. **Modificare solo i campi richiesti** in `index.yaml`, lasciando invariato il resto. `npm run format` uniforma il formato.
    - I testi vanno sempre in **italiano e inglese**. Se la richiesta è solo in italiano, tradurre in inglese con lo stesso tono e segnalarlo nel riepilogo.
    - Se cambiano posti letto, camere o servizi, controllare che la descrizione non dica cose ormai sbagliate e proporre la correzione.
-   - Il CIR va sempre tra virgolette (`"00127208104"`).
+   - Il CIR va sempre tra apici (`'00127208104'`), come lo scrive il pannello.
    - `posizione` è il punto sulla mappa, come testo GeoJSON con prima la longitudine: `'{"type":"Point","coordinates":[7.6932,45.0681]}'`. Se cambia l'indirizzo, aggiornare anche la posizione (o segnalare che va rimessa dal pannello).
    - I campi facoltativi vuoti non si scrivono: niente `null` né `''`.
    - La `descrizione` accetta formattazione semplice: riga vuota tra i paragrafi, a capo con una riga singola, elenchi con `- ` o `1. `, `**grassetto**`, `*corsivo*`, e i tag `<b>`, `<i>`, `<br>`. Altro HTML viene mostrato come testo (`src/lib/testo.ts`).
