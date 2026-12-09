@@ -203,11 +203,11 @@ export const WHY: { t: T; d: T }[] = [
 export const OWNER = {
   benefits: [
     { t: { it: 'Maggiori guadagni', en: 'Higher returns' },
-      d: { it: 'La redditività cresce rispetto all’affitto tradizionale, con incassi garantiti e senza costi fissi.', en: 'Better returns than a traditional lease, with guaranteed income and no fixed costs.' } },
+      d: { it: 'La redditività cresce rispetto all’affitto tradizionale, con incassi garantiti, pagamenti anticipati e senza costi fissi.', en: 'Better returns than a traditional lease, with guaranteed income, advance payments and no fixed costs.' } },
     { t: { it: 'Zero problemi', en: 'No hassle' },
-      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza, incombenze burocratiche e legali e ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check‑in, administrative and legal requirements, and every guest request.' } },
+      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza, pulizia, biancheria, incombenze burocratiche, legali e fiscali e rispondiamo ad ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check-in, cleaning, linen, and administrative, legal and tax requirements. We also respond to every guest request.' } },
     { t: { it: 'Massima flessibilità', en: 'Full flexibility' },
-      d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home, it is always available to you.' } },
+      d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa per alcuni periodi, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home at certain times, it is always available to you.' } },
   ],
   steps: [
     { t: { it: 'Analisi di mercato', en: 'Market analysis' }, d: { it: 'Valutiamo la casa e il prezzo giusto, lo monitoriamo costantemente aggiornandolo in base agli eventi turistici.', en: 'We assess your home and set the right price. We monitor it regularly and adjust it based on events that draw visitors to the city.' } },
