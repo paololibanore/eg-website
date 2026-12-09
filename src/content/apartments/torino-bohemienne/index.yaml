@@ -12,6 +12,7 @@ posizione: '{"type":"Point","coordinates":[7.6968,45.0694]}'
 ospiti: 5
 camere: 2
 bagni: 1
+metri_quadri: 80
 servizi:
   - ascensore
   - lavatrice
