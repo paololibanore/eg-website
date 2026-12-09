@@ -65,7 +65,7 @@ export const ui = {
     about_lead: 'Cristina Rondolino ha fondato EasyGuest nel 2014, quando gli affitti brevi in città erano agli inizi e i proprietari timidamente iniziavano ad affittare case ai turisti. Oggi, con EasyGuest segue un numero selezionato e limitato di case in centro città.',
     original: 'Recensione originale', reviews: 'Recensioni degli ospiti', prev: 'Recensione precedente', next: 'Recensione successiva', review_n: (i: number, n: number) => `Recensione ${i} di ${n}`,
     owners_band_title: 'Hai una casa a Torino? <em>Ce ne occupiamo noi</em>',
-    owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la casa, noi pensiamo al resto.',
+    owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la tua casa, noi pensiamo a tutto il resto.',
 
     list_title: 'Gli appartamenti',
     list_lead: (n: number) => `${n} case nel centro di Torino, dal Quadrilatero Romano al quartiere di Vanchiglia. Passa sopra un appartamento per vederlo sulla mappa.`,
@@ -134,7 +134,7 @@ export const ui = {
     about_lead: 'Cristina Rondolino founded EasyGuest in 2014, when short-term rentals in the city were in their infancy and owners were tentatively beginning to let their homes to tourists. Today, through EasyGuest, she looks after a limited selection of homes in the city centre.',
     original: 'Original review', reviews: 'Guest reviews', prev: 'Previous review', next: 'Next review', review_n: (i: number, n: number) => `Review ${i} of ${n}`,
     owners_band_title: 'Own a home in Turin? <em>We take care of it</em>',
-    owners_band_lead: 'Management, promotion, guest welcome and cleaning. You decide when to use your home, we handle the rest.',
+    owners_band_lead: 'Management, promotion, guest welcome and cleaning. You decide when to use your home. We take care of everything else.',
 
     list_title: 'The apartments',
     list_lead: (n: number) => `${n} homes in the centre of Turin, from the Quadrilatero Romano to the Vanchiglia neighbourhood. Hover over an apartment to see it on the map.`,
