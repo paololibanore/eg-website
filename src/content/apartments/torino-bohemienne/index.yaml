@@ -1,11 +1,11 @@
 pubblicato: true
 ordine: 13
 nome:
+  it: Vista sui Tetti in centro a Torino | AC&Lift!
+  en: View over the rooftops in Turin city center | AC & Lift!
+sottotitolo:
   it: Torino Bohémienne
   en: Torino Bohémienne
-sottotitolo:
-  it: Quinto piano a Vanchiglia
-  en: Fifth floor in Vanchiglia
 zona: vanchiglia
 indirizzo: Via Artisti 13
 posizione: '{"type":"Point","coordinates":[7.6968,45.0694]}'
