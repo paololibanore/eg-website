@@ -205,7 +205,7 @@ export const OWNER = {
     { t: { it: 'Maggiori guadagni', en: 'Higher returns' },
       d: { it: 'La redditività cresce rispetto all’affitto tradizionale, con incassi garantiti e senza costi fissi.', en: 'Better returns than a traditional lease, with guaranteed income and no fixed costs.' } },
     { t: { it: 'Zero problemi', en: 'No hassle' },
-      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza e ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check‑in and every guest request.' } },
+      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza, incombenze burocratiche e legali e ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check‑in, administrative and legal requirements, and every guest request.' } },
     { t: { it: 'Massima flessibilità', en: 'Full flexibility' },
       d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home, it is always available to you.' } },
   ],
