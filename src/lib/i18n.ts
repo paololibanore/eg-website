@@ -216,8 +216,8 @@ export const OWNER = {
     { t: { it: 'Ospiti e manutenzione', en: 'Guests and upkeep' }, d: { it: 'Selezione degli ospiti, accoglienza, pulizie e piccola manutenzione.', en: 'Guest screening, welcome, cleaning and minor maintenance.' } },
   ],
   guestServices: {
-    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Accoglienza di persona e informazioni su eventi in città', 'Pulizia, cambio biancheria e kit di cortesia', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
-    en: ['Real‑time answers to questions and bookings', 'In-person welcome and information on local events', 'Cleaning, fresh linen and complimentary toiletries', 'On request: private tour guide, babysitter, chef at home'],
+    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Accoglienza di persona e informazioni su eventi in città', 'Pulizia, cambio biancheria e kit di cortesia'],
+    en: ['Real‑time answers to questions and bookings', 'In-person welcome and information on local events', 'Cleaning, fresh linen and complimentary toiletries'],
   },
 };
 
