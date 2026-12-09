@@ -205,7 +205,7 @@ export const OWNER = {
     { t: { it: 'Maggiori guadagni', en: 'Higher returns' },
       d: { it: 'La redditività cresce rispetto all’affitto tradizionale, con incassi garantiti, pagamenti anticipati e senza costi fissi.', en: 'Better returns than a traditional lease, with guaranteed income, advance payments and no fixed costs.' } },
     { t: { it: 'Zero problemi', en: 'No hassle' },
-      d: { it: 'Pensiamo a tutto noi: gestione, promozione, prenotazioni, accoglienza, pulizia, biancheria, incombenze burocratiche, legali e fiscali e rispondiamo ad ogni esigenza degli ospiti.', en: 'We handle everything: management, promotion, bookings, check-in, cleaning, linen, and administrative, legal and tax requirements. We also respond to every guest request.' } },
+      d: { it: 'Pensiamo a tutto noi: promozione, gestione prenotazioni, accoglienza, pulizia, biancheria, incombenze burocratiche, legali, fiscali e rispondiamo ad ogni esigenza degli ospiti.', en: 'We handle everything: promotion, booking management, check-in, cleaning, linen, and administrative, legal and tax requirements. We also respond to every guest request.' } },
     { t: { it: 'Massima flessibilità', en: 'Full flexibility' },
       d: { it: 'Affitti brevi e senza vincoli. Se decidi di vendere o di usare la casa per alcuni periodi, resta sempre a tua disposizione.', en: 'Short stays with no lock‑in. If you want to sell or use your home at certain times, it is always available to you.' } },
   ],
@@ -216,8 +216,8 @@ export const OWNER = {
     { t: { it: 'Ospiti e manutenzione', en: 'Guests and upkeep' }, d: { it: 'Selezione degli ospiti, accoglienza, pulizie e piccola manutenzione.', en: 'Guest screening, welcome, cleaning and minor maintenance.' } },
   ],
   guestServices: {
-    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Accoglienza di persona e informazioni su eventi in città', 'Pulizia, cambio biancheria e prodotti per il bagno', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
-    en: ['Real‑time answers to questions and bookings', 'In-person welcome and information on local events', 'Cleaning, fresh linen and bathroom products', 'On request: private tour guide, babysitter, chef at home'],
+    it: ['Risposte in tempo reale a richieste e prenotazioni', 'Accoglienza di persona e informazioni su eventi in città', 'Pulizia, cambio biancheria e kit di cortesia', 'Su richiesta: guida turistica, baby sitter, chef a domicilio'],
+    en: ['Real‑time answers to questions and bookings', 'In-person welcome and information on local events', 'Cleaning, fresh linen and complimentary toiletries', 'On request: private tour guide, babysitter, chef at home'],
   },
 };
 
