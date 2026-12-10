@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import mole from '../assets/mole-antonelliana.webp';
+import cristina from '../assets/cristina-rondolino.webp';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
@@ -60,7 +60,7 @@ const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT
 
   <section class="about grey" id="chi-siamo">
     <div class="wrap">
-      <figure><Image src={mole} alt={lang === 'it' ? 'La Mole Antonelliana sopra i tetti di Torino' : 'The Mole Antonelliana above the rooftops of Turin'} widths={[400, 600, 1000]} sizes="(max-width: 980px) 100vw, 540px" /></figure>
+      <figure><Image src={cristina} alt={lang === 'it' ? 'Ritratto di Cristina Rondolino' : 'Portrait of Cristina Rondolino'} widths={[400, 600, 1000]} sizes="(max-width: 980px) 100vw, 540px" /></figure>
       <div>
         <div class="eyebrow">{t.nav_about}</div>
         <h2 class="h-l" set:html={t.about_title} />
