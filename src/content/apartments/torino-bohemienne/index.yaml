@@ -15,6 +15,7 @@ bagni: 1
 metri_quadri: 80
 servizi:
   - ascensore
+  - aria-condizionata
   - lavatrice
   - wifi
   - tv
