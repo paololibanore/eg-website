@@ -12,6 +12,7 @@ posizione: '{"type":"Point","coordinates":[7.67937,45.07026]}'
 ospiti: 8
 camere: 2
 bagni: 2
+metri_quadri: 120
 servizi:
   - lavatrice
   - wifi

@@ -12,6 +12,7 @@ posizione: '{"type":"Point","coordinates":[7.68026,45.07651]}'
 ospiti: 6
 camere: 2
 bagni: 2
+metri_quadri: 110
 servizi:
   - posto-auto
   - ascensore

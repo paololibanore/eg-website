@@ -12,7 +12,7 @@ posizione: '{"type":"Point","coordinates":[7.69098,45.0656]}'
 ospiti: 10
 camere: 4
 bagni: 4
-metri_quadri: 150
+metri_quadri: 180
 servizi:
   - ascensore
   - aria-condizionata
