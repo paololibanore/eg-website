@@ -8,7 +8,7 @@ Ogni appartamento è una cartella `src/content/apartments/<slug>/` con:
 
 I quartieri ammessi sono le chiavi di `src/content/zones.yaml`. I servizi ammessi sono in `SERVIZI` in `src/content.config.ts`, con le etichette IT/EN in `src/lib/i18n.ts`.
 
-Le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le case in evidenza in home si scelgono in `src/content/vetrina.yaml` (o nel pannello, voce Vetrina) indicando lo slug di una scheda: si usa la sua copertina. Se si nasconde o si elimina una scheda usata lì, aggiornare anche la vetrina; `npm run check` lo segnala.
+Le foto in apertura di home e pagina proprietari e le case in evidenza in home si scelgono in `src/content/vetrina.yaml` (o nel pannello, voce Vetrina) indicando lo slug di una scheda: si usa la sua copertina. Se si nasconde o si elimina una scheda usata lì, aggiornare anche la vetrina; `npm run check` lo segnala.
 
 ## Procedura
 

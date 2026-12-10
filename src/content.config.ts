@@ -104,7 +104,6 @@ const vetrina = defineCollection({
   loader: file('src/content/vetrina.yaml', { parser: (text) => [{ id: 'vetrina', ...YAML.parse(text) }] }),
   schema: z.object({
     hero_home: slug,
-    chi_siamo: slug,
     hero_proprietari: slug,
     in_evidenza: z.array(slug).max(6, 'Le case in evidenza sono al massimo 6').default([]),
   }),

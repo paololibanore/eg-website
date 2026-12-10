@@ -8,7 +8,7 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 
 - `src/content/apartments/<slug>/index.yaml` + foto: una cartella per appartamento. È l'unico posto dove vivono i dati delle schede.
 - `src/content/zones.yaml`: i quartieri.
-- `src/content/vetrina.yaml`: quali schede danno le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le case in evidenza in home (si usa la copertina della scheda).
+- `src/content/vetrina.yaml`: quali schede danno le foto in apertura di home e pagina proprietari e le case in evidenza in home (si usa la copertina della scheda).
 - `src/content.config.ts`: lo schema che valida ogni scheda (campi ammessi, zone, servizi, foto esistenti).
 - `src/lib/completezza.js`: quando una scheda è abbastanza completa per comparire sul sito.
 - `src/components/` e `src/layouts/`: la grafica. Cambiarla non tocca i contenuti.

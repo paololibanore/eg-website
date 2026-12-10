@@ -53,7 +53,7 @@ const avvisi = schede.filter((s) => s.pubblicato !== false).flatMap((s) => {
 // Vetrina: le schede scelte devono essere online, altrimenti il sito ne usa un'altra
 const vetrina = YAML.parse(fs.readFileSync('src/content/vetrina.yaml', 'utf8')) ?? {};
 const onlineIds = new Set(schede.filter((s) => s.pubblicato !== false && !mancanti(s).length).map((s) => s.id));
-const posti = { hero_home: 'foto in apertura della home', chi_siamo: 'foto di "Chi siamo"', hero_proprietari: 'foto in apertura della pagina proprietari' };
+const posti = { hero_home: 'foto in apertura della home', hero_proprietari: 'foto in apertura della pagina proprietari' };
 for (const [k, label] of Object.entries(posti)) {
   if (vetrina[k] && !onlineIds.has(vetrina[k])) avvisi.push(`vetrina: ${label} da ${vetrina[k]}, che non è online: il sito usa un'altra scheda`);
 }
