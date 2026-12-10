@@ -157,7 +157,7 @@ collections:
   # Si sceglie l'appartamento: sul sito si usa la sua foto di copertina.
   - name: vetrina
     label: Vetrina
-    description: 'Le foto in apertura di home e pagina proprietari, la foto di "Chi siamo" e le case in evidenza in home. Per ognuna si sceglie un appartamento: sul sito compare la sua foto di copertina.'
+    description: 'Le foto in apertura di home e pagina proprietari e le case in evidenza in home. Per ognuna si sceglie un appartamento: sul sito compare la sua foto di copertina.'
     editor: { preview: false }
     files:
       - name: vetrina
@@ -166,6 +166,5 @@ collections:
         format: yaml
         fields:
           - { name: hero_home, label: Foto in apertura della home, widget: relation, collection: apartments, value_field: '{{slug}}', search_fields: [nome.it], display_fields: [nome.it], hint: 'Si usa la copertina della scheda. Sotto la foto compare il nome dell’appartamento con il link alla scheda.' }
-          - { name: chi_siamo, label: Foto di "Chi siamo" in home, widget: relation, collection: apartments, value_field: '{{slug}}', search_fields: [nome.it], display_fields: [nome.it], hint: 'Si usa la copertina della scheda.' }
           - { name: hero_proprietari, label: Foto in apertura della pagina proprietari, widget: relation, collection: apartments, value_field: '{{slug}}', search_fields: [nome.it], display_fields: [nome.it], hint: 'Si usa la copertina della scheda.' }
           - { name: in_evidenza, label: Case in evidenza in home, widget: relation, collection: apartments, value_field: '{{slug}}', search_fields: [nome.it], display_fields: [nome.it], multiple: true, max: 6, required: false, hint: 'Fino a 6, nell’ordine in cui compaiono. Se sono meno di 6 si completa con le prime dell’elenco appartamenti.' }

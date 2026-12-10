@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import cristina from '../assets/cristina-rondolino.webp';
 import Layout from '../layouts/Layout.astro';
 import AptCard from './AptCard.astro';
 import Icon from './Icon.astro';
@@ -21,7 +22,6 @@ const picked = v.in_evidenza.map(byId).filter((a) => !!a);
 const featured = [...picked, ...apts.filter((a) => !picked.includes(a))].slice(0, 6);
 
 const hero = byId(v.hero_home) ?? apts[0];
-const about = byId(v.chi_siamo) ?? apts[1] ?? apts[0];
 const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(`${d}-15`)) : '';
 ---
 <Layout lang={lang} title="EasyGuest · Torino" description={t.meta_home} alt={routes.home[lang === 'it' ? 'en' : 'it']} page="home">
@@ -60,7 +60,7 @@ const month = (d?: string) => d ? new Intl.DateTimeFormat(lang === 'it' ? 'it-IT
 
   <section class="about grey" id="chi-siamo">
     <div class="wrap">
-      <figure><Image src={about.data.copertina} alt="" widths={[600, 1000]} sizes="(max-width: 980px) 100vw, 540px" /></figure>
+      <figure><Image src={cristina} alt={lang === 'it' ? 'Ritratto di Cristina Rondolino con un fumetto: «E questa sono io»' : 'Portrait of Cristina Rondolino with a speech bubble: “And this is me”'} widths={[400, 600, 1000]} sizes="(max-width: 980px) 100vw, 540px" /></figure>
       <div>
         <div class="eyebrow">{t.nav_about}</div>
         <h2 class="h-l" set:html={t.about_title} />

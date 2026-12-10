@@ -107,7 +107,7 @@ section { padding-block: 96px; }
 /* chi siamo */
 .about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .about figure { margin: 0; }
-.about img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.about img { display: block; width: 100%; height: auto; }
 .about .h-l, .about .lead { text-align: left; margin-left: 0; }
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin-top: 12px; }
 .why div { border-top: 1px solid var(--line); padding-block: 20px 22px; }
