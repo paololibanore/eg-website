@@ -14,7 +14,6 @@ camere: 4
 bagni: 4
 metri_quadri: 150
 servizi:
-  - giardino
   - ascensore
   - aria-condizionata
   - lavastoviglie
