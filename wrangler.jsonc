@@ -17,7 +17,7 @@
   "vars": {
     // destinataria delle richieste e mittente delle email (indirizzo del dominio verificato su Brevo)
     "MAIL_TO": "cristina@easyguest.it",
-    "MAIL_FROM": "sito@easyguest.it",
+    "MAIL_FROM": "info@easyguest.it",
     "MAIL_FROM_NAME": "EasyGuest · sito"
   }
   // Segreti, da impostare sul pannello Cloudflare (Settings → Variables and Secrets) o con

@@ -23,7 +23,7 @@ Finché il dominio non punta a Cloudflare, Netlify resta acceso come prima: il p
 2. **Senders, Domains & Dedicated IPs → Domains**: aggiungere `easyguest.it`. Brevo indica i record DNS da creare
    (codice di verifica TXT, DKIM, DMARC). Si aggiungono dove è gestito il DNS: oggi Widhost, dopo il punto 5 Cloudflare.
    Attenzione al record SPF: deve restare **uno solo**, con dentro sia Google sia Brevo (`include:spf.brevo.com`) se Brevo lo chiede.
-3. Il mittente è `sito@easyguest.it` (`MAIL_FROM` in `wrangler.jsonc`): non serve che la casella esista, basta il dominio verificato.
+3. Il mittente è `info@easyguest.it` (`MAIL_FROM` in `wrangler.jsonc`), da aggiungere in **Senders → Add a sender**. Le risposte vanno comunque all'ospite (Reply-To).
 4. **SMTP & API → API Keys**: creare una chiave e conservarla per il punto 3.
 
 ## 2. Turnstile (antispam)
