@@ -1,0 +1,27 @@
+// Pubblicazione su Cloudflare Workers: il sito statico (dist/) più una piccola funzione
+// che riceve il modulo di prenotazione (worker/index.js). Procedura completa in docs/cloudflare.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eg-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // gli indirizzi del sito finiscono con "/" (trailingSlash: 'always' in astro.config.mjs)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // il Worker interviene solo per il modulo: tutto il resto è servito direttamente come file statico
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // destinataria delle richieste e mittente delle email (indirizzo del dominio verificato su Brevo)
+    "MAIL_TO": "cristina@easyguest.it",
+    "MAIL_FROM": "sito@easyguest.it",
+    "MAIL_FROM_NAME": "EasyGuest · sito"
+  }
+  // Segreti, da impostare sul pannello Cloudflare (Settings → Variables and Secrets) o con
+  // `npx wrangler secret put <NOME>`, mai in questo file:
+  //   BREVO_API_KEY     chiave API di Brevo (SMTP & API → API Keys)
+  //   TURNSTILE_SECRET  chiave segreta del widget Turnstile (facoltativa: senza, il controllo antispam si salta)
+}

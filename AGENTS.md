@@ -16,8 +16,10 @@ Sito statico Astro di EasyGuest, property manager boutique a Torino. Lingue: ita
 - `src/lib/i18n.ts`: testi dell'interfaccia IT/EN, etichette dei servizi, recensioni, contatti e dati fiscali.
 - `public/admin/`: pannello di gestione (Sveltia CMS, configurazione in `config.yml`) che scrive sugli stessi file YAML.
 - `public/mappa/centro.svg`: base della mappa, generata da OpenStreetMap con `npm run mappa` (area in `src/lib/mappa-area.js`).
+- `worker/index.js`: la funzione Cloudflare che riceve il modulo di prenotazione e lo invia via email (Brevo). Configurazione in `wrangler.jsonc`.
+- `public/_redirects`: redirect 301 dal vecchio sito.
 - `scripts/`: aggiunta foto, formato YAML uniforme, controllo contenuti, controllo peso foto, generazione mappa.
-- `docs/`: procedure e checklist (`aggiornare-schede.md`, `go-live.md`).
+- `docs/`: procedure e checklist (`aggiornare-schede.md`, `go-live.md`, `cloudflare.md`).
 - `design/`: prototipi grafici, solo riferimento. Non fanno parte del sito.
 
 ## Ambiente e comandi
@@ -44,7 +46,7 @@ Modifiche di contenuto:
 Modifiche di struttura, cioè tutto il resto, in particolare:
 - schema e regole (`src/content.config.ts`, `src/lib/completezza.js`);
 - grafica e codice (`src/components/`, `src/layouts/`, `src/styles/`, `src/pages/`, `src/lib/` a parte i testi indicati sopra);
-- configurazione (`astro.config.mjs`, `netlify.toml`, `package.json`, `public/admin/`, `scripts/`).
+- configurazione (`astro.config.mjs`, `wrangler.jsonc`, `worker/`, `netlify.toml`, `package.json`, `public/admin/`, `public/_redirects`, `scripts/`).
 
 Le modifiche di struttura si possono fare, ma solo tramite **pull request** verso `main`, mai con push diretto: Sixeleven le controlla prima di unirle. Se una richiesta tocca anche un solo file di struttura, l'assistente lo dice e porta tutto il lavoro su un ramo con pull request.
 
@@ -52,10 +54,10 @@ Le modifiche di struttura si possono fare, ma solo tramite **pull request** vers
 
 ## Flusso di lavoro
 
-- Il riferimento è il repository GitHub `paololibanore/eg-website`, ramo `main`. Ogni commit su `main` pubblica il sito su Netlify.
+- Il riferimento è il repository GitHub `paololibanore/eg-website`, ramo `main`. Ogni commit su `main` pubblica il sito (Cloudflare; Netlify finché il dominio non è passato a Cloudflare).
 - Prima di iniziare: partire dall'ultima versione di `main` (`git pull`).
-- **EasyGuest con Codex, modifiche di contenuto**: commit e push direttamente su `main`, dopo che `npm run check` e `npm run build` sono terminati senza errori. Il push pubblica subito il sito: controllarlo su https://eg-website.netlify.app/ appena Netlify ha finito.
-- **EasyGuest con Codex, modifiche di struttura**: lavorare su un ramo e aprire una **pull request** verso `main`, mai commit diretti su `main`. Netlify crea un'anteprima della pull request; Sixeleven la controlla e la unisce.
+- **EasyGuest con Codex, modifiche di contenuto**: commit e push direttamente su `main`, dopo che `npm run check` e `npm run build` sono terminati senza errori. Il push pubblica subito il sito: controllarlo sull'indirizzo del sito appena la build è finita.
+- **EasyGuest con Codex, modifiche di struttura**: lavorare su un ramo e aprire una **pull request** verso `main`, mai commit diretti su `main`. Cloudflare (e Netlify, finché è attivo) crea un'anteprima del ramo; Sixeleven la controlla e la unisce.
 - **EasyGuest con il pannello**: ogni salvataggio è un commit su `main` e una pubblicazione. Il pannello impedisce i dati non validi e mostra con il pallino ● i campi necessari per pubblicare.
 - **Sixeleven**: commit su `main` o pull request; push solo dopo conferma.
 - Commit piccoli, con messaggi in italiano che dicono cosa cambia (`Scheda maison-chic: 7 posti letto, asciugatrice, 2 foto`).
@@ -76,9 +78,9 @@ Le modifiche di struttura si possono fare, ma solo tramite **pull request** vers
 
 - Cliente: EasyGuest (easyguest.it), OM-EasyGuest s.a.s., property manager boutique a Torino fondato nel 2014 da Cristina Rondolino. Questo sito sostituisce il vecchio WordPress.
 - Grafica: direzione "Salotto 2". Logo al centro, Cormorant Garamond + Mulish (serviti dal sito), bianco panna, grigio #EAEAEA, teal per i dettagli e per il solo pulsante pieno "Prenota ora". Teal del logo #0097B0, teal per testi e pulsanti #007A8C.
-- Prenotazione: non c'è un motore con disponibilità. "Prenota ora" porta al modulo `/prenota/` (o `/prenota/<slug>/`), gestito da Netlify Forms.
+- Prenotazione: non c'è un motore con disponibilità. "Prenota ora" porta al modulo `/prenota/` (o `/prenota/<slug>/`), che il Worker Cloudflare (`worker/index.js`) invia via email a Cristina con Brevo.
 - Schede: obbligatorio solo il nome in italiano; sul sito compaiono solo le schede complete (copertina, almeno 3 foto, zona, ospiti, camere, bagni). CIN e CIR facoltativi: `npm run check` avvisa se mancano.
 - Mappa: statica, da OpenStreetMap; i pin vengono dal campo `posizione` delle schede.
-- Pannello: Sveltia CMS su `/admin/`, login con GitHub tramite Netlify.
-- Hosting: Netlify (https://eg-website.netlify.app/). Il sito resta escluso dai motori di ricerca finché non è in produzione su www.easyguest.it.
+- Pannello: Sveltia CMS su `/admin/`, login con GitHub tramite il Worker `sveltia-cms-auth` su Cloudflare (`base_url` in `public/admin/config.yml`).
+- Hosting: Cloudflare Workers, procedura in `docs/cloudflare.md`. Durante il passaggio resta attivo anche Netlify (https://eg-website.netlify.app/). Il sito resta escluso dai motori di ricerca finché la build di `main` non ha `SITE_LIVE=true` (si imposta al go-live).
 - Punti aperti e passi per la pubblicazione: `docs/go-live.md`.

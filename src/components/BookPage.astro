@@ -2,8 +2,10 @@
 import type { Apt } from '../lib/content';
 /**
  * Richiesta di prenotazione. Non c'è un motore con disponibilità: il modulo arriva via email a Cristina.
- * Il modulo è predisposto per Netlify Forms (data-netlify): sul sito pubblicato su Netlify le richieste
- * finiscono nel pannello Netlify e partono le notifiche email configurate lì. In locale l'invio non fa nulla.
+ * Il modulo va a /api/prenota, gestito dal Worker Cloudflare (worker/index.js), che invia la mail con Brevo.
+ * Antispam: campo trappola "bot-field" e, se c'è la chiave PUBLIC_TURNSTILE_SITE_KEY in fase di build,
+ * il widget Turnstile di Cloudflare (senza cookie). Con `npm run dev` l'invio non funziona: per provarlo
+ * serve `npm run build` e poi `npx wrangler dev` (vedi docs/cloudflare.md).
  */
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
@@ -18,6 +20,7 @@ const apts = await appartamenti();
 const zones = await zone();
 const num = (id: string) => apts.findIndex((a) => a.id === id) + 1;
 const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
+const TURNSTILE = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Layout lang={lang} title={`${apt ? `${t.book_verb} ${apt.data.nome[lang]}` : t.req_kicker} · EasyGuest`} description={t.req_lead}
   alt={routes.book[altLang](apt?.id)} page="book" bookHref={routes.book[lang](apt?.id)} noindex>
@@ -29,8 +32,7 @@ const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
         <p class="lead">{t.req_lead}</p>
       </div>
       <div class="bp-grid">
-        <form class="bform" name="prenotazione" method="POST" action={routes.thanks[lang]} data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="prenotazione" />
+        <form class="bform" name="prenotazione" method="POST" action="/api/prenota" novalidate>
           <input type="hidden" name="lingua" value={lang} />
           <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <label class="full">{t.f_apt}
@@ -47,9 +49,10 @@ const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
           <label><span>{t.f_phone} <small>{t.optional}</small></span><input type="tel" name="telefono" autocomplete="tel" /></label>
           <label class="full"><span>{t.f_message} <small>{t.optional}</small></span><textarea name="messaggio" rows="4" placeholder={t.f_message_ph}></textarea></label>
           <label class="full check"><input type="checkbox" name="privacy" value="sì" required /> <span>{t.f_privacy}</span></label>
+          {TURNSTILE && <div class="full cf-turnstile" data-sitekey={TURNSTILE} data-language={lang} data-size="flexible"></div>}
           <div class="full send">
             <button class="btn teal" type="submit">{t.f_send}</button>
-            <p class="err" role="alert" hidden data-msg={t.f_err} data-msg-dates={t.f_err_dates}></p>
+            <p class="err" role="alert" hidden data-msg={t.f_err} data-msg-dates={t.f_err_dates} data-msg-invio={t.f_err_send} data-msg-antispam={t.f_err_spam}></p>
           </div>
         </form>
 
@@ -75,6 +78,7 @@ const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
     </div>
   </section>
 </Layout>
+{TURNSTILE && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
   const f = document.querySelector<HTMLFormElement>('form.bform');
@@ -96,14 +100,36 @@ const MAX_GUESTS = Math.max(...apts.map((a) => a.data.ospiti));
         title.innerHTML = id ? (title.dataset.tpl ?? '').replace('%s', safe) : title.dataset.generic ?? '';
       }
     });
-    f.addEventListener('submit', (e) => {
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    // messaggi di errore del Worker: ?errore=… (invio senza JavaScript) o risposta JSON
+    const showError = (code: string) => {
+      err.hidden = false;
+      err.textContent = (code === 'antispam' ? err.dataset.msgAntispam : code === 'campi' ? err.dataset.msg : err.dataset.msgInvio) ?? '';
+    };
+    const code = new URLSearchParams(location.search).get('errore');
+    if (code) showError(code);
+    f.addEventListener('submit', async (e) => {
       dep.setCustomValidity(arr.value && dep.value && dep.value <= arr.value ? err.dataset.msgDates ?? '' : '');
+      e.preventDefault();
       if (!f.checkValidity()) {
-        e.preventDefault();
         err.hidden = false;
         err.textContent = dep.validationMessage && dep.value ? dep.validationMessage : err.dataset.msg ?? '';
         f.reportValidity();
+        return;
       }
+      err.hidden = true;
+      btn.disabled = true;
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({ ok: false, errore: 'invio' }));
+        if (j.ok) { location.href = j.redirect; return; }
+        showError(j.errore);
+      } catch {
+        showError('invio');
+      }
+      btn.disabled = false;
+      // il token Turnstile vale una sola volta: se l'invio non è andato, se ne chiede uno nuovo
+      (window as { turnstile?: { reset: () => void } }).turnstile?.reset();
     });
   }
 </script>
