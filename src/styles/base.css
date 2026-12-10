@@ -105,7 +105,7 @@ section { padding-block: 96px; }
 .card.hot h3, .card:hover h3 { color: var(--accent); }
 
 /* chi siamo */
-.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .about figure { margin: 0; }
 .about img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .about .h-l, .about .lead { text-align: left; margin-left: 0; }
