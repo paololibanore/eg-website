@@ -1,12 +1,16 @@
 # Pannello di gestione per Cristina: Sveltia CMS, legge e scrive gli stessi file YAML del sito.
-# Online (eg-website.netlify.app/admin/): "Accedi con GitHub", ogni salvataggio diventa un commit
-#   su paololibanore/eg-website e Netlify ricostruisce il sito.
+# Online (<indirizzo del sito>/admin/): "Accedi con GitHub", ogni salvataggio diventa un commit
+#   su paololibanore/eg-website e Cloudflare (o Netlify, finché resta attivo) ricostruisce il sito.
 # Sul computer (localhost:4321/admin/, con npm run dev, in Chrome o Edge): "Lavora con Repository Locale"
 #   e si sceglie la cartella del progetto. Sveltia scrive sui file del computer, senza commit.
 backend:
   name: github
   repo: paololibanore/eg-website
   branch: main
+  # Login con GitHub. Senza base_url Sveltia usa il servizio di Netlify, che funziona solo sul sito
+  # pubblicato da Netlify. Su Cloudflare serve il Worker di autenticazione sveltia-cms-auth
+  # (docs/cloudflare.md): una volta creato, togliere il # e mettere il suo indirizzo.
+  # base_url: https://sveltia-cms-auth.<account>.workers.dev
   commit_messages:
     update: 'Scheda {{slug}}: aggiornamento dal pannello'
     create: 'Scheda {{slug}}: nuovo appartamento dal pannello'

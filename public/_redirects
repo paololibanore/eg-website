@@ -1,0 +1,3 @@
+# Redirect 301 dagli indirizzi del vecchio sito WordPress alle pagine nuove.
+# Formato: /vecchio-indirizzo/ /nuovo-indirizzo/ 301   (una regola per riga)
+# Lo leggono sia Cloudflare sia Netlify. Elenco da completare prima del go-live (docs/go-live.md).
