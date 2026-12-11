@@ -56,7 +56,7 @@ export const ui = {
 
     hero_kicker: 'Torino · dal 2014',
     hero_title: 'Case scelte nel cuore<br><em>di Torino</em>',
-    hero_lead: 'Siamo una Property Manager Boutique, seguiamo di persona un numero selezionato di appartamenti nel centro di Torino',
+    hero_lead: 'Siamo una Property Manager Boutique specializzata negli affitti brevi a Torino. Selezioniamo e gestiamo personalmente un numero limitato di appartamenti in centro città',
     see_homes: 'Scopri le case', cta_owner: 'Affida la tua casa',
     intro_title: 'Ogni casa ha qualcuno <em>che la conosce</em>',
     intro_lead: 'Scegliamo gli appartamenti uno per uno, li prepariamo prima di ogni arrivo e restiamo a disposizione degli ospiti per tutto il soggiorno.',
@@ -127,7 +127,7 @@ export const ui = {
 
     hero_kicker: 'Turin · since 2014',
     hero_title: 'Selected homes in the heart<br><em>of Turin</em>',
-    hero_lead: 'We are a boutique property management company. We personally look after a select number of apartments in central Turin',
+    hero_lead: 'We are a boutique property management company specialising in short-term rentals in Turin. We personally select and manage a limited number of apartments in the city centre',
     see_homes: 'See the homes', cta_owner: 'List your home',
     intro_title: 'Every home has someone <em>who knows it</em>',
     intro_lead: 'We choose each apartment one by one, prepare it before every arrival and stay on hand for guests throughout their stay.',
