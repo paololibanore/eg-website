@@ -216,7 +216,7 @@ export const OWNER = {
   steps: [
     { t: { it: 'Analisi di mercato', en: 'Market analysis' }, d: { it: 'Valutiamo la casa e il prezzo giusto, lo monitoriamo costantemente aggiornandolo in base agli eventi turistici.', en: 'We assess your home and set the right price. We monitor it regularly and adjust it based on events that draw visitors to the city.' } },
     { t: { it: 'Allestimento e foto', en: 'Styling and photos' }, d: { it: 'Consigli su arredi e accessori, servizio fotografico professionale.', en: 'Advice on furnishing and accessories, plus a professional photo shoot.' } },
-    { t: { it: 'Annuncio e promozione', en: 'Listing and promotion' }, d: { it: 'Annuncio multilingua sui principali canali di booking e promozione diretta.', en: 'Multilingual listings on the main booking channels and direct promotion.' } },
+    { t: { it: 'Annuncio e promozione', en: 'Listing and promotion' }, d: { it: 'Annuncio multilingua sui principali canali di booking e promozione diretta. Collaboriamo da anni con importanti realtà locali, tra cui teatri, università, scuole di lingua e Film Commission.', en: 'Multilingual listings on the main booking channels and direct promotion. For years, we’ve worked with leading local organisations, including theatres, universities, language schools and the Film Commission.' } },
     { t: { it: 'Ospiti e manutenzione', en: 'Guests and upkeep' }, d: { it: 'Selezione degli ospiti, accoglienza, pulizie e piccola manutenzione.', en: 'Guest screening, welcome, cleaning and minor maintenance.' } },
   ],
   guestServices: {
