@@ -237,7 +237,7 @@ export const REVIEWS: { q: string; who: string; date?: string; from?: T; lang: s
   { who: 'Jory', date: '2026-03', from: { it: 'Palo Alto, California', en: 'Palo Alto, California' }, lang: 'EN',
     q: 'The place was as good or better than the photos - our standards for cleanliness are high and were easily met or exceeded - host was extremely responsive... much faster than promised response time - bedrooms are quiet and easy to make dark... great for quality sleep! - in the upper floor bedroom i was surprised to espy a view of the alps! ' },
   { who: 'John', date: '2026-11', lang: 'EN',
-    q: 'The location is the best thing about this apartment. It’s in the city plaza of the Turin government. Many events take place here. And it’s during the day, so at night it’s relatively quiet. Christina and Easy Guest were always responsive on the app.\nI was there for 32 days. Extended stay. So many wonderful restaurants from 5 meters away! Beautiful shopping via 10 meters away with a protected shopping experience for several hundred meters.' },
+    q: 'The location is the best thing about this apartment. It’s in the city plaza of the Turin government. Many events take place here. And it’s during the day, so at night it’s relatively quiet. Christina and Easy Guest were always responsive on the app.' },
   { who: 'Bige', date: '2026-11', lang: 'EN',
     q: "My son and me dreamt about owning the house, that's all I'll tell ☺️ I certainly will stay here when I get back to Torino, the host was very understanding and careful, thanks for everything!" },
   { who: 'Malvina & Maxime', date: '2022-03', lang: 'EN',
