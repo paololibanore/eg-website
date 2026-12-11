@@ -248,8 +248,6 @@ export const REVIEWS: { q: string; who: string; date?: string; from?: T; lang: s
     q: 'Posizione perfetta tra baretti e ristoranti a breve distanza dal Centro. Spazi ampi e luminosi. Calda atmosfera di una casa della borghesia piemontese. Bello!' },
   { who: 'Thomas', date: '2020-02', lang: 'EN',
     q: 'Highly recommended, very conveniently located, brilliant combination between modern and old, very nice host and straight forward check-in/out' },
-  { who: 'Alain', from: { it: 'Svizzera', en: 'Switzerland' }, lang: 'FR',
-    q: 'Appartement sublime et immense. Cadre magnifique et calme. Accueil avec une bouteille de très bon vin. On y reviendra.' },
 ];
 
 export const CONTACT = {
