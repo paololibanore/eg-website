@@ -109,9 +109,9 @@ export const ui = {
     back_home: 'Torna alla home',
 
     phone_label: 'Telefono', site: 'Il sito', follow: 'Seguici',
-    foot_claim: 'Property manager boutique a Torino, dal 2014.',
+    foot_claim: 'Property Manager Boutique a Torino, dal 2014.',
     rights: 'Tutti i diritti riservati', vat_label: 'C.F./P.IVA',
-    meta_home: 'EasyGuest, property manager boutique a Torino dal 2014: appartamenti scelti nel centro, seguiti di persona.',
+    meta_home: 'EasyGuest, Property Manager Boutique a Torino dal 2014: appartamenti scelti nel centro, seguiti di persona.',
     meta_owners: 'Affida a EasyGuest il tuo appartamento a Torino: gestione, promozione, accoglienza e pulizie, seguite di persona dal 2014.',
   },
   en: {
@@ -127,7 +127,7 @@ export const ui = {
 
     hero_kicker: 'Turin · since 2014',
     hero_title: 'Selected homes in the heart<br><em>of Turin</em>',
-    hero_lead: 'We are a boutique property management company specialising in short-term rentals in Turin. We personally select and manage a limited number of apartments in the city centre',
+    hero_lead: 'We are a Property Manager Boutique specialising in short-term rentals in Turin. We personally select and manage a limited number of apartments in the city centre',
     see_homes: 'See the homes', cta_owner: 'List your home',
     intro_title: 'Every home has someone <em>who knows it</em>',
     intro_lead: 'We choose each apartment one by one, prepare it before every arrival and stay on hand for guests throughout their stay.',
@@ -180,9 +180,9 @@ export const ui = {
     back_home: 'Back to the home page',
 
     phone_label: 'Phone', site: 'Site', follow: 'Follow us',
-    foot_claim: 'Boutique property manager in Turin, since 2014.',
+    foot_claim: 'Property Manager Boutique in Turin, since 2014.',
     rights: 'All rights reserved', vat_label: 'Tax code/VAT no.',
-    meta_home: 'EasyGuest, boutique property manager in Turin since 2014: selected apartments in the centre, looked after in person.',
+    meta_home: 'EasyGuest, Property Manager Boutique in Turin since 2014: selected apartments in the centre, looked after in person.',
     meta_owners: 'Let EasyGuest look after your apartment in Turin: management, promotion, guest welcome and cleaning, handled in person since 2014.',
   },
 } as const;
