@@ -85,7 +85,7 @@ export const ui = {
     lets_talk: 'Parliamone',
     why_title: 'Perché affidarci <em>la tua casa</em>',
     process: 'Il percorso', how_title: 'Come <em>funziona</em>',
-    for_guests: 'Per i tuoi ospiti', guests_title: 'Cosa trovano <em>quando arrivano</em>',
+    for_guests: 'La nostra ospitalità', guests_title: 'Come ci prendiamo cura <em>dei tuoi ospiti</em>',
     tell_us: 'Raccontaci <em>la tua casa</em>', tell_us_lead: 'Scrivici o chiamaci per una prima valutazione della casa.',
 
     req_kicker: 'Richiesta di prenotazione',
@@ -156,7 +156,7 @@ export const ui = {
     lets_talk: 'Let’s talk',
     why_title: 'Why entrust us <em>with your home</em>',
     process: 'The process', how_title: 'How it <em>works</em>',
-    for_guests: 'For your guests', guests_title: 'What they find <em>when they arrive</em>',
+    for_guests: 'Our hospitality', guests_title: 'How we take care of <em>your guests</em>',
     tell_us: 'Tell us about <em>your home</em>', tell_us_lead: 'Write or call us for a first assessment of your home.',
 
     req_kicker: 'Booking request',
