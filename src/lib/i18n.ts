@@ -127,7 +127,7 @@ export const ui = {
 
     hero_kicker: 'Turin · since 2014',
     hero_title: 'Selected homes in the heart<br><em>of Turin</em>',
-    hero_lead: 'We are a Property Manager Boutique specialising in short-term rentals in Turin. We personally select and manage a limited number of apartments in the city centre',
+    hero_lead: 'EasyGuest is a Property Manager Boutique specialising in short lets in Turin. We handpick a select number of city-centre flats and look after each one ourselves.',
     see_homes: 'See the homes', cta_owner: 'List your home',
     intro_title: 'Every home has someone <em>who knows it</em>',
     intro_lead: 'We choose each apartment one by one, prepare it before every arrival and stay on hand for guests throughout their stay.',
@@ -180,9 +180,9 @@ export const ui = {
     back_home: 'Back to the home page',
 
     phone_label: 'Phone', site: 'Site', follow: 'Follow us',
-    foot_claim: 'Property Manager Boutique in Turin, since 2014.',
+    foot_claim: 'Property Manager Boutique in Turin since 2014.',
     rights: 'All rights reserved', vat_label: 'Tax code/VAT no.',
-    meta_home: 'EasyGuest, Property Manager Boutique in Turin since 2014: selected apartments in the centre, looked after in person.',
+    meta_home: 'EasyGuest is a Property Manager Boutique in Turin. Since 2014, we’ve handpicked and personally looked after flats in the city centre.',
     meta_owners: 'Let EasyGuest look after your apartment in Turin: management, promotion, guest welcome and cleaning, handled in person since 2014.',
   },
 } as const;
