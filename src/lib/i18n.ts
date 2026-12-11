@@ -199,8 +199,8 @@ export const WHY: { t: T; d: T }[] = [
     d: { it: 'Accogliamo ospiti dal 2014. In oltre dieci anni abbiamo imparato cosa rende facile un soggiorno. E come districarci tra le innumerevoli incombenze burocratiche.',
          en: 'We have welcomed guests since 2014. Over ten years we have learned what makes a stay easy. And how to navigate the many administrative requirements.' } },
   { t: { it: 'Accoglienza su misura', en: 'Hospitality on request' },
-    d: { it: 'Accoglienza di persona, consigli sulla città e, su richiesta, guida turistica, baby sitter o chef a domicilio.',
-         en: 'A personal welcome, tips on the city and, on request, a private guide, babysitter or chef at home.' } },
+    d: { it: 'Ci piace ancora accogliere gli ospiti di persona, è la parte più bella del nostro lavoro, dare consigli sulla città e sugli eventi in corso.',
+         en: 'We still love welcoming guests in person. It’s the best part of our work, and we enjoy sharing tips about the city and what’s on.' } },
 ];
 
 /** Pagina proprietari */
