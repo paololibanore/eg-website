@@ -1,5 +1,5 @@
 pubblicato: true
-ordine: 4
+ordine: 7
 nome:
   it: Obelisque 1850 con posto auto
   en: Obelisque 1850 with parking
@@ -7,7 +7,7 @@ sottotitolo:
   it: Quadrilatero | 2BR + Parking in Centro
   en: Quadrilatero | 2BR + Parking in Center
 zona: quadrilatero
-indirizzo: Piazza Savoia
+indirizzo: Piazza Savoia 4
 posizione: '{"type":"Point","coordinates":[7.67765,45.07464]}'
 ospiti: 6
 camere: 2
