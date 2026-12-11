@@ -231,7 +231,7 @@ export const OWNER = {
  */
 export const REVIEWS: { q: string; who: string; date?: string; from?: T; lang: string }[] = [
   { who: 'Lina', date: '2026-11', lang: 'IT',
-    q: "L’appartamento è bellissimo e rispecchia perfettamente le foto dell’annuncio. Eravamo in 6 e siamo stati molto comodi. È caldo, accogliente e dotato di tutte le comodità necessarie per un soggiorno piacevole :)\n\nCristina è stata molto gentile e disponibile, sempre tempestiva nelle comunicazioni sia prima che durante il soggiorno. La ringraziamo anche per essersi adattata alle nostre esigenze per quanto riguarda gli orari di check-in e check-out.\n\nSe dovessi tornare in zona, la ricontatterei sicuramente!" },
+    q: "L’appartamento è bellissimo e rispecchia perfettamente le foto dell’annuncio. Eravamo in 6 e siamo stati molto comodi. È caldo, accogliente e dotato di tutte le comodità necessarie per un soggiorno piacevole :) Cristina è stata molto gentile e disponibile, sempre tempestiva nelle comunicazioni sia prima che durante il soggiorno." },
   { who: 'Dani', date: '2026-06', lang: 'EN',
     q: 'Stunning place more beautiful than the photos can show. Also a very cool building with an old school elevator. Short walk to public transport. Cristina was helpful and thorough with the instructions on check-in. Highly recommend.' },
   { who: 'Jory', date: '2026-03', from: { it: 'Palo Alto, California', en: 'Palo Alto, California' }, lang: 'EN',
