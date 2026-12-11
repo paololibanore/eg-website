@@ -62,7 +62,7 @@ export const ui = {
     intro_lead: 'Scegliamo gli appartamenti uno per uno, li prepariamo prima di ogni arrivo e restiamo a disposizione degli ospiti per tutto il soggiorno.',
     where_title: 'Dove soggiornare', all_homes_map: (n: number) => `Tutte le ${n} case e la mappa`,
     about_title: 'Dal 2014, <em>tra i primi a Torino</em>',
-    about_lead: 'Cristina Rondolino ha fondato EasyGuest nel 2014, quando gli affitti brevi in città erano agli inizi e i proprietari timidamente iniziavano ad affittare case ai turisti. Oggi, con EasyGuest segue un numero selezionato e limitato di case in centro città.',
+    about_lead: 'Cristina Rondolino ha fondato EasyGuest nel 2014, quando gli affitti brevi in città erano agli inizi e i proprietari timidamente iniziavano ad affittare case ai turisti. Oggi, con EasyGuest, segue un numero selezionato e limitato di case in centro città.',
     original: 'Recensione originale', reviews: 'Recensioni degli ospiti', prev: 'Recensione precedente', next: 'Recensione successiva', review_n: (i: number, n: number) => `Recensione ${i} di ${n}`,
     owners_band_title: 'Hai una casa a Torino? <em>Ce ne occupiamo noi</em>',
     owners_band_lead: 'Gestione, promozione, accoglienza e pulizie. Tu decidi quando usare la tua casa, noi pensiamo a tutto il resto.',
